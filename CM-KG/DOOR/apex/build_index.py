@@ -61,6 +61,13 @@ for kind in idx:
     for ident, v in idx[kind].items():
         if isinstance(v, list): idx[kind][ident] = sorted(v)
 json.dump(idx, open(os.path.join(STATIC, 'index.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+# ALLOOLOO-FIX-01 (2026-11-19) item 1: the issuers_with_events claim is not stated for a market whose store holds no per-issuer event lines
+# (the list of record is the var NO_EVENT_LINES in wrangler.toml beside this file; remove a market there when its lines land)
+import re as _re
+_m = _re.search(r'(?m)^NO_EVENT_LINES\s*=\s*"([^"]*)"', open(os.path.join(HERE, 'wrangler.toml'), encoding='utf-8').read())
+_nol = [c.strip().lower() for c in (_m.group(1) if _m else '').split(',') if c.strip()]
+for _n in nodes:
+    if str(_n.get('node', ''))[:2] in _nol: _n.pop('issuers_with_events', None)
 json.dump(nodes, open(os.path.join(STATIC, 'nodes.json'), 'w', encoding='utf-8'), indent=1)
 print('node keys', counts); print('apex index', {kk: len(v) for kk, v in idx.items()}, 'size', os.path.getsize(os.path.join(STATIC, 'index.json')))
 print('nodes live', [n['node'] for n in nodes if n.get('live')])

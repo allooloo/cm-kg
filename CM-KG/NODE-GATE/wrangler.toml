@@ -20,5 +20,7 @@ id = "92ce6b39f3294602b91493c8b8d028c0"
 [vars]
 X402_FREE_PER_DAY = "100"
 SIGN_NODES = "all"   # NODE-SIGN-01: nl proved 2026-10-24, then the fleet
+# ALLOOLOO-FIX-01 (2026-11-19): markets whose stores hold no per-issuer event lines; the issuers_with_events claim is not stated for them. Remove a market when its lines land.
+NO_EVENT_LINES = "ae,bm,br,in,je,ky,mx,tw"
 
 BOOK_TTL = "300"   # BOOK-04: edge cache of the Book mirror reads, seconds

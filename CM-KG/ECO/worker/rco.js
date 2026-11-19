@@ -8,7 +8,7 @@
 // window and are ignored by the v1 door. Authentication: Worker secret RCO_DOOR_TOKEN. Previous file beside this one as rco.js.pre-rcomove-2026-10-30.
 // One copy per Worker folder (CM-KG\NODE-GATE, CM-KG\ECO).
 const RCO = 'https://mcp.rco-records.ai/mcp';
-const RCO_WAIT_MS = 4000;
+const RCO_WAIT_MS = 12000;   // ALLOOLOO-FIX-01 (2026-11-19): was 4000; a write that met a moving chain tip or a slow door was abandoned and the answer left without a receipt
 export const RCO_KID = 'rco-allooloo-2026-10';
 export const RCO_KEYRING = 'https://rco-records.ai/.well-known/jwks.json';
 const enc = new TextEncoder();
@@ -38,8 +38,8 @@ export async function writeReceipt(env, body) {
   const record = recordOf(body);
   const deadline = Date.now() + RCO_WAIT_MS;
   try {
-    for (let attempt = 1; attempt <= 3 && Date.now() < deadline; attempt++) {
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(500, deadline - Date.now()));
+    for (let attempt = 1; attempt <= 6 && Date.now() < deadline; attempt++) {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(500, Math.min(4500, deadline - Date.now())));
       const r = await fetch(RCO, { method: 'POST', signal: ctl.signal, headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', authorization: 'Bearer ' + String(env.RCO_DOOR_TOKEN).replace(/^﻿/, '').trim(), 'user-agent': 'Allooloo rco-writer (RCO-MOVE)' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'write_receipt', arguments: record } }) }).finally(() => clearTimeout(t));
       const j = await r.json().catch(() => null); const res = j && j.result;

@@ -123,6 +123,17 @@ async function signReceipt(env, claims) {
   const h = b64uStr(JSON.stringify({ alg: 'EdDSA', typ: 'JWT', kid: prv.kid || RECEIPT_KID })); const p = b64uStr(JSON.stringify(claims));
   const sig = await crypto.subtle.sign({ name: 'Ed25519' }, key, new TextEncoder().encode(`${h}.${p}`)); return `${h}.${p}.${b64uBuf(sig)}`;
 }
+// ALLOOLOO-FIX-01 (2026-11-19) item 3: GET /x402/pricing.json — the file every payment offer names. It repeats what the offer charges and adds nothing.
+export function handlePricing(env) {
+  const net = NETWORKS[netKey(env, { pathname: '/api' })] || NETWORKS.base;
+  return json({ file: 'x402 pricing — Allooloo doors', operator: OPERATOR, x402Version: 2, scheme: 'exact', network: net.caip2,
+    price: { per: 'one record read', usd: '0.01', amount: PRICE_ATOMIC, decimals: 6 },
+    accepts: [{ asset: 'USDC', asset_address: net.usdc, pay_to: env.X402_PAYTO || null, transfer: 'EIP-3009' },
+      { asset: 'Open USD', asset_address: OUSD.asset, pay_to: env.X402_PAYTO_OUSD || env.X402_PAYTO || null, transfer: 'Permit2, gas-sponsored' }],
+    when: 'Every read is free. A door answers its HTTP 402 offer only when the agent asks for it (header x402-pay: 1, or ?x402=1 on GET) and takes the payment in the PAYMENT-SIGNATURE header on the same call.',
+    price_of_record: 'the offer the door answers; this file repeats it and adds nothing',
+    settlements: 'https://allooloo.io/x402/settled.json', receipts: 'https://mcp.rco-records.ai/mcp' }, { node: 'x402' }, 'public, max-age=300');
+}
 export async function receiptLookup(env, nonce) { try { return await env.STATUS.get(`x402:receipt:${nonce}`, 'json'); } catch (e) { return null; } }
 // resolve(url) → { data, status }: what this surface's paid call buys (surfaces.js paidResource); agentic-x402.ai keeps its index / ?record= contract
 export async function handleApi(request, env, url, resolve) {

@@ -7,6 +7,27 @@
 // /mcp.json and /.well-known/mcp.json carry the payment door, the routing block and the receipt door. Allooloo's own renderers pass untouched.
 // The apex reaches the nodes on their Container Apps origins, not through here, and meters and writes its own receipts.
 import { sha256, receiptLinks, writeReceipt, answerHash } from './rco.js';
+// ALLOOLOO-FIX-01 (2026-11-19) item 1: an issuer with no filings on the record. The answer gains one field, no_filings; nothing an agent reads today changes.
+const NO_FILINGS = 'Allooloo holds no filings for this issuer yet.';
+const noLines = env => String((env && env.NO_EVENT_LINES) || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+const recordUrl = (door, cmr) => `${door}/record/${String(cmr).split('/').slice(1).join('/')}`;
+async function heldNone(host, sc) {
+  if (!sc || typeof sc !== 'object' || sc.error || !Array.isArray(sc.events) || sc.events.length || sc.total !== 0 || !sc.cmr) return false;
+  if (!sc.since) return true;
+  try {
+    const r = await fetch(`https://${host}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'user-agent': 'Allooloo node-gate (no-filings check)' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_events_since', arguments: { identifier: sc.cmr, limit: 1 } } }), signal: AbortSignal.timeout(8000) });
+    const t = await r.text(); const j = JSON.parse(t.slice(t.indexOf('{'))); const res = j.result || {}; const o = res.structuredContent || JSON.parse((res.content || [{ text: '{}' }])[0].text);
+    return o.total === 0;
+  } catch (e) { return false; }
+}
+async function withNoFilings(host, door, sc) { return (await heldNone(host, sc)) ? { ...sc, no_filings: { statement: NO_FILINGS, record: recordUrl(door, sc.cmr) } } : sc; }
+// the issuers_with_events claim comes off the facts of a market whose store holds no event lines (var NO_EVENT_LINES)
+async function factsClaim(env, node, p, resp) {
+  if (p !== '/facts.json' || !resp.ok || !noLines(env).includes(String(node).slice(0, 2))) return resp;
+  try { const j = await resp.clone().json(); delete j.issuers_with_events; if (j.nodes) for (const k of Object.keys(j.nodes)) if (j.nodes[k]) delete j.nodes[k].issuers_with_events;
+    const h = new Headers(resp.headers); h.delete('content-length'); return new Response(JSON.stringify(j), { status: resp.status, headers: h }); } catch (e) { return resp; }
+}
+
 import { decide, settle, paymentDoor } from './x402gate.js';
 import { signRecord, signEvents, sigRef } from './cmrsign.js';   // NODE-SIGN-01
 import { bookPath, serveBook, cardWithBook, ECO_JWK_PUBLIC } from './book.js';   // BOOK-04: the chapter under /book/, from the Book mirror
@@ -92,7 +113,7 @@ export default {
     const RDOOR = url.hostname.startsWith('agent.') ? `https://mcp.${url.hostname.slice(6)}` : DOOR;   // BOOK-04: the card host names its record door
     if (bookPath(p)) return serveBook(request, env, ctx, node, RDOOR);
     if (request.method === 'GET' && p === '/.well-known/agent-card.json') return tmCard(await cardWithTool(await cardWithBook(await fetch(request), RDOOR), RDOOR), RDOOR);   // AIO-01: the card lists get_orderability · TMKT-02: and the four Target Market tools
-    if (request.method === 'GET' && (p === '/' || p === '/llms.txt' || p === '/facts.json') && !url.hostname.startsWith('agent.')) return tmListing(await withListing(await fetch(request), p, RDOOR), p, RDOOR);
+    if (request.method === 'GET' && (p === '/' || p === '/llms.txt' || p === '/facts.json') && !url.hostname.startsWith('agent.')) return tmListing(await withListing(await factsClaim(env, node, p, await fetch(request)), p, RDOOR), p, RDOOR);
     if (request.method === 'GET' && p === '/.well-known/jwks.json') return new Response(JSON.stringify(JWKS, null, 1), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
     if (request.method === 'GET' && (p === '/mcp.json' || p === '/.well-known/mcp.json')) {
       const o = await fetch(new Request(url.origin + '/mcp.json', { headers: request.headers })); let j = null; try { j = await o.json(); } catch (e) { return o; }
@@ -103,7 +124,7 @@ export default {
       const g = internal ? { pass: true } : await decide(request, env, { door: node, resource: `https://${url.hostname}${url.pathname}`, description: `One record read on the ${node} node door (Allooloo Technologies Corp.)` });
       if (g.response) return signOffer(env, node, g.response);
       let resp = await fetch(request);
-      if (resp.ok && /^\/events\//.test(p) && signs(env, node) && (resp.headers.get('content-type') || '').includes('json')) { const ev = await signEvents(env, await resp.json()); const h = new Headers(resp.headers); h.delete('content-length'); h.set('X-CMR-Signed', 'allooloo-cmr-2026-10'); resp = new Response(JSON.stringify(ev), { status: 200, headers: h }); }
+      if (resp.ok && /^\/events\//.test(p) && signs(env, node) && (resp.headers.get('content-type') || '').includes('json')) { const ev = await withNoFilings(url.hostname, DOOR, await signEvents(env, await resp.json())); const h = new Headers(resp.headers); h.delete('content-length'); h.set('X-CMR-Signed', 'allooloo-cmr-2026-10'); resp = new Response(JSON.stringify(ev), { status: 200, headers: h }); }
       if (resp.ok && /^\/record\//.test(p) && signs(env, node) && (resp.headers.get('content-type') || '').includes('json')) { const rec = await signRecord(env, stampClass(await resp.json())); const h = new Headers(resp.headers); h.delete('content-length'); h.set('X-CMR-Signed', 'allooloo-cmr-2026-10'); resp = new Response(JSON.stringify(rec), { status: 200, headers: h }); }
       if (!g.paid || !resp.ok) return resp;
       const pay = await settle(env, g.paid, node); return pay.settled ? withPay(resp, pay) : settleFail(pay);
@@ -212,7 +233,7 @@ export default {
     for (const r of arr) {
       const rc = recCalls.find(c => c.id === r.id);
       if (rc && r.result) { let sc = r.result.structuredContent; if (!sc) { try { sc = JSON.parse(r.result.content[0].text); } catch (e) { sc = null; } }
-        if (sc && !sc.error) { if (rc.params.name === 'get_record') sc = await signRecord(env, stampClass(sc)); else if (['list_events_since', 'get_timeline', 'list_events'].includes(rc.params.name)) sc = await signEvents(env, sc); else if (Array.isArray(sc.matches)) sc.matches = await Promise.all(sc.matches.map(x => signRecord(env, stampClass(x)))); r.result.structuredContent = sc; r.result.content = [{ type: 'text', text: JSON.stringify(sc) }]; } }
+        if (sc && !sc.error) { if (rc.params.name === 'get_record') sc = await signRecord(env, stampClass(sc)); else if (['list_events_since', 'get_timeline', 'list_events'].includes(rc.params.name)) sc = await withNoFilings(url.hostname, DOOR, await signEvents(env, sc)); else if (Array.isArray(sc.matches)) sc.matches = await Promise.all(sc.matches.map(x => signRecord(env, stampClass(x)))); r.result.structuredContent = sc; r.result.content = [{ type: 'text', text: JSON.stringify(sc) }]; } }
       const call = calls.find(c => c.id === r.id); if (!call || !r.result) continue;
       let sc = r.result.structuredContent; if (!sc) { try { sc = JSON.parse(r.result.content[0].text); } catch (e) { continue; } }
       // RCO-MOVE: the v1 receipt is written before the answer leaves (its id derives from its hash); answer_hash covers the answer without the receipt block

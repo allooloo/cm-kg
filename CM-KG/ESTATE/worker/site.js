@@ -48,7 +48,8 @@ function marketTiles(ctx) {
     const name = esc(n.country || (ctx.nodes[cc] || {}).country || '');
     if (cc === 'hk' && false) return `<a class="tile mkt" href="https://hk-cm-kg.ai/">${icon('ring')}<span class="nm">${name}</span><span class="rg">${esc(regionAzure(cc))}</span><span class="ct">beacon · partner wanted</span></a>`;
     if (!n.live || !n.records) return '';   // a tile shows only when its source answers; the row closes up
-    return `<a class="tile mkt" href="https://${cc}-cm-kg.ai/">${icon('ring')}<span class="nm">${name}</span><span class="rg">${esc(regionOf(n))}</span><span class="ct">${int(n.records)} records · drop ${esc(n.as_of || '')}</span><span class="st"><span class="dot" aria-hidden="true"></span>live</span></a>`; }).join('');
+    const home = ['it', 'es', 'se', 'dk', 'no', 'fi', 'be', 'ie', 'at', 'pl', 'pt', 'gr', 'cz'].includes(cc) ? `${cc}.eu-issuer.ai` : `${cc}-cm-kg.ai`;   // ALLOOLOO-FIX-01 item 5: the thirteen have no <cc>-cm-kg.ai host
+    return `<a class="tile mkt" href="https://${home}/">${icon('ring')}<span class="nm">${name}</span><span class="rg">${esc(regionOf(n))}</span><span class="ct">${int(n.records)} records · drop ${esc(n.as_of || '')}</span><span class="st"><span class="dot" aria-hidden="true"></span>live</span></a>`; }).join('');
   return rows ? `<div class="markets">${rows}</div><p class="src mono">source: list_nodes at https://mcp.getissuer.ai/mcp, read at render</p>` : '';
 }
 // HOME-02 (CEO, 2026-11-02): the four doors, in the nav's order — copy of record (START_ME_UP\HOME-02-COPY-OF-RECORD-2026-11-02.md)

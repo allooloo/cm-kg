@@ -198,6 +198,7 @@ async function boot(env, origin) {
   if (INDEX) return;
   const [i, n] = await Promise.all([env.ASSETS.fetch(new Request(origin + '/index.json')), env.ASSETS.fetch(new Request(origin + '/nodes.json'))]);
   INDEX = i.ok ? await i.json() : { ticker: {}, isin: {}, lei: {}, alias: {}, name: {}, cmr: {} }; NODES = n.ok ? await n.json() : [];
+  { const nol = String(env.NO_EVENT_LINES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean); for (const x of NODES) if (nol.includes(String(x.node).slice(0, 2))) delete x.issuers_with_events; }   // ALLOOLOO-FIX-01 (2026-11-19) item 1
   // ENUM-01 (DAY ORDER 6, 2026-10-25): a node's public door and card are its roster entry's `door` (the field of record); EU_DOOR above stays as the record
   for (const x of NODES) if (x.door) { const d = String(x.door).replace(/\/mcp$/, '').replace(/\/$/, ''); PUBLIC[x.node] = { door: d + '/mcp', agent_card: d.includes('.eu-cm-kg.ai') ? d + '/.well-known/agent-card.json' : d.replace('://mcp.', '://agent.') + '/.well-known/agent-card.json' }; }
 }
@@ -225,6 +226,11 @@ async function forward(node, name, args) {
     if (!r.ok) return { error: 'unavailable', node, note: `regional door answered ${r.status}`, regional_door: PUBLIC[node].door };
     const j = await r.json(); const out = (j.result && j.result.structuredContent) || { error: 'unavailable', node, note: 'regional door returned no structured content' };
     if (out && typeof out === 'object' && !Array.isArray(out)) out.served_by = { node, regional_door: PUBLIC[node].door, agent_card: PUBLIC[node].agent_card };
+    if (name === 'list_events_since' && out && !out.error && Array.isArray(out.events) && !out.events.length && out.total === 0 && out.cmr) {   // ALLOOLOO-FIX-01 (2026-11-19) item 1: no filings on the record for this issuer
+      let none = !args.since;
+      if (!none) { try { const r2 = await fetch(origin + '/mcp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: { identifier: out.cmr, limit: 1 } } }), signal: AbortSignal.timeout(8000) }); const j2 = await r2.json(); none = !!(j2.result && j2.result.structuredContent && j2.result.structuredContent.total === 0); } catch (e) { none = false; } }
+      if (none) out.no_filings = { statement: 'Allooloo holds no filings for this issuer yet.', record: `${String(PUBLIC[node].door).replace(/\/mcp$/, '')}/record/${String(out.cmr).split('/').slice(1).join('/')}` };
+    }
     if (ENV && out && !out.error) { if (name === 'get_record') return await signRecord(ENV, stampClass(out)); if (name === 'resolve_issuer' && Array.isArray(out.matches)) out.matches = await Promise.all(out.matches.map(x => signRecord(ENV, stampClass(x)))); }   // BOOK-05: instrument_class (schema v0.2) before signing
     return out;
   } catch (e) { return { error: 'unavailable', node, note: `regional door did not answer (${e.name || 'error'}); no fallback — the record lives only in its own region`, regional_door: PUBLIC[node].door }; }

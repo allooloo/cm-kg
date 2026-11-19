@@ -60,6 +60,10 @@ export async function doorCall(env, ctx, cx, name, args) {
       rows.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       out = { ...base, issuer: idf, cmr, from, to, filings: rows.map(e => ({ date: e.date, type: e.event_type || null, category: e.category || null, title: e.title || null, source: e.url || null, read_date: day((e.provenance && e.provenance.fetch_time) || e.read_at) || null, read_by: e.read_by || null, reference: e.reference || null, signature: e.signature || null })), count: rows.length,
         note: 'every disclosure line on the record for this issuer dated in the range, oldest first, each line signed as served; nothing new collected' };
+      if (!rows.length) {   // ALLOOLOO-FIX-01 (2026-11-19) item 1: no filings on the record for this issuer (not only in this range)
+        let none = false; try { const p0 = await door(host, 'list_events_since', { identifier: cmr, limit: 1 }); none = p0 && p0.total === 0; } catch (e) { none = false; }
+        if (none) out.no_filings = { statement: 'Allooloo holds no filings for this issuer yet.', record: `${doorUrl}/record/${String(cmr).split('/').slice(1).join('/')}` };
+      }
     } else {
       const rec = await door(host, 'get_record', { identifier: cmr }); const idn = (rec && rec.identity) || {};
       if (name === 'get_ticker') {

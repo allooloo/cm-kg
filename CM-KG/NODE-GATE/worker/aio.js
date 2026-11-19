@@ -194,7 +194,8 @@ export async function getOrderability(env, ctx, { node, host, door, callerKey, p
     as_of: ch.man.as_of, produced_at: at, node, door: `${door}/mcp`, standard: 'https://aio-10060.org/', signal_vocabulary: 'https://acm-68000.org/' };
   if (!signal) out.not_determinable = 'the evidence does not reach a conclusion: the gaps that block it are in evidence_gaps (blocks_conclusion), with the pages checked; no signal is given (AIO-10060 v1.2 §1 and §9.2: a not-determinable outcome carries no signal, evidence_gaps[] not empty, no fifth signal)';
   const signed = await prove(env, out, door);
-  const rcpt = await writeReceipt(env, { object: { type: subject ? 'cmr' : 'identifier', id: subject ? subject.cmr : subjectArg }, market, rule_version: rule_version || null, decided_at: at,
+  const rcpt = await writeReceipt(env, { object: { type: subject ? 'cmr' : 'identifier', id: subject ? subject.cmr : subjectArg }, market, rule_version: rule_version || `aio-10060 get_orderability · ${String(market || '').toLowerCase()} · no register revision held · chapter ${ch.man.version}`, decided_at: at,   // ALLOOLOO-FIX-01: the receipt door requires a rule_version; the outcome's own rule_version stays null
+   
     answer_hash: await answerHash(signed), actor_class: 'ai-agent (MCP client)', ...(callerKey ? { caller_key: callerKey } : payer ? { caller: 'x402:' + String(payer).toLowerCase() } : {}) }, node);   // TMKT-03: a paid outcome's receipt names the payer   // DEFECTS-01: the caller identity
   return { ...signed, receipt: receiptLinks(rcpt) };
 }
