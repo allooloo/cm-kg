@@ -25,7 +25,7 @@ T0 = datetime.datetime.now(datetime.timezone.utc); NIGHT = os.environ.get('NIGHT
 EXEC = os.environ.get('CONTAINER_APP_JOB_EXECUTION_NAME', os.environ.get('HOSTNAME', '?')); IMAGE_TAG = os.environ.get('IMAGE_TAG', '?')
 if not os.environ.get('DRY_DIR'): os.environ.setdefault('AZURE_CONFIG_DIR', '/tmp/.azure')
 os.environ['AZURE_CORE_COLLECT_TELEMETRY'] = 'false'
-LOG = []
+LOG = []   # SWEEP-01 (2026-11-14): weekly expectations, see patch_sweep01.py
 def log(*a):
     s = f"{datetime.datetime.now(datetime.timezone.utc).strftime('%H:%M:%S')} " + ' '.join(str(x) for x in a); print(s, flush=True); LOG.append(s)
 def az(*a, raw=False):
@@ -38,6 +38,29 @@ def get_json(c, name):
     try: return json.loads(c.get_blob_client(name).download_blob().readall().decode('utf-8'))
     except Exception: return None
 DRY_DIR = os.environ.get('DRY_DIR')   # laptop test: read the live markers with the signed-in az, write the outputs under DRY_DIR, no blob written
+fmt_n = lambda v: '—' if v is None else (f'{v:,}' if isinstance(v, int) else str(v))   # ALLOOLOO-DIGEST-1127A
+def ark_vs_store(cc, c):
+    """ALLOOLOO-DIGEST-1127A: the backfill ark read from the ark. Keys and bytes under backfill/<year>/ in the node store against <node>/backfill/<year>/ in
+    s3://allooloo-ark-<node> (the ark-writer identity lists; the job's AWS_* env, else the PC's key file for a DRY_DIR run). Returns the counts, never raises."""
+    st = {b.name: b.size for b in c.list_blobs(name_starts_with='backfill/') if re.match(r'backfill/\d{4}/', b.name)}
+    out = {'ark_store_objects': len(st), 'ark_store_bytes': sum(st.values())}
+    if not st: return out
+    node = f'{cc}-cm-kg'
+    try:
+        import boto3
+        try: sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'zones-032')); import infra_policy; region = infra_policy.ark_region(cc)
+        except Exception: region = None
+        if os.environ.get('AWS_ACCESS_KEY_ID'): s3 = boto3.client('s3', region_name=region)
+        else:
+            k = open(r'C:\MATTHEWKEDDY\AGENT KEYS\aws-ark-writer.txt', encoding='utf-8').read().split(); s3 = boto3.client('s3', region_name=region, aws_access_key_id=k[0], aws_secret_access_key=k[1])
+        ak = {}
+        for pg in s3.get_paginator('list_objects_v2').paginate(Bucket=f'allooloo-ark-{node}', Prefix=f'{node}/backfill/'):
+            for o in pg.get('Contents', []): ak[o['Key'][len(node) + 1:]] = o['Size']
+        miss = [k_ for k_ in st if k_ not in ak]; diff = [k_ for k_ in st if k_ in ak and ak[k_] != st[k_]]
+        out.update({'ark_objects': sum(1 for k_ in st if k_ in ak), 'ark_bytes': sum(ak[k_] for k_ in st if k_ in ak), 'ark_missing': len(miss), 'ark_size_differs': len(diff),
+                    'ark_check': 'PASS' if not miss and not diff else 'FAIL', 'ark_missing_sample': (miss + diff)[:5]})
+    except Exception as e: out.update({'ark_check': 'not read', 'ark_error': repr(e)[:120]})
+    return out
 def put_beside(c, name, data, ct):
     """pond rule: the first write of a night takes the name; a re-run lands beside as name-2, name-3 ..."""
     if DRY_DIR:
@@ -122,6 +145,17 @@ def door_rows():
         out.append((host.split('.')[0], 'door', NIGHT, 'PASS' if ok else 'FAIL', None, [f'{tool} · ' + fl[0]] + fl[1:], [] if ok else [f'read the door: https://mcp.{host}/mcp']))
     return out
 
+_LD = {}; HELD_MD = {}
+def last_digest(ops, night, back=21):
+    """SWEEP-01 (2026-11-14): (night, digest.json) of the newest digest written before `night` - the estate runs weekly, so it is not always the day
+    before; (the day before, None) when there is none in `back` nights. A night written twice gives its latest copy."""
+    if night not in _LD:
+        d0 = datetime.date.fromisoformat(night); hit = None
+        for i in range(1, back + 1):
+            n = (d0 - datetime.timedelta(days=i)).isoformat(); j = next((x for x in (get_json(ops, f'{n}/digest.json{s}') for s in ('-3', '-2', '')) if x), None)
+            if j: hit = (n, j); break
+        _LD[night] = hit or ((d0 - datetime.timedelta(days=1)).isoformat(), None)
+    return _LD[night]
 def state_block(ops, rows, cap):
     """MORNING-01 (2026-11-01): the STATE block, from the wire (the capacity snapshot, tonight's rows, earlier digests) and the orders ledger
     (ops/ledger/<stamp>.json, newest, written at every close by C:/NODES/rail/ledger.py). Returns (state dict, lines). Never stops the digest."""
@@ -138,16 +172,16 @@ def state_block(ops, rows, cap):
     held = []
     for r in rows:
         if r['verdict'] != 'HELD': continue
-        since = NIGHT; d0 = datetime.date.fromisoformat(NIGHT)
-        for i in range(1, 61):   # walk the earlier digests back while the same agent was HELD
-            n = (d0 - datetime.timedelta(days=i)).isoformat(); pr = next((x for x in ((get_json(ops, f'{n}/digest.json') or {}).get('rows') or []) if x['agent'] == r['agent']), None)
+        since = NIGHT; n = NIGHT
+        for i in range(12):   # walk the earlier digests back (whatever nights they were written) while the same agent was HELD
+            n, pj = last_digest(ops, n); pr = next((x for x in ((pj or {}).get('rows') or []) if x['agent'] == r['agent']), None)
             if pr and pr.get('verdict') == 'HELD': since = n
             else: break
         rel = None   # a held build published after tonight's marker (publish_held.py, the CEO's go) leaves a note in the store's door-release/
         try:
             cc = r.get('node'); reg = dict(NODES).get(cc); sa = f'allooloocmkg{cc}pond'
             k = az('storage', 'account', 'keys', 'list', '-n', sa, '-g', f'allooloo-cmkg-{reg}', '--query', '[0].value', '-o', 'tsv', raw=True)
-            rel = next(iter(sorted((b.name for b in client(sa, k, 'pond').list_blobs(name_starts_with=f"door-release/{r.get('as_of')}")), reverse=True)), None)
+            rel = next(iter(sorted((b.name for b in client(sa, k, 'pond').list_blobs(name_starts_with=f"door-release/{HELD_MD.get(cc) or r.get('as_of')}-published")), reverse=True)), None)
         except Exception as e: log(f'{r["agent"]}: door-release not read', repr(e)[:120])
         held.append({'door': r['agent'], 'since_night': since, 'flag': next((f for f in r['flags'] if f.startswith('HELD')), '')[:200], 'published_since': rel})
     st['held'] = held
@@ -180,7 +214,8 @@ def state_block(ops, rows, cap):
     for h in held:
         r = next((x for x in rows if x['agent'] == h['door']), None)
         if r is not None:
-            r['flags'].insert(0, f"held since the {h['since_night']} night" + (f", published since ({h['published_since']}); the next night's marker shows the door" if h.get('published_since') else ''))
+            r['flags'].insert(0, f"held since the {h['since_night']} night" + (f", published since ({h['published_since']}); the next run's marker shows the door" if h.get('published_since') else ''))
+            if h.get('published_since'): r['hand_items'] = [x for x in r['hand_items'] if 'publish_held' not in x]; r['verdict'] = 'PUBLISHED'   # held on the run, published since on the CEO's go: no longer counted HELD
     # DIGEST-LINES (CEO 2026-11-05, "One line in the digest"): an order's one line for the night, written by whoever closed it to
     # ops/digest/lines/<night>/<name>.txt; the first line of each file, printed here. A note, not a row: the PASS / FAIL count is unchanged. Never stops the digest.
     try: ol = [(ops.get_blob_client(b.name).download_blob().readall().decode('utf-8', 'replace').strip().splitlines() or [''])[0][:300] for b in sorted(ops.list_blobs(name_starts_with=f'digest/lines/{NIGHT}/'), key=lambda x: x.name)]
@@ -190,8 +225,8 @@ def state_block(ops, rows, cap):
     # OPS-06 B5 (CEO 2026-11-07): the standing list is no longer printed. Only a ruling added or superseded since the night before (tonight's standing
     # list against the one the previous digest carried) prints, under "New ruling"; nothing prints on a night without one. The list stays in digest.json.
     if L:
-        pn = (datetime.date.fromisoformat(NIGHT) - datetime.timedelta(days=1)).isoformat()
-        pv = ((get_json(ops, f'{pn}/digest.json') or {}).get('state') or {}).get('rulings')
+        pn, pj = last_digest(ops, NIGHT)
+        pv = ((pj or {}).get('state') or {}).get('rulings')
         if pv is None: st['rulings_new'] = None; st['rulings_note'] = f'no ruling list in the {pn} digest: nothing compared'
         else:
             was = {x['id']: x['line'] for x in pv}; now_ = {x['id']: x['line'] for x in st['rulings']}
@@ -203,9 +238,10 @@ def state_block(ops, rows, cap):
 def daily():
     akey = az('storage', 'account', 'keys', 'list', '-n', APEX_SA, '-g', 'allooloo-cmkg-shared', '--query', '[0].value', '-o', 'tsv', raw=True)
     ops = client(APEX_SA, akey, OPS); sw = client(APEX_SA, akey, SWEEPS)
-    prev_night = (datetime.date.fromisoformat(NIGHT) - datetime.timedelta(days=1)).isoformat()
-    prev = {r['agent']: r for r in ((get_json(ops, f'{prev_night}/digest.json') or {}).get('rows') or [])}
+    prev_night, prev_dj = last_digest(ops, NIGHT)   # the last digest before this one, whatever night it was written
+    prev = {r['agent']: r for r in ((prev_dj or {}).get('rows') or [])}
     rows = []; spend_lines = []; RAN = {}; RAN_AT = {}; BF = []
+    TAV_CR = {}; RS_PP = {}   # ALLOOLOO-NIGHTLY-02: Tavily credits each market's guard let out, and the Data Research coverage read's Perplexity $, from each market's own marker
     def row(agent, group, as_of, verdict, n, flags, hands, node=None, ark=None):
         # ORDER-037 §3.4 (OPS-ALLOOLOO 2026-10-30): node and ark delta (objects written to the ark tonight) beside the row delta against the night before
         p = prev.get(agent, {}).get('rows'); delta = (n - p) if isinstance(n, int) and isinstance(p, int) else None
@@ -227,14 +263,18 @@ def daily():
             BF.append({'fail_reason': (errl[-1][:110] if errl else None), 'manifests': mans, 'ark_objects_last_run': int(ak.group(1)) if ak else None, 'last_run_night': (lm or {}).get('night'),
                        'node': f'{cc}-cm-kg', 'year_in_progress': (bf or {}).get('year_in_progress'), 'years_done': sorted((bf or {}).get('years') or {}, reverse=True), 'rows': (bf or {}).get('rows'), 'docs': (bf or {}).get('documents'), 'depth': (bf or {}).get('history_from'),
                        'storage_bytes': (bf or {}).get('storage_bytes'), 'night': 'ran' if bmk else ('FAILED: ' + clean((bfl or {}).get('error') or (bfl or {}).get('tail') or '')[-160:] if bfl else 'no run tonight')})
+            # ALLOOLOO-DIGEST-1127A (CEO 2026-11-27): the ark count is read from the ark itself — every key and its bytes under <node>/backfill/<year>/ in
+            # s3://allooloo-ark-<node>, against the same keys in the store — never from the newest backfill run's copy line (a completion check copies nothing)
+            BF[-1].update(ark_vs_store(cc, c))
         except Exception: pass
         if d:
             fl = [f"records {d.get('records_delta', 0):+d} · events {d.get('events_delta', 0):+d}"]; a = d.get('ark') or {}
-            if d.get('held'): fl.append('HELD: ' + clean(d.get('held_flag') or '')[:200])
+            if d.get('held'): fl.append('HELD: ' + clean(d.get('held_flag') or '')[:200]); HELD_MD[cc] = d.get('market_date')
             if a.get('error') or (a.get('enabled') and not a.get('objects')): fl.append('ARK FAILED')
             elif not a.get('enabled'): fl.append('ark not enabled')
             hands = (["publish on the CEO's go (publish_held.py)"] if d.get('held') else []) + hand_items(d)   # OPS-06 B6: the go line (was: "door held: the machine half explains the drop, the CEO go publishes")
             row(f'{cc}-cm-kg', 'node', d.get('as_of'), 'HELD' if d.get('held') else ('FAIL' if 'ARK FAILED' in fl else 'PASS'), d.get('records'), fl, hands, node=cc, ark=len(a.get('objects') or []) if a.get('enabled') else None); spend_lines += d.get('spend_lines') or []
+            TAV_CR[cc] = int(((d.get('tavily_guard') or {}).get('credits')) or 0); RS_PP[cc] = float((((d.get('research') or {}).get('coverage') or {}).get('perplexity_usd')) or 0)   # ALLOOLOO-NIGHTLY-02
             RAN[f'cmkg-{cc}-rail'] = d.get('image'); RAN_AT[f'cmkg-{cc}-rail'] = d.get('started_utc')   # DIGEST-CAP-01 addendum: the tag the job ran tonight, from its own marker (+ when it started, Line 0)
         elif f: row(f'{cc}-cm-kg', 'node', None, 'FAIL', None, [clean(f.get('error') or 'failed')[:200]], [], node=cc)
         else: row(f'{cc}-cm-kg', 'node', None, 'NOT LANDED', None, ['skipped: ' + clean(s.get('why') or '') if s else 'no marker for this night'], [], node=cc)
@@ -244,12 +284,17 @@ def daily():
         row('apex', 'apex', a.get('market_date'), 'PASS' if ok else 'FAIL', a.get('records'), [f"{len(landed)} of {len(NODES)} landed", clean(a.get('close_line'))[:220]], [], node='apex', ark=len((a.get('ark') or {}).get('objects') or []) if (a.get('ark') or {}).get('enabled') else None)
     else: row('apex', 'apex', None, 'NOT LANDED', None, ['no apex-done.json for this night'], [])
     sas = os.environ.get('ISSUERWIRE_POND_SAS', '')
-    iw = ContainerClient.from_container_url(f'https://stgamnfrc.blob.core.windows.net/pond?{sas.lstrip("?")}') if sas else None
+    iw = ContainerClient.from_container_url(f'https://allooloostgiwfrc.blob.core.windows.net/pond?{sas.lstrip("?")}') if sas else None
     if not iw and DRY_DIR:   # laptop test only: the signed-in az reads the GSC-tenant pond with its own key (never on the job)
-        try: iw = client('stgamnfrc', az('storage', 'account', 'keys', 'list', '-n', 'stgamnfrc', '--subscription', '9e406344-81a4-4624-98de-a9c642a75d69', '--query', '[0].value', '-o', 'tsv', raw=True), 'pond')
+        try: iw = client('allooloostgiwfrc', az('storage', 'account', 'keys', 'list', '-n', 'allooloostgiwfrc', '-g', 'allooloo-iw-francecentral', '--query', '[0].value', '-o', 'tsv', raw=True), 'pond')
         except Exception as e: log('issuerwire pond not read on the laptop:', repr(e)[:160])
     for job, field in IW:
-        d = get_json(iw, f'ops/{NIGHT}/{job}/done.json') if iw else None; f = None if d or not iw else get_json(iw, f'ops/{NIGHT}/{job}/failed.json')
+        d = None; runs_ = []   # a job run again the same night writes done.json-2 ... beside: the row is the night's latest run, as Issuerwire's own close reads it
+        for sfx in (('', '-2', '-3', '-4') if iw else ()):
+            x = get_json(iw, f'ops/{NIGHT}/{job}/done.json{sfx}')
+            if x: d = x; runs_.append(x)
+        if job == 'stores' and len(runs_) > 1: d = {**d, field: sum(int(x.get(field) or 0) for x in runs_)}   # each run lands only rows the index did not hold: the night's landing is the sum
+        f = None if d or not iw else get_json(iw, f'ops/{NIGHT}/{job}/failed.json')
         if d:
             v = d.get('verdict') or ('FAIL' if 'FAIL' in (d.get('count_check'), d.get('signature_check')) else 'PASS')
             fl = [f'{k} {d[k]}' for k in ('count_check', 'signature_check', 'refused', 'window_short') if k in d and d[k] not in (None, False, 0)]
@@ -269,8 +314,25 @@ def daily():
     # ECO-OPS-01 (2026-10-28): the nightly rebuild of the SM-ECO-10060 set writes digest/rows/<night>/eco-ops.json (a same-night re-run lands beside as eco-ops-<n>.json)
     names = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{NIGHT}/eco-ops')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
     e = get_json(ops, names[-1]) if names else None
-    if e: row('eco-ops', 'eco', NIGHT, e.get('verdict'), e.get('hosts_changed'), (e.get('flags') or []) + ([] if e.get('rolled') else ['not rolled tonight']), e.get('hand_items') or [])
-    else: row('eco-ops', 'eco', None, 'NOT LANDED', None, ['no eco-ops row for this night'], [])
+    en = NIGHT
+    if not e:   # eco-ops runs weekly, started by the one job: a night without a run shows the latest run of the last eight nights with its age
+        for i in range(1, 9):
+            n_ = (datetime.date.fromisoformat(NIGHT) - datetime.timedelta(days=i)).isoformat()
+            nm = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{n_}/eco-ops')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
+            if nm: e = get_json(ops, nm[-1]); en = n_; break
+    if e: row('eco-ops', 'eco', en, e.get('verdict'), e.get('hosts_changed'), (e.get('flags') or []) + ([] if e.get('rolled') else ['not rolled tonight']) + ([] if en == NIGHT else [f'ran {(datetime.date.fromisoformat(NIGHT) - datetime.date.fromisoformat(en)).days} night(s) ago (weekly)']), e.get('hand_items') or [])
+    else: row('eco-ops', 'eco', None, 'NOT LANDED', None, ['no eco-ops row in the last eight nights'], [])
+    # AZURE-01 (2026-11-19): the country nodes (cmkg-nodes-ops, last step of the one weekly job) write digest/rows/<night>/country-nodes[-n].json; the row shows the
+    # latest run of the last eight nights with its age. No row in eight nights reads NOT LANDED.
+    try:
+        e = None; en = None
+        for i in range(0, 9):
+            n_ = (datetime.date.fromisoformat(NIGHT) - datetime.timedelta(days=i)).isoformat()
+            nm = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{n_}/country-nodes')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
+            if nm: e = get_json(ops, nm[-1]); en = n_; break
+        if e: row('country-nodes', 'nodes', en, e.get('verdict'), e.get('nodes_built'), [e.get('line')] + (e.get('flags') or [])[:6] + ([] if en == NIGHT else [f'ran {(datetime.date.fromisoformat(NIGHT) - datetime.date.fromisoformat(en)).days} night(s) ago (weekly)']), e.get('hand_items') or [])
+        else: row('country-nodes', 'nodes', None, 'NOT LANDED', None, ['no country-nodes row in the last eight nights'], [])
+    except Exception as ex: row('country-nodes', 'nodes', None, 'NOT LANDED', None, ['country-nodes row not read: ' + repr(ex)[:100]], [])
     # RCO-CHAIN (2026-10-30, RCO build memo v1.0 §7): the RCO line is the rco-chain agent's row, digest/rows/<night>/rco-chain[-n].json (the night's latest).
     # "RCO · receipts today · total · chain OK/FAIL · anchored yes/no · writers seen". No row = FAIL "RCO: no readout" — silence is a FAIL, never a blank.
     # (Was: the office laptop readout C:\MATTHEWKEDDY\RCO\READOUT\latest.json — retired with the laptop task RCO-readout-nightly.)
@@ -279,8 +341,18 @@ def daily():
     try:
         names = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{NIGHT}/rco-chain')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
         e = rco_row = get_json(ops, names[-1]) if names else None
-        if e: row('rco-chain', 'rco', e.get('day'), e.get('verdict'), e.get('receipts_day'), [e.get('line')] + (e.get('flags') or []), e.get('hand_items') or [])
-        else: row('rco-chain', 'rco', None, 'FAIL', None, ['RCO: no readout'], [])
+        # AZURE-01 (2026-11-19): the check runs every day and the digest once a week, so the row reads the last seven nights: tonight's row if it is in, else the
+        # latest one; every night whose latest row read FAIL, and every night with no row, is named in the flags, and a week with one reads FAIL.
+        wk = []; nd = datetime.date.fromisoformat(NIGHT)
+        for i in range(0, 7):
+            n_ = (nd - datetime.timedelta(days=i)).isoformat()
+            nm = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{n_}/rco-chain')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
+            wk.append((n_, get_json(ops, nm[-1]) if nm else None))
+        if not e: e = rco_row = next((r_ for _, r_ in wk if r_), None)
+        bad = [f"{n_} {'no readout' if r_ is None else 'FAIL'}" for n_, r_ in wk[1:] if r_ is None or r_.get('verdict') != 'PASS'] + ([f"{wk[0][0]} FAIL"] if wk[0][1] is not None and wk[0][1].get('verdict') != 'PASS' else [])
+        wflag = [f"receipt-chain check, last seven nights: {7 - len(bad) - (1 if wk[0][1] is None else 0)} PASS" + (' · NOT PASSED: ' + ', '.join(sorted(bad)) if bad else '') + (f' · {wk[0][0]} not yet run (daily 09:00 UTC, ALLOOLOO-DIGEST-1127A)' if wk[0][1] is None else '')]
+        if e: row('rco-chain', 'rco', e.get('day'), 'FAIL' if bad else e.get('verdict'), e.get('receipts_day'), [e.get('line')] + wflag + (e.get('flags') or []), e.get('hand_items') or [])
+        else: row('rco-chain', 'rco', None, 'FAIL', None, ['RCO: no readout in the last seven nights'], [])
         st = {'ledger': {'pending': 0}}
     except Exception as ex: row('rco-chain', 'rco', None, 'FAIL', None, ['RCO: no readout (' + repr(ex)[:100] + ')'], [])
     # OPS-ALLOOLOO step 1 + 4 (2026-10-30): rco-export — the door's nightly export (cron 30 5 * * * UTC) of the full receipts table and each key's Register slice to
@@ -306,20 +378,24 @@ def daily():
     # run of the last seven nights with its age — weekly, so a night without a run is not a FAIL; no row in seven nights is NOT LANDED.
     try:
         bk = None
-        for i in range(7):
+        for i in range(14):
             n_ = (datetime.date.fromisoformat(NIGHT) - datetime.timedelta(days=i)).isoformat()
             nm = sorted((b.name for b in ops.list_blobs(name_starts_with=f'digest/rows/{n_}/book-of-markets')), key=lambda x: int(re.search(r'-(\d+)\.json$', x).group(1)) if re.search(r'-(\d+)\.json$', x) else 1)
             if nm: bk = (n_, get_json(ops, nm[-1])); break
         if bk and bk[1]:
             b = bk[1]; age = (datetime.date.fromisoformat(NIGHT) - datetime.date.fromisoformat(bk[0])).days
             row('book-of-markets', 'book', bk[0], b.get('verdict'), b.get('sections_read'), [f"markets {b.get('markets')} · sections read {b.get('sections_read')} · fields changed {b.get('fields_changed')} · not-found {b.get('not_found')} · FAIL {b.get('fail')}" + (f' · ran {age} night(s) ago (weekly)' if age else ' · ran tonight')] + (b.get('flags') or []), b.get('hand_items') or [])
-        else: row('book-of-markets', 'book', None, 'NOT LANDED', None, ['no book-of-markets row in the last seven nights'], [])
+        else: row('book-of-markets', 'book', None, 'NOT LANDED', None, ['no book-of-markets row in the last fourteen nights'], [])
     except Exception as ex: row('book-of-markets', 'book', None, 'NOT LANDED', None, ['book row not read: ' + repr(ex)[:100]], [])
     # ORDER-037 §3.6 (2026-10-30): the mail step of the night before — the Logic App's runs read by this job's identity (Reader on the workflow). A digest whose
     # mail did not send carries a "mail FAIL <date>" row the next night; the digest file itself is already in the pond and the ark.
     try:
         pn = prev_night; wf = os.environ.get('DIGEST_LOGIC_APP', f'/subscriptions/{SUB}/resourceGroups/allooloo-cmkg-shared/providers/Microsoft.Logic/workflows/allooloo-ops-digest')
-        runs = az('rest', '--method', 'get', '--url', f"https://management.azure.com{wf}/runs?api-version=2016-06-01&$filter=startTime ge {pn}T14:00:00Z and startTime lt {NIGHT}T14:00:00Z")
+        # the mail of the last digest before this one (no digest, so no mail, on the nights between): the Logic App's runs from the moment that digest's mail blob was written
+        mb = sorted(ops.list_blobs(name_starts_with=f'mail/{pn}.json'), key=lambda b: b.last_modified)
+        if not mb: raise LookupError(f'no digest mail blob for {pn}: no digest was written that night')
+        t_a = (mb[0].last_modified - datetime.timedelta(minutes=2)).strftime('%Y-%m-%dT%H:%M:%SZ'); t_b = (mb[-1].last_modified + datetime.timedelta(hours=6)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        runs = az('rest', '--method', 'get', '--url', f"https://management.azure.com{wf}/runs?api-version=2016-06-01&$filter=startTime ge {t_a} and startTime lt {t_b}")
         st_ = [r['properties']['status'] for r in (runs or {}).get('value') or []]
         if 'Succeeded' in st_: row('digest-mail', 'digest', pn, 'PASS', st_.count('Succeeded'), [f'mail of {pn}: {len(st_)} run(s) · ' + ' '.join(st_)], [])
         else: row('digest-mail', 'digest', pn, 'FAIL', 0, [f'mail FAIL {pn}' + (f" ({' '.join(st_)})" if st_ else ' (no Logic App run)')], ['read the Logic App allooloo-ops-digest run history'])
@@ -343,6 +419,14 @@ def daily():
         j = (r.json() if r.status_code == 200 else {}).get('account', {}); tav = {'plan_usage': j.get('plan_usage'), 'plan_limit': j.get('plan_limit'), 'paygo_usage': j.get('paygo_usage'), 'paygo_limit': j.get('paygo_limit'), 'read_at': T0.isoformat()}
     except Exception as e: log('Tavily meter not read:', repr(e)[:160])
     labs = spend_of(spend_lines)
+    # ALLOOLOO-NIGHTLY-02 (2026-11-25): the spend line read "$0 tonight" beside a Tavily line of $211.36. The markets' Tavily lines carry credits, not
+    # dollars, so the sum of '$' figures missed them; and the Data Research coverage read's Perplexity cost was in no spend line at all. Both are
+    # now taken from the same ledgers the run's own lines use: each market guard's credits at $0.008, and each market's coverage read.
+    # ONE SWITCH BACK: the job environment DIGEST_SPEND_LEDGERS=0 (the spend line as it was).
+    if os.environ.get('DIGEST_SPEND_LEDGERS', '1') != '0':
+        _cr = sum(TAV_CR.values()); _pp = round(sum(RS_PP.values()), 2)
+        if _cr: e = labs.setdefault('Tavily', {'usd': 0.0, 'lines': 0}); e['usd'] = round(e['usd'] + _cr * 0.008, 2); e['credits'] = _cr
+        if _pp: labs['Perplexity (Data Research)'] = {'usd': _pp, 'lines': sum(1 for v in RS_PP.values() if v)}
     # DIGEST-CAP-01 (DAY ORDER 5, 2026-10-24): the capacity block — the limits read every morning, not found mid-chain.
     # Live tonight: doors answering (list_nodes on the resolver, then each node's public door /mcp.json), the Tavily balance left, lab $ this night, the
     # ledger backlog (RCO receipts written but not yet in the Confidential Ledger). As provisioned (ARM, which this job cannot read): environments against
@@ -392,7 +476,10 @@ def daily():
             e = get_json(led, f'{cc}.json') or {}
             if e.get('complete'):
                 x = bfx.get(cc) or {}; ys = sorted(int(y) for y in (x.get('years_done') or []))
-                closed.append(f"{cc} — years {ys[0]}–{ys[-1] if ys else ''} ({len(ys)}) · {x.get('manifests', '—')} manifests · ark {x.get('ark_objects_last_run', '—')} objects (run {x.get('last_run_night') or '—'})" if ys else f"{cc} — years not read")
+                # ALLOOLOO-DIGEST-1127A: "ark N of M objects · bytes" read from the ark against the store (was: the newest run's copy line, None after a completion check)
+                ak_ = (f"ark {fmt_n(x.get('ark_objects'))} of {fmt_n(x.get('ark_store_objects'))} objects · {fmt_n(x.get('ark_bytes'))} of {fmt_n(x.get('ark_store_bytes'))} bytes · {x.get('ark_check')}"
+                       if x.get('ark_check') in ('PASS', 'FAIL') else f"ark not read ({x.get('ark_error') or 'no backfill objects in the store'})")
+                closed.append(f"{cc} — years {ys[0]}–{ys[-1] if ys else ''} ({len(ys)}) · {x.get('manifests', '—')} manifests · {ak_}" if ys else f"{cc} — years not read")
             elif nxt is None: lf = e.get('left'); nxt = (f"{cc} (to do: {' '.join(str(y) for y in lf) if isinstance(lf, list) else lf})" if e else f'{cc} (no ledger entry yet)')
         fails = [f"{x['node']}: {x.get('fail_reason') or 'failed (no error line in its marker)'}" for x in BF if str(x.get('night') or '').startswith('FAILED')]
         bf_line = f"Backfill · closed: {' ; '.join(closed) or 'none'} · next waiting: {nxt or 'none (every market complete)'} · FAIL: {' ; '.join(fails) if fails else 'none'}"
@@ -403,16 +490,16 @@ def daily():
     try: ST, ST_LINES = state_block(ops, rows, cap)   # MORNING-01: the STATE block (before the sort; it reads tonight's rows)
     except Exception as e: ST, ST_LINES = {'error': repr(e)[:200]}, ['## STATE', '', f'STATE not generated (flag): {repr(e)[:200]}']
     # ORDER-037 §3.4 (OPS-ALLOOLOO 2026-10-30): FAIL rows sort to the top under the header (FAIL · HELD · DRIFT), then not landed, then PASS — stable within each
-    rank = lambda r: 0 if r['verdict'] in ('FAIL', 'HELD', 'DRIFT') else (1 if r['verdict'] == 'NOT LANDED' else 2)
+    rank = lambda r: 0 if r['verdict'] in ('FAIL', 'HELD', 'DRIFT', 'PUBLISHED') else (1 if r['verdict'] == 'NOT LANDED' else 2)
     rows.sort(key=rank)
     # OPS-06 B1 (CEO 2026-11-07): HELD counts on its own and is not a FAIL
-    n_pass = sum(1 for r in rows if r['verdict'] == 'PASS'); n_fail = sum(1 for r in rows if r['verdict'] == 'FAIL'); n_held = sum(1 for r in rows if r['verdict'] == 'HELD')
+    n_pass = sum(1 for r in rows if r['verdict'] == 'PASS'); n_fail = sum(1 for r in rows if r['verdict'] == 'FAIL'); n_held = sum(1 for r in rows if r['verdict'] == 'HELD'); n_pub = sum(1 for r in rows if r['verdict'] == 'PUBLISHED')
     n_drift = sum(1 for r in rows if r['verdict'] == 'DRIFT'); n_nl = sum(1 for r in rows if r['verdict'] == 'NOT LANDED')
     na = [r['as_of'] for r in rows if r['group'] == 'node' and r['as_of']]; nodes_asof = max(set(na), key=na.count) if na else '—'   # the as_of most nodes landed with
     iw_asof = next((r['as_of'] for r in rows if r['agent'] == 'issuerwire-close' and r['as_of']), '—')
     # OPS-06 B1: the CEO's subject line; a NOT LANDED or DRIFT count is appended only on a night that has one (so neither is hidden); SUBJECT_PREFIX for a check send
     subject = (os.environ.get('SUBJECT_PREFIX', '').strip() + ' ').lstrip() + f'Allooloo nightly · {NIGHT} · {n_pass} PASS · {n_fail} FAIL · {n_held} HELD · nodes {nodes_asof} · issuerwire {iw_asof}' \
-              + (f' · {n_nl} NOT LANDED' if n_nl else '') + (f' · {n_drift} DRIFT' if n_drift else '')
+              + (f' · {n_nl} NOT LANDED' if n_nl else '') + (f' · {n_drift} DRIFT' if n_drift else '') + (f' · {n_pub} held, published since' if n_pub else '')
     dj = {'night': NIGHT, 'subject': subject, 'pass': n_pass, 'fail': n_fail, 'held': n_held, 'not_landed': n_nl, 'estate_traffic_note': tr_note, 'drift': n_drift, 'nodes_as_of': nodes_asof, 'issuerwire_as_of': iw_asof, 'rows': rows, 'spend_by_lab': labs, 'spend_lines': [clean(l) for l in spend_lines],
           'tavily_meter': tav, 'capacity': cap, 'backfill': BF, 'backfill_line': bf_line, 'estate_traffic_line': tr_line, 'execution': EXEC, 'image': IMAGE_TAG, 'written_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'state': ST, 'note': 'OPS-06: FAIL counts FAIL only; HELD counted on its own; NOT LANDED is counted apart (schedule or no marker); DRIFT apart'}
     fmt = lambda v: '—' if v is None else (f'{v:,}' if isinstance(v, int) else str(v))
@@ -428,9 +515,11 @@ def daily():
     private = f'Private: allooloocmkgapex/ops/{NIGHT}/'
     pv = cap.get('provisioned') or {}; ev = pv.get('environments') or {}
     mk = cap.get('markets') or {}
+    tg = ev.get('tightest') or {}   # capacity_snapshot.py reads Azure's own environment limit per region (Microsoft.App usages); the typed 16 of 2026-10-24 is gone
+    ev_txt = (f"{ev.get('used', '—')} · Azure's limit is per region, tightest {tg.get('region', '—')} {tg.get('used', '—')} of {tg.get('limit', '—')}" if tg else f"{ev.get('used', '—')} of {ev.get('limit', '—')} ({ev.get('free', '—')} free)")
     cap_line0 = f"Markets · getissuer {mk.get('getissuer_nodes_live', '—')} nodes live · Issuerwire {mk.get('issuerwire_shown', '—')} shown + {mk.get('issuerwire_seeded_not_shown', '—')} seeded (shown after two green nights)"
     cap_line = (f"Capacity · doors answering {(cap.get('doors') or {}).get('answering', '—')} of {(cap.get('doors') or {}).get('live_nodes', '—')} live · "
-                f"jobs {(pv.get('jobs') or {}).get('count', '—')} · door apps {(pv.get('doors') or {}).get('apps', '—')} · environments {ev.get('used', '—')} of {ev.get('limit', '—')} ({ev.get('free', '—')} free) · "
+                f"jobs {(pv.get('jobs') or {}).get('count', '—')} · door apps {(pv.get('doors') or {}).get('apps', '—')} · environments {ev_txt} · "
                 f"regions in use {len(ev.get('regions') or [])} environments / {len((pv.get('stores') or {}).get('regions') or [])} stores · Tavily left {fmt(cap.get('tavily_left'))} · lab ${cap.get('lab_usd_night', 0):.2f} tonight · "
                 f"ledger backlog {cap.get('ledger_backlog', '—')} · provisioned as read {str(pv.get('read_utc', 'not read'))[:10]}")   # Line 0 (DAY ORDER 6): the Tavily figure prints through fmt (— when the meter was not read), so the line never stops the digest
     md = '\n'.join([f'# DIGEST · Allooloo nightly · {NIGHT}', '', subject, '', *ST_LINES, '', f'written by {EXEC} (image {IMAGE_TAG}) · private ops store, never public', '', '## Agents', '', *table, '', spend_line, '', meter, '', private, '',
