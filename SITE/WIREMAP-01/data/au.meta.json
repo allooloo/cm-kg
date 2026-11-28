@@ -1,0 +1,9 @@
+{
+ "market": "au",
+ "node": "au-cm-kg",
+ "backfill_years": {},
+ "live_files": 1874,
+ "live": 150141,
+ "live_also_backfill": 4,
+ "seconds": 19
+}

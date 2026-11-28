@@ -1,0 +1,1145 @@
+{
+ "sec.gov": {
+  "n": 8014938,
+  "markets": {
+   "us": 7923656,
+   "ca": 91282
+  },
+  "labels": [
+   "EDGAR | SEC EDGAR filing index"
+  ],
+  "issuers_seen": 50
+ },
+ "dart.fss.or.kr": {
+  "n": 646293,
+  "markets": {
+   "kr": 646293
+  },
+  "labels": [
+   "DART | DART (전자공시시스템) — filing"
+  ],
+  "issuers_seen": 50
+ },
+ "investegate.co.uk": {
+  "n": 408067,
+  "markets": {
+   "uk": 408067
+  },
+  "labels": [
+   "RNS | Regulatory announcement via Investegate (RNS)",
+   "PR Newswire | Regulatory announcement via Investegate (PRN)",
+   "GlobeNewswire | Regulatory announcement via Investegate (GNW)"
+  ],
+  "issuers_seen": 50
+ },
+ "www1.hkexnews.hk": {
+  "n": 165653,
+  "markets": {
+   "hk": 165653
+  },
+  "labels": [
+   "HKEXnews | HKEXnews (listed company information, title search)"
+  ],
+  "issuers_seen": 50
+ },
+ "asx.com.au": {
+  "n": 143448,
+  "markets": {
+   "au": 143448
+  },
+  "labels": [
+   "ASX | ASX announcements platform"
+  ],
+  "issuers_seen": 50
+ },
+ "nsearchives.nseindia.com": {
+  "n": 129355,
+  "markets": {
+   "in": 129355
+  },
+  "labels": [
+   "None | NSE corporate announcements (nseindia.com api/corporate-announcements)"
+  ],
+  "issuers_seen": 50
+ },
+ "find-and-update.company-information.service.gov.uk": {
+  "n": 111317,
+  "markets": {
+   "uk": 111317
+  },
+  "labels": [
+   " | Companies House",
+   "None | Companies House"
+  ],
+  "issuers_seen": 50
+ },
+ "mops.twse.com.tw": {
+  "n": 85840,
+  "markets": {
+   "tw": 85840
+  },
+  "labels": [
+   "None | MOPS 歷史重大訊息 (mops.twse.com.tw api t05st01 / t05st01_detail)"
+  ],
+  "issuers_seen": 50
+ },
+ "rad.cvm.gov.br": {
+  "n": 50290,
+  "markets": {
+   "br": 50290
+  },
+  "labels": [
+   "None | CVM open data IPE (dados.cvm.gov.br, RAD/ENET filings index)",
+   "None | CVM open data ITR (dados.cvm.gov.br, RAD/ENET filings index)",
+   "None | CVM open data DFP (dados.cvm.gov.br, RAD/ENET filings index)"
+  ],
+  "issuers_seen": 50
+ },
+ "view.news.eu.nasdaq.com": {
+  "n": 47201,
+  "markets": {
+   "se": 26704,
+   "fi": 14340,
+   "dk": 6157
+  },
+  "labels": [
+   "None | Nasdaq Stockholm company news (CNS)",
+   "None | Nasdaq Helsinki company news (OAM)",
+   "None | Nasdaq Copenhagen company news (CNS)"
+  ],
+  "issuers_seen": 50
+ },
+ "disclosure2.edinet-fsa.go.jp": {
+  "n": 46943,
+  "markets": {
+   "jp": 46943
+  },
+  "labels": [
+   "EDINET | EDINET (統合開示システム) — statutory filing"
+  ],
+  "issuers_seen": 50
+ },
+ "api.developer.deutsche-boerse.com": {
+  "n": 33700,
+  "markets": {
+   "de": 33700
+  },
+  "labels": [
+   "Eurex | Eurex Reference Data API — Expirations"
+  ],
+  "issuers_seen": 50
+ },
+ "newswire.ca": {
+  "n": 22228,
+  "markets": {
+   "ca": 22228
+  },
+  "labels": [
+   "Canada Newswire (CNW) | Canada Newswire (CNW)",
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 50
+ },
+ "apps.tmx.com": {
+  "n": 19513,
+  "markets": {
+   "ca": 19513
+  },
+  "labels": [
+   " | TSX Venture Exchange bulletin",
+   "None | TSX Venture Exchange bulletin",
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 50
+ },
+ "globenewswire.com": {
+  "n": 18810,
+  "markets": {
+   "ca": 8601,
+   "fr": 2913,
+   "au": 2475,
+   "uk": 2141,
+   "sg": 856,
+   "ch": 767
+  },
+  "labels": [
+   "GlobeNewswire | GlobeNewswire",
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 50
+ },
+ "newsweb.oslobors.no": {
+  "n": 18317,
+  "markets": {
+   "no": 18317
+  },
+  "labels": [
+   "None | Oslo Bors NewsWeb (OAM)"
+  ],
+  "issuers_seen": 50
+ },
+ "gpw.pl": {
+  "n": 16877,
+  "markets": {
+   "pl": 16877
+  },
+  "labels": [
+   "None | GPW ESPI/EBI reports (gpw.pl, action=GPWEspiReportUnion)"
+  ],
+  "issuers_seen": 50
+ },
+ "prnewswire.com": {
+  "n": 16306,
+  "markets": {
+   "ca": 9146,
+   "au": 1956,
+   "fr": 1484,
+   "uk": 1313,
+   "sg": 978,
+   "de": 655
+  },
+  "labels": [
+   "PR Newswire | PR Newswire"
+  ],
+  "issuers_seen": 50
+ },
+ "newsfilecorp.com": {
+  "n": 13969,
+  "markets": {
+   "ca": 12721,
+   "au": 715,
+   "uk": 180,
+   "fr": 132,
+   "sg": 114,
+   "ch": 62
+  },
+  "labels": [
+   "Newsfile | Newsfile",
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 50
+ },
+ "bmv.com.mx": {
+  "n": 13044,
+  "markets": {
+   "mx": 13044
+  },
+  "labels": [
+   "None | BMV issuer page (informcioncorporativa, EMISNET)",
+   "None | BMV issuer page (eventosrelevantes, EMISNET)",
+   "None | BMV issuer page (informacionfinanciera, EMISNET)"
+  ],
+  "issuers_seen": 50
+ },
+ "emarketstorage.it": {
+  "n": 11199,
+  "markets": {
+   "it": 11199
+  },
+  "labels": [
+   "None | eMarket STORAGE (Consob-authorised storage)"
+  ],
+  "issuers_seen": 50
+ },
+ "bdif.amf-france.org": {
+  "n": 9421,
+  "markets": {
+   "fr": 9421
+  },
+  "labels": [
+   "AMF BDIF | AMF BDIF regulatory information"
+  ],
+  "issuers_seen": 50
+ },
+ "links.sgx.com": {
+  "n": 6800,
+  "markets": {
+   "sg": 6800
+  },
+  "labels": [
+   "SGXNet | SGXNet (links.sgx.com announcement page)",
+   "SGXNet | SGXNet (links.sgx.com document)",
+   "SGXNet | SGXNet"
+  ],
+  "issuers_seen": 50
+ },
+ "businesswire.com": {
+  "n": 6517,
+  "markets": {
+   "ca": 2089,
+   "fr": 1348,
+   "au": 980,
+   "uk": 959,
+   "ch": 380,
+   "sg": 357
+  },
+  "labels": [
+   "Business Wire | Business Wire"
+  ],
+  "issuers_seen": 50
+ },
+ "athens.euronext.com": {
+  "n": 6257,
+  "markets": {
+   "gr": 6257
+  },
+  "labels": [
+   "None | Euronext Athens issuer announcements"
+  ],
+  "issuers_seen": 50
+ },
+ "nsearchives.nseindia.in": {
+  "n": 6010,
+  "markets": {
+   "in": 6010
+  },
+  "labels": [
+   "None | NSE corporate announcements (nseindia.com api/corporate-announcements)"
+  ],
+  "issuers_seen": 50
+ },
+ "1info.it": {
+  "n": 5114,
+  "markets": {
+   "it": 5114
+  },
+  "labels": [
+   "None | 1INFO (Consob-authorised storage, Computershare)"
+  ],
+  "issuers_seen": 50
+ },
+ "sistemasweb.b3.com.br": {
+  "n": 4506,
+  "markets": {
+   "br": 4506
+  },
+  "labels": [
+   "None | B3 Plantao de Noticias (sistemasweb.b3.com.br, agencia=18)"
+  ],
+  "issuers_seen": 50
+ },
+ "cnmv.es": {
+  "n": 4392,
+  "markets": {
+   "es": 4392
+  },
+  "labels": [
+   "None | CNMV Otra informacion relevante",
+   "None | CNMV Informacion privilegiada"
+  ],
+  "issuers_seen": 50
+ },
+ "eqs-news.com": {
+  "n": 3793,
+  "markets": {
+   "de": 3035,
+   "ch": 757,
+   "kr": 1
+  },
+  "labels": [
+   "EQS News | EQS News",
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 50
+ },
+ "direct.euronext.com": {
+  "n": 3320,
+  "markets": {
+   "ie": 3320
+  },
+  "labels": [
+   "None | Euronext Dublin RIS feed",
+   "None | Euronext Dublin OAM"
+  ],
+  "issuers_seen": 22
+ },
+ "dfm.ae": {
+  "n": 2892,
+  "markets": {
+   "ae": 2892
+  },
+  "labels": [
+   "None | DFM eFSAH disclosures (api2.dfm.ae/efsah/v1/prototype_efsah, announcement_type=Disclosure)"
+  ],
+  "issuers_seen": 50
+ },
+ "afm.nl": {
+  "n": 2871,
+  "markets": {
+   "nl": 2871
+  },
+  "labels": [
+   "AFM | AFM register — inside information",
+   "AFM | AFM register — directors' and supervisory board transactions",
+   "AFM | AFM register — financial reporting"
+  ],
+  "issuers_seen": 50
+ },
+ "webapi.fsma.be": {
+  "n": 2633,
+  "markets": {
+   "be": 2633
+  },
+  "labels": [
+   "None | FSMA STORI (OAM)"
+  ],
+  "issuers_seen": 50
+ },
+ "cmvm.pt": {
+  "n": 2464,
+  "markets": {
+   "pt": 2464
+  },
+  "labels": [
+   "None | CMVM SDI (cmvm.pt information disclosure system, OAM Portugal)"
+  ],
+  "issuers_seen": 46
+ },
+ "my.oekb.at": {
+  "n": 2062,
+  "markets": {
+   "at": 2062
+  },
+  "labels": [
+   "None | OeKB OAM Issuer Info (issuerinfo.oekb.at)"
+  ],
+  "issuers_seen": 50
+ },
+ "thecse.com": {
+  "n": 1732,
+  "markets": {
+   "ca": 1732
+  },
+  "labels": [
+   " | CSE bulletin",
+   "None | CSE bulletin"
+  ],
+  "issuers_seen": 50
+ },
+ "aquis.eu": {
+  "n": 1441,
+  "markets": {
+   "uk": 1441
+  },
+  "labels": [
+   "RNS (via Aquis) | Aquis Stock Exchange announcements"
+  ],
+  "issuers_seen": 50
+ },
+ "actusnews.com": {
+  "n": 1236,
+  "markets": {
+   "fr": 1236
+  },
+  "labels": [
+   "Actusnews | Actusnews"
+  ],
+  "issuers_seen": 50
+ },
+ "thenewswire.com": {
+  "n": 1200,
+  "markets": {
+   "ca": 1200
+  },
+  "labels": [
+   "TheNewswire | TheNewswire"
+  ],
+  "issuers_seen": 50
+ },
+ "biva.mx": {
+  "n": 1037,
+  "markets": {
+   "mx": 1037
+  },
+  "labels": [
+   "None | BIVA banco de informacion (biva.mx /emisoras/banco-informacion)"
+  ],
+  "issuers_seen": 17
+ },
+ "content.bsx.com": {
+  "n": 988,
+  "markets": {
+   "bm": 988
+  },
+  "labels": [
+   "None | BSX company page \"Financial & Other Information\" (bsx.com/company/<id>)"
+  ],
+  "issuers_seen": 27
+ },
+ "shab.ch": {
+  "n": 726,
+  "markets": {
+   "ch": 726
+  },
+  "labels": [
+   "None | SHAB / FOSC commercial register publication"
+  ],
+  "issuers_seen": 50
+ },
+ "(no url)": {
+  "n": 525,
+  "markets": {
+   "es": 525
+  },
+  "labels": [
+   "None | CNMV Otra informacion relevante"
+  ],
+  "issuers_seen": 50
+ },
+ "bizfile.gov.sg": {
+  "n": 484,
+  "markets": {
+   "sg": 484
+  },
+  "labels": [
+   " | ACRA register",
+   "None | ACRA register"
+  ],
+  "issuers_seen": 50
+ },
+ "edge.prnewswire.com": {
+  "n": 442,
+  "markets": {
+   "ca": 211,
+   "au": 78,
+   "uk": 46,
+   "sg": 41,
+   "ch": 23,
+   "fr": 20
+  },
+  "labels": [
+   "PR Newswire | PR Newswire"
+  ],
+  "issuers_seen": 50
+ },
+ "api.newsfilecorp.com": {
+  "n": 361,
+  "markets": {
+   "ca": 238,
+   "au": 63,
+   "uk": 23,
+   "sg": 12,
+   "de": 10,
+   "fr": 9
+  },
+  "labels": [
+   "Newsfile | Newsfile"
+  ],
+  "issuers_seen": 50
+ },
+ "dl.luxse.com": {
+  "n": 317,
+  "markets": {
+   "lu": 317
+  },
+  "labels": [
+   "None | LuxSE OAM (www.luxse.com OAM search; graphqlaz.luxse.com oamSubmissionsSearch)"
+  ],
+  "issuers_seen": 11
+ },
+ "csx.ky": {
+  "n": 277,
+  "markets": {
+   "ky": 277
+  },
+  "labels": [
+   "None | CSX announcements (csx.ky instrument page \"Related Announcements\")"
+  ],
+  "issuers_seen": 50
+ },
+ "pse.cz": {
+  "n": 245,
+  "markets": {
+   "cz": 245
+  },
+  "labels": [
+   "None | PSE issuer reports API (exchange); CNB OAM unreachable (ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it)",
+   "None | PSE news API (exchange); CNB OAM unreachable (ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it)",
+   "None | PSE issuer reports API (exchange); CNB OAM reachable (parser not built)"
+  ],
+  "issuers_seen": 31
+ },
+ "tisegroup.com": {
+  "n": 207,
+  "markets": {
+   "je": 207
+  },
+  "labels": [
+   "None | TISE market news (tisegroup.com /api/companynews)"
+  ],
+  "issuers_seen": 20
+ },
+ "nsx.com.au": {
+  "n": 174,
+  "markets": {
+   "au": 174
+  },
+  "labels": [
+   "NSX | NSX company announcements feed"
+  ],
+  "issuers_seen": 36
+ },
+ "accessnewswire.com": {
+  "n": 162,
+  "markets": {
+   "de": 45,
+   "ca": 44,
+   "sg": 41,
+   "ch": 32
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 50
+ },
+ "connectonline.asic.gov.au": {
+  "n": 142,
+  "markets": {
+   "au": 142
+  },
+  "labels": [
+   "None | ASIC company register"
+  ],
+  "issuers_seen": 50
+ },
+ "irw-press.com": {
+  "n": 134,
+  "markets": {
+   "ch": 129,
+   "de": 5
+  },
+  "labels": [
+   "IRW-Press | IRW-Press"
+  ],
+  "issuers_seen": 13
+ },
+ "prnewswire.co.uk": {
+  "n": 117,
+  "markets": {
+   "uk": 117
+  },
+  "labels": [
+   "PR Newswire | PR Newswire"
+  ],
+  "issuers_seen": 45
+ },
+ "newshub.medianet.com.au": {
+  "n": 91,
+  "markets": {
+   "au": 91
+  },
+  "labels": [
+   "Medianet | Medianet"
+  ],
+  "issuers_seen": 50
+ },
+ "www2.newsfilecorp.com": {
+  "n": 90,
+  "markets": {
+   "ca": 90
+  },
+  "labels": [
+   "Newsfile | Newsfile"
+  ],
+  "issuers_seen": 50
+ },
+ "accesswire.com": {
+  "n": 89,
+  "markets": {
+   "ca": 80,
+   "au": 6,
+   "uk": 3
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 50
+ },
+ "media-outreach.com": {
+  "n": 54,
+  "markets": {
+   "sg": 54
+  },
+  "labels": [
+   "Media OutReach | Media OutReach"
+  ],
+  "issuers_seen": 26
+ },
+ "pressetext.com": {
+  "n": 37,
+  "markets": {
+   "de": 31,
+   "ch": 6
+  },
+  "labels": [
+   "pressetext | pressetext"
+  ],
+  "issuers_seen": 21
+ },
+ "live.euronext.com": {
+  "n": 8,
+  "markets": {
+   "fr": 7,
+   "nl": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 7
+ },
+ "jpx.co.jp": {
+  "n": 8,
+  "markets": {
+   "jp": 8
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 8
+ },
+ "ml.globenewswire.com": {
+  "n": 7,
+  "markets": {
+   "de": 4,
+   "ca": 2,
+   "fr": 1
+  },
+  "labels": [
+   "GlobeNewswire | GlobeNewswire"
+  ],
+  "issuers_seen": 5
+ },
+ "prwire.com.au": {
+  "n": 5,
+  "markets": {
+   "au": 5
+  },
+  "labels": [
+   "PRWire | PRWire"
+  ],
+  "issuers_seen": 4
+ },
+ "ml-eu.globenewswire.com": {
+  "n": 5,
+  "markets": {
+   "fr": 3,
+   "ch": 1,
+   "de": 1
+  },
+  "labels": [
+   "GlobeNewswire | GlobeNewswire"
+  ],
+  "issuers_seen": 4
+ },
+ "luxse.com": {
+  "n": 5,
+  "markets": {
+   "lu": 5
+  },
+  "labels": [
+   "None | LuxSE OAM (www.luxse.com OAM search; graphqlaz.luxse.com oamSubmissionsSearch)"
+  ],
+  "issuers_seen": 3
+ },
+ "hong-kong.media-outreach.com": {
+  "n": 5,
+  "markets": {
+   "sg": 5
+  },
+  "labels": [
+   "Media OutReach | Media OutReach"
+  ],
+  "issuers_seen": 3
+ },
+ "bayer.com": {
+  "n": 4,
+  "markets": {
+   "de": 4
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "asml.com": {
+  "n": 4,
+  "markets": {
+   "nl": 4
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "wireapp.newsfilecorp.com": {
+  "n": 3,
+  "markets": {
+   "ca": 3
+  },
+  "labels": [
+   "Newsfile | Newsfile"
+  ],
+  "issuers_seen": 3
+ },
+ "pix-cus-s3-argan-assets.s3.gra.io.cloud.ovh.net": {
+  "n": 3,
+  "markets": {
+   "fr": 3
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "listcorp.com": {
+  "n": 2,
+  "markets": {
+   "au": 2
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 2
+ },
+ "tipranks.com": {
+  "n": 2,
+  "markets": {
+   "au": 2
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 2
+ },
+ "mma.prnewswire.com": {
+  "n": 2,
+  "markets": {
+   "au": 1,
+   "nl": 1
+  },
+  "labels": [
+   "PR Newswire | PR Newswire"
+  ],
+  "issuers_seen": 2
+ },
+ "tnw-a.thenewswire.com": {
+  "n": 2,
+  "markets": {
+   "ca": 2
+  },
+  "labels": [
+   "TheNewswire | TheNewswire"
+  ],
+  "issuers_seen": 2
+ },
+ "mmx.prnewswire.com": {
+  "n": 2,
+  "markets": {
+   "ca": 2
+  },
+  "labels": [
+   "PR Newswire | PR Newswire"
+  ],
+  "issuers_seen": 2
+ },
+ "alpine-select.ch": {
+  "n": 2,
+  "markets": {
+   "ch": 2
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 2
+ },
+ "dont-nod-bourse.actusnews.com": {
+  "n": 2,
+  "markets": {
+   "fr": 2
+  },
+  "labels": [
+   "Actusnews | Actusnews"
+  ],
+  "issuers_seen": 1
+ },
+ "static.ferrovial.com": {
+  "n": 2,
+  "markets": {
+   "nl": 2
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "china.media-outreach.com": {
+  "n": 2,
+  "markets": {
+   "sg": 2
+  },
+  "labels": [
+   "Media OutReach | Media OutReach"
+  ],
+  "issuers_seen": 2
+ },
+ "acnnewswire.com": {
+  "n": 2,
+  "markets": {
+   "sg": 2
+  },
+  "labels": [
+   "ACN Newswire | ACN Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "newswire.iguana2.com": {
+  "n": 1,
+  "markets": {
+   "au": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "bhagwanmarine.com": {
+  "n": 1,
+  "markets": {
+   "au": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "medianet.com.au": {
+  "n": 1,
+  "markets": {
+   "au": 1
+  },
+  "labels": [
+   "Medianet | Medianet"
+  ],
+  "issuers_seen": 1
+ },
+ "finanznachrichten.de": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 1
+ },
+ "files.newsfilecorp.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "Newsfile | Newsfile"
+  ],
+  "issuers_seen": 1
+ },
+ "company-997373.suite.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "blog.newsfilecorp.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "Newsfile | Newsfile"
+  ],
+  "issuers_seen": 1
+ },
+ "kidozinc.suite.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "finance.yahoo.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 1
+ },
+ "company-999052.suite.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "company-999048.suite.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "ca": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "alcon.com": {
+  "n": 1,
+  "markets": {
+   "ch": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "investors.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "de": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ },
+ "markets.ft.com": {
+  "n": 1,
+  "markets": {
+   "de": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "wallstreet-online.de": {
+  "n": 1,
+  "markets": {
+   "de": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "rising-stone-finance.actusnews.com": {
+  "n": 1,
+  "markets": {
+   "fr": 1
+  },
+  "labels": [
+   "Actusnews | Actusnews"
+  ],
+  "issuers_seen": 1
+ },
+ "rss.globenewswire.com": {
+  "n": 1,
+  "markets": {
+   "fr": 1
+  },
+  "labels": [
+   "GlobeNewswire | GlobeNewswire"
+  ],
+  "issuers_seen": 1
+ },
+ "n.news.naver.com": {
+  "n": 1,
+  "markets": {
+   "kr": 1
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 1
+ },
+ "en.fnnews.com": {
+  "n": 1,
+  "markets": {
+   "kr": 1
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 1
+ },
+ "corbion.com": {
+  "n": 1,
+  "markets": {
+   "nl": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "akzonobel.com": {
+  "n": 1,
+  "markets": {
+   "nl": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "ctp.eu": {
+  "n": 1,
+  "markets": {
+   "nl": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "azerion.com": {
+  "n": 1,
+  "markets": {
+   "nl": 1
+  },
+  "labels": [
+   "None | issuer news (Grok)"
+  ],
+  "issuers_seen": 1
+ },
+ "stocktitan.net": {
+  "n": 1,
+  "markets": {
+   "nl": 1
+  },
+  "labels": [
+   "None | Grok live (web + X search)"
+  ],
+  "issuers_seen": 1
+ },
+ "app.accessnewswire.com": {
+  "n": 1,
+  "markets": {
+   "sg": 1
+  },
+  "labels": [
+   "ACCESS Newswire | ACCESS Newswire"
+  ],
+  "issuers_seen": 1
+ }
+}

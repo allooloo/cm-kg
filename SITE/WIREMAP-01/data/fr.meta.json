@@ -1,0 +1,9 @@
+{
+ "market": "fr",
+ "node": "fr-cm-kg",
+ "backfill_years": {},
+ "live_files": 712,
+ "live": 16581,
+ "live_also_backfill": 13,
+ "seconds": 11
+}

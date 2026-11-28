@@ -1,0 +1,2030 @@
+{
+ "order": "ALLOOLOO-WIREMAP-01",
+ "read_only": true,
+ "markets": {
+  "ae": {
+   "disclosures": 2892,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 2892
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 548
+    },
+    "2026": {
+     "exchange": 2344
+    }
+   },
+   "top_90": [
+    {
+     "source": "DFM disclosures",
+     "class": "exchange",
+     "disclosures": 2892,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "at": {
+   "disclosures": 2062,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 2062
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 254
+    },
+    "2026": {
+     "regulator": 1808
+    }
+   },
+   "top_90": [
+    {
+     "source": "OeKB OAM",
+     "class": "regulator",
+     "disclosures": 2062,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "au": {
+   "disclosures": 150141,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 143622,
+    "regulator": 142,
+    "wire": 6372,
+    "news": 4,
+    "company": 1
+   },
+   "by_class_share": {
+    "exchange": 0.9566,
+    "regulator": 0.0009,
+    "wire": 0.0424,
+    "news": 0.0,
+    "company": 0.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 43451,
+     "regulator": 68,
+     "wire": 703
+    },
+    "2026": {
+     "exchange": 100171,
+     "wire": 5669,
+     "regulator": 74,
+     "news": 4,
+     "company": 1
+    }
+   },
+   "top_90": [
+    {
+     "source": "ASX announcements",
+     "class": "exchange",
+     "disclosures": 143448,
+     "share": 0.9554
+    }
+   ],
+   "wire_issuers": 745,
+   "issuers_more_than_one_wire": 370,
+   "wire_switches": 1077,
+   "same_release_on_2plus_sources": 16,
+   "duplicate_source_pairs": [
+    [
+     "ASX announcements + GlobeNewswire",
+     8
+    ],
+    [
+     "Newsfile + PR Newswire",
+     3
+    ],
+    [
+     "ASX announcements + PRWire",
+     1
+    ],
+    [
+     "ASX announcements + Iguana2 newswire",
+     1
+    ],
+    [
+     "ASX announcements + PR Newswire",
+     1
+    ]
+   ],
+   "third_party": {
+    "law firm / investor-alert notice": 733,
+    "possible: title names neither the company nor its ticker": 1375,
+    "news or aggregator site": 4,
+    "tagged with another company's ticker": 6
+   },
+   "third_party_certain": 743,
+   "third_party_possible": 1375,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0424,
+   "official_share": 0.9575
+  },
+  "be": {
+   "disclosures": 2633,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 2633
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 395
+    },
+    "2026": {
+     "regulator": 2238
+    }
+   },
+   "top_90": [
+    {
+     "source": "FSMA STORI",
+     "class": "regulator",
+     "disclosures": 2633,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "bm": {
+   "disclosures": 988,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 988
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 148
+    },
+    "2026": {
+     "exchange": 840
+    }
+   },
+   "top_90": [
+    {
+     "source": "BSX",
+     "class": "exchange",
+     "disclosures": 988,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "br": {
+   "disclosures": 54796,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 4506,
+    "regulator": 50290
+   },
+   "by_class_share": {
+    "exchange": 0.0822,
+    "regulator": 0.9178
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 9582
+    },
+    "2026": {
+     "exchange": 4506,
+     "regulator": 40708
+    }
+   },
+   "top_90": [
+    {
+     "source": "CVM RAD/ENET",
+     "class": "regulator",
+     "disclosures": 50290,
+     "share": 0.9178
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "ca": {
+   "disclosures": 169192,
+   "years_on_record": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "regulator": 91282,
+    "wire": 56663,
+    "exchange": 21245,
+    "news": 2
+   },
+   "by_class_share": {
+    "regulator": 0.5395,
+    "wire": 0.3349,
+    "exchange": 0.1256,
+    "news": 0.0
+   },
+   "by_year": {
+    "2021": {
+     "regulator": 11373,
+     "wire": 4087,
+     "exchange": 4094
+    },
+    "2022": {
+     "wire": 4238,
+     "regulator": 12509,
+     "exchange": 3327
+    },
+    "2023": {
+     "wire": 4393,
+     "regulator": 15486,
+     "exchange": 3349
+    },
+    "2024": {
+     "regulator": 17470,
+     "wire": 4480,
+     "exchange": 3320
+    },
+    "2025": {
+     "wire": 8868,
+     "regulator": 19403,
+     "exchange": 3943
+    },
+    "2026": {
+     "regulator": 15041,
+     "wire": 30597,
+     "exchange": 3212,
+     "news": 2
+    }
+   },
+   "top_90": [
+    {
+     "source": "SEC EDGAR",
+     "class": "regulator",
+     "disclosures": 91282,
+     "share": 0.5395
+    },
+    {
+     "source": "Canada Newswire (CNW)",
+     "class": "wire",
+     "disclosures": 22228,
+     "share": 0.1314
+    },
+    {
+     "source": "TSX Venture bulletin",
+     "class": "exchange",
+     "disclosures": 19513,
+     "share": 0.1153
+    },
+    {
+     "source": "Newsfile",
+     "class": "wire",
+     "disclosures": 13054,
+     "share": 0.0772
+    },
+    {
+     "source": "PR Newswire",
+     "class": "wire",
+     "disclosures": 9359,
+     "share": 0.0553
+    }
+   ],
+   "wire_issuers": 2569,
+   "issuers_more_than_one_wire": 1095,
+   "wire_switches": 3016,
+   "same_release_on_2plus_sources": 258,
+   "duplicate_source_pairs": [
+    [
+     "Canada Newswire (CNW) + PR Newswire",
+     236
+    ],
+    [
+     "Newsfile + PR Newswire",
+     8
+    ],
+    [
+     "Canada Newswire (CNW) + Newsfile + PR Newswire",
+     5
+    ],
+    [
+     "Canada Newswire (CNW) + Newsfile",
+     4
+    ],
+    [
+     "GlobeNewswire + Newsfile",
+     3
+    ]
+   ],
+   "third_party": {
+    "possible: title names neither the company nor its ticker": 2623,
+    "law firm / investor-alert notice": 857,
+    "news or aggregator site": 2,
+    "tagged with another company's ticker": 1
+   },
+   "third_party_certain": 860,
+   "third_party_possible": 2623,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.3349,
+   "official_share": 0.6651
+  },
+  "ch": {
+   "disclosures": 3519,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 726,
+    "wire": 2790,
+    "company": 1,
+    "news": 2
+   },
+   "by_class_share": {
+    "regulator": 0.2063,
+    "wire": 0.7928,
+    "company": 0.0003,
+    "news": 0.0006
+   },
+   "by_year": {
+    "2025": {
+     "wire": 232,
+     "regulator": 125
+    },
+    "2026": {
+     "regulator": 601,
+     "wire": 2558,
+     "company": 1,
+     "news": 2
+    }
+   },
+   "top_90": [
+    {
+     "source": "GlobeNewswire",
+     "class": "wire",
+     "disclosures": 768,
+     "share": 0.2182
+    },
+    {
+     "source": "EQS News",
+     "class": "wire",
+     "disclosures": 757,
+     "share": 0.2151
+    },
+    {
+     "source": "SHAB commercial register",
+     "class": "regulator",
+     "disclosures": 726,
+     "share": 0.2063
+    },
+    {
+     "source": "PR Newswire",
+     "class": "wire",
+     "disclosures": 652,
+     "share": 0.1853
+    },
+    {
+     "source": "Business Wire",
+     "class": "wire",
+     "disclosures": 380,
+     "share": 0.108
+    }
+   ],
+   "wire_issuers": 159,
+   "issuers_more_than_one_wire": 61,
+   "wire_switches": 217,
+   "same_release_on_2plus_sources": 4,
+   "duplicate_source_pairs": [
+    [
+     "Business Wire + EQS News",
+     4
+    ]
+   ],
+   "third_party": {
+    "law firm / investor-alert notice": 430,
+    "possible: title names neither the company nor its ticker": 1061,
+    "tagged with another company's ticker": 10,
+    "news or aggregator site": 2
+   },
+   "third_party_certain": 442,
+   "third_party_possible": 1061,
+   "not_disclosures": {},
+   "kind": "wire market",
+   "wire_share": 0.7928,
+   "official_share": 0.2063
+  },
+  "cz": {
+   "disclosures": 245,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 245
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 127
+    },
+    "2026": {
+     "exchange": 118
+    }
+   },
+   "top_90": [
+    {
+     "source": "Prague Stock Exchange",
+     "class": "exchange",
+     "disclosures": 245,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "de": {
+   "disclosures": 4789,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "wire": 4783,
+    "news": 2,
+    "company": 4
+   },
+   "by_class_share": {
+    "wire": 0.9987,
+    "news": 0.0004,
+    "company": 0.0008
+   },
+   "by_year": {
+    "2025": {
+     "wire": 297
+    },
+    "2026": {
+     "wire": 4486,
+     "news": 2,
+     "company": 4
+    }
+   },
+   "top_90": [
+    {
+     "source": "EQS News",
+     "class": "wire",
+     "disclosures": 3035,
+     "share": 0.6337
+    },
+    {
+     "source": "PR Newswire",
+     "class": "wire",
+     "disclosures": 673,
+     "share": 0.1405
+    },
+    {
+     "source": "GlobeNewswire",
+     "class": "wire",
+     "disclosures": 608,
+     "share": 0.127
+    }
+   ],
+   "wire_issuers": 350,
+   "issuers_more_than_one_wire": 130,
+   "wire_switches": 351,
+   "same_release_on_2plus_sources": 3,
+   "duplicate_source_pairs": [
+    [
+     "EQS News + PR Newswire",
+     3
+    ]
+   ],
+   "third_party": {
+    "possible: title names neither the company nor its ticker": 938,
+    "law firm / investor-alert notice": 343,
+    "tagged with another company's ticker": 4,
+    "news or aggregator site": 2
+   },
+   "third_party_certain": 349,
+   "third_party_possible": 938,
+   "not_disclosures": {
+    "Eurex reference data (derivative expiries)": 33700
+   },
+   "kind": "wire market",
+   "wire_share": 0.9987,
+   "official_share": 0.0
+  },
+  "dk": {
+   "disclosures": 6157,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 6157
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 1199
+    },
+    "2026": {
+     "exchange": 4958
+    }
+   },
+   "top_90": [
+    {
+     "source": "Nasdaq Nordic company news",
+     "class": "exchange",
+     "disclosures": 6157,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "es": {
+   "disclosures": 4917,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 4917
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 732
+    },
+    "2026": {
+     "regulator": 4185
+    }
+   },
+   "top_90": [
+    {
+     "source": "CNMV",
+     "class": "regulator",
+     "disclosures": 4392,
+     "share": 0.8932
+    },
+    {
+     "source": "(no source address)",
+     "class": "regulator",
+     "disclosures": 525,
+     "share": 0.1068
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "fi": {
+   "disclosures": 14340,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 14340
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 2471
+    },
+    "2026": {
+     "exchange": 11869
+    }
+   },
+   "top_90": [
+    {
+     "source": "Nasdaq Nordic company news",
+     "class": "exchange",
+     "disclosures": 14340,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "fr": {
+   "disclosures": 16581,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "wire": 7150,
+    "regulator": 9421,
+    "exchange": 7,
+    "company": 3
+   },
+   "by_class_share": {
+    "wire": 0.4312,
+    "regulator": 0.5682,
+    "exchange": 0.0004,
+    "company": 0.0002
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 1735,
+     "wire": 752
+    },
+    "2026": {
+     "wire": 6398,
+     "regulator": 7686,
+     "exchange": 7,
+     "company": 3
+    }
+   },
+   "top_90": [
+    {
+     "source": "AMF BDIF",
+     "class": "regulator",
+     "disclosures": 9421,
+     "share": 0.5682
+    },
+    {
+     "source": "GlobeNewswire",
+     "class": "wire",
+     "disclosures": 2918,
+     "share": 0.176
+    },
+    {
+     "source": "PR Newswire",
+     "class": "wire",
+     "disclosures": 1504,
+     "share": 0.0907
+    },
+    {
+     "source": "Business Wire",
+     "class": "wire",
+     "disclosures": 1348,
+     "share": 0.0813
+    }
+   ],
+   "wire_issuers": 409,
+   "issuers_more_than_one_wire": 96,
+   "wire_switches": 315,
+   "same_release_on_2plus_sources": 1,
+   "duplicate_source_pairs": [
+    [
+     "Actusnews + PR Newswire",
+     1
+    ]
+   ],
+   "third_party": {
+    "law firm / investor-alert notice": 828,
+    "possible: title names neither the company nor its ticker": 1638,
+    "tagged with another company's ticker": 15
+   },
+   "third_party_certain": 843,
+   "third_party_possible": 1638,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.4312,
+   "official_share": 0.5686
+  },
+  "gr": {
+   "disclosures": 6257,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 6257
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 994
+    },
+    "2026": {
+     "exchange": 5263
+    }
+   },
+   "top_90": [
+    {
+     "source": "Euronext Athens",
+     "class": "exchange",
+     "disclosures": 6257,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "hk": {
+   "disclosures": 165653,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "exchange": 165653
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 15298
+    },
+    "2026": {
+     "exchange": 150355
+    }
+   },
+   "top_90": [
+    {
+     "source": "HKEXnews",
+     "class": "exchange",
+     "disclosures": 165653,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "ie": {
+   "disclosures": 3320,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 3320
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 448
+    },
+    "2026": {
+     "exchange": 2872
+    }
+   },
+   "top_90": [
+    {
+     "source": "Euronext Dublin RIS",
+     "class": "exchange",
+     "disclosures": 3320,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "in": {
+   "disclosures": 135365,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 135365
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 19062
+    },
+    "2026": {
+     "exchange": 116303
+    }
+   },
+   "top_90": [
+    {
+     "source": "NSE announcements",
+     "class": "exchange",
+     "disclosures": 135365,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "it": {
+   "disclosures": 16313,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 16313
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 2563
+    },
+    "2026": {
+     "regulator": 13750
+    }
+   },
+   "top_90": [
+    {
+     "source": "eMarket STORAGE (Consob OAM)",
+     "class": "regulator",
+     "disclosures": 11199,
+     "share": 0.6865
+    },
+    {
+     "source": "1INFO (Consob OAM)",
+     "class": "regulator",
+     "disclosures": 5114,
+     "share": 0.3135
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "je": {
+   "disclosures": 207,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 207
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 23
+    },
+    "2026": {
+     "exchange": 184
+    }
+   },
+   "top_90": [
+    {
+     "source": "TISE market news",
+     "class": "exchange",
+     "disclosures": 207,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "jp": {
+   "disclosures": 46951,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 46943,
+    "exchange": 8
+   },
+   "by_class_share": {
+    "regulator": 0.9998,
+    "exchange": 0.0002
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 11302
+    },
+    "2026": {
+     "regulator": 35641,
+     "exchange": 8
+    }
+   },
+   "top_90": [
+    {
+     "source": "EDINET (FSA)",
+     "class": "regulator",
+     "disclosures": 46943,
+     "share": 0.9998
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "kr": {
+   "disclosures": 646296,
+   "years_on_record": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "regulator": 646293,
+    "news": 2,
+    "wire": 1
+   },
+   "by_class_share": {
+    "regulator": 1.0,
+    "news": 0.0,
+    "wire": 0.0
+   },
+   "by_year": {
+    "2021": {
+     "regulator": 92728
+    },
+    "2022": {
+     "regulator": 92779
+    },
+    "2023": {
+     "regulator": 99909
+    },
+    "2024": {
+     "regulator": 111570
+    },
+    "2025": {
+     "regulator": 121226
+    },
+    "2026": {
+     "regulator": 128081,
+     "news": 2,
+     "wire": 1
+    }
+   },
+   "top_90": [
+    {
+     "source": "DART (FSS)",
+     "class": "regulator",
+     "disclosures": 646293,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 1,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {
+    "news or aggregator site": 2
+   },
+   "third_party_certain": 2,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "ky": {
+   "disclosures": 277,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 277
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 47
+    },
+    "2026": {
+     "exchange": 230
+    }
+   },
+   "top_90": [
+    {
+     "source": "CSX",
+     "class": "exchange",
+     "disclosures": 277,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "lu": {
+   "disclosures": 322,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 322
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 60
+    },
+    "2026": {
+     "exchange": 262
+    }
+   },
+   "top_90": [
+    {
+     "source": "LuxSE OAM",
+     "class": "exchange",
+     "disclosures": 322,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "mx": {
+   "disclosures": 14081,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 14081
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 2300
+    },
+    "2026": {
+     "exchange": 11781
+    }
+   },
+   "top_90": [
+    {
+     "source": "BMV EMISNET",
+     "class": "exchange",
+     "disclosures": 13044,
+     "share": 0.9264
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 9,
+   "duplicate_source_pairs": [
+    [
+     "BIVA + BMV EMISNET",
+     9
+    ]
+   ],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "nl": {
+   "disclosures": 3564,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "wire": 681,
+    "regulator": 2871,
+    "company": 10,
+    "news": 1,
+    "exchange": 1
+   },
+   "by_class_share": {
+    "wire": 0.1911,
+    "regulator": 0.8056,
+    "company": 0.0028,
+    "news": 0.0003,
+    "exchange": 0.0003
+   },
+   "by_year": {
+    "2025": {
+     "wire": 71,
+     "regulator": 506
+    },
+    "2026": {
+     "wire": 610,
+     "regulator": 2365,
+     "company": 10,
+     "news": 1,
+     "exchange": 1
+    }
+   },
+   "top_90": [
+    {
+     "source": "AFM register",
+     "class": "regulator",
+     "disclosures": 2871,
+     "share": 0.8056
+    },
+    {
+     "source": "GlobeNewswire",
+     "class": "wire",
+     "disclosures": 454,
+     "share": 0.1274
+    }
+   ],
+   "wire_issuers": 52,
+   "issuers_more_than_one_wire": 14,
+   "wire_switches": 29,
+   "same_release_on_2plus_sources": 83,
+   "duplicate_source_pairs": [
+    [
+     "AFM register + GlobeNewswire",
+     74
+    ],
+    [
+     "AFM register + Business Wire",
+     7
+    ],
+    [
+     "AFM register + PR Newswire",
+     2
+    ]
+   ],
+   "third_party": {
+    "possible: title names neither the company nor its ticker": 139,
+    "law firm / investor-alert notice": 76,
+    "news or aggregator site": 1
+   },
+   "third_party_certain": 77,
+   "third_party_possible": 139,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.1911,
+   "official_share": 0.8058
+  },
+  "no": {
+   "disclosures": 18317,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 18317
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 3124
+    },
+    "2026": {
+     "exchange": 15193
+    }
+   },
+   "top_90": [
+    {
+     "source": "Oslo Bors NewsWeb",
+     "class": "exchange",
+     "disclosures": 18317,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "pl": {
+   "disclosures": 16877,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 16877
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 2767
+    },
+    "2026": {
+     "exchange": 14110
+    }
+   },
+   "top_90": [
+    {
+     "source": "GPW ESPI/EBI",
+     "class": "exchange",
+     "disclosures": 16877,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "pt": {
+   "disclosures": 2464,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "regulator": 2464
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "regulator": 361
+    },
+    "2026": {
+     "regulator": 2103
+    }
+   },
+   "top_90": [
+    {
+     "source": "CMVM SDI",
+     "class": "regulator",
+     "disclosures": 2464,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "se": {
+   "disclosures": 26704,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 26704
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 4165
+    },
+    "2026": {
+     "exchange": 22539
+    }
+   },
+   "top_90": [
+    {
+     "source": "Nasdaq Nordic company news",
+     "class": "exchange",
+     "disclosures": 26704,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "sg": {
+   "disclosures": 9747,
+   "years_on_record": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "exchange": 6800,
+    "regulator": 484,
+    "wire": 2463
+   },
+   "by_class_share": {
+    "exchange": 0.6977,
+    "regulator": 0.0497,
+    "wire": 0.2527
+   },
+   "by_year": {
+    "2021": {
+     "exchange": 350,
+     "regulator": 3
+    },
+    "2022": {
+     "exchange": 408,
+     "regulator": 4
+    },
+    "2023": {
+     "exchange": 410,
+     "regulator": 5
+    },
+    "2024": {
+     "exchange": 597,
+     "regulator": 5
+    },
+    "2025": {
+     "exchange": 1443,
+     "regulator": 141,
+     "wire": 165
+    },
+    "2026": {
+     "exchange": 3592,
+     "regulator": 326,
+     "wire": 2298
+    }
+   },
+   "top_90": [
+    {
+     "source": "SGXNet",
+     "class": "exchange",
+     "disclosures": 6800,
+     "share": 0.6977
+    },
+    {
+     "source": "PR Newswire",
+     "class": "wire",
+     "disclosures": 1019,
+     "share": 0.1045
+    },
+    {
+     "source": "GlobeNewswire",
+     "class": "wire",
+     "disclosures": 856,
+     "share": 0.0878
+    },
+    {
+     "source": "ACRA register",
+     "class": "regulator",
+     "disclosures": 484,
+     "share": 0.0497
+    }
+   ],
+   "wire_issuers": 179,
+   "issuers_more_than_one_wire": 87,
+   "wire_switches": 276,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {
+    "possible: title names neither the company nor its ticker": 913,
+    "law firm / investor-alert notice": 513,
+    "tagged with another company's ticker": 9
+   },
+   "third_party_certain": 522,
+   "third_party_possible": 913,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.2527,
+   "official_share": 0.7473
+  },
+  "tw": {
+   "disclosures": 85840,
+   "years_on_record": [
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [],
+   "by_class": {
+    "exchange": 85840
+   },
+   "by_class_share": {
+    "exchange": 1.0
+   },
+   "by_year": {
+    "2025": {
+     "exchange": 14169
+    },
+    "2026": {
+     "exchange": 71671
+    }
+   },
+   "top_90": [
+    {
+     "source": "TWSE MOPS",
+     "class": "exchange",
+     "disclosures": 85840,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  },
+  "uk": {
+   "disclosures": 525607,
+   "years_on_record": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "regulator": 111317,
+    "exchange": 375311,
+    "wire": 38979
+   },
+   "by_class_share": {
+    "regulator": 0.2118,
+    "exchange": 0.7141,
+    "wire": 0.0742
+   },
+   "by_year": {
+    "2021": {
+     "regulator": 14924,
+     "exchange": 42638,
+     "wire": 1787
+    },
+    "2022": {
+     "regulator": 15854,
+     "wire": 2939,
+     "exchange": 50068
+    },
+    "2023": {
+     "regulator": 17388,
+     "exchange": 47885,
+     "wire": 3206
+    },
+    "2024": {
+     "regulator": 19316,
+     "exchange": 59958,
+     "wire": 6008
+    },
+    "2025": {
+     "regulator": 22283,
+     "exchange": 68583,
+     "wire": 7310
+    },
+    "2026": {
+     "regulator": 21552,
+     "exchange": 106179,
+     "wire": 17729
+    }
+   },
+   "top_90": [
+    {
+     "source": "LSE RNS",
+     "class": "exchange",
+     "disclosures": 373870,
+     "share": 0.7113
+    },
+    {
+     "source": "Companies House",
+     "class": "regulator",
+     "disclosures": 111317,
+     "share": 0.2118
+    }
+   ],
+   "wire_issuers": 663,
+   "issuers_more_than_one_wire": 297,
+   "wire_switches": 937,
+   "same_release_on_2plus_sources": 2745,
+   "duplicate_source_pairs": [
+    [
+     "LSE RNS + PR Newswire (RNS service)",
+     1240
+    ],
+    [
+     "GlobeNewswire (RNS service) + LSE RNS",
+     1000
+    ],
+    [
+     "GlobeNewswire + GlobeNewswire (RNS service)",
+     124
+    ],
+    [
+     "Business Wire + LSE RNS",
+     99
+    ],
+    [
+     "GlobeNewswire (RNS service) + LSE RNS + PR Newswire (RNS service)",
+     90
+    ]
+   ],
+   "third_party": {
+    "possible: title names neither the company nor its ticker": 1288,
+    "law firm / investor-alert notice": 936,
+    "tagged with another company's ticker": 7
+   },
+   "third_party_certain": 943,
+   "third_party_possible": 1288,
+   "not_disclosures": {},
+   "kind": "exchange-feed market",
+   "wire_share": 0.0742,
+   "official_share": 0.9258
+  },
+  "us": {
+   "disclosures": 7923656,
+   "years_on_record": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "backfill_years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "by_class": {
+    "regulator": 7923656
+   },
+   "by_class_share": {
+    "regulator": 1.0
+   },
+   "by_year": {
+    "2021": {
+     "regulator": 984386
+    },
+    "2022": {
+     "regulator": 966058
+    },
+    "2023": {
+     "regulator": 1104541
+    },
+    "2024": {
+     "regulator": 1457565
+    },
+    "2025": {
+     "regulator": 1656626
+    },
+    "2026": {
+     "regulator": 1754480
+    }
+   },
+   "top_90": [
+    {
+     "source": "SEC EDGAR",
+     "class": "regulator",
+     "disclosures": 7923656,
+     "share": 1.0
+    }
+   ],
+   "wire_issuers": 0,
+   "issuers_more_than_one_wire": 0,
+   "wire_switches": 0,
+   "same_release_on_2plus_sources": 0,
+   "duplicate_source_pairs": [],
+   "third_party": {},
+   "third_party_certain": 0,
+   "third_party_possible": 0,
+   "not_disclosures": {},
+   "kind": "exchange-feed market (regulator feed leads)",
+   "wire_share": 0.0,
+   "official_share": 1.0
+  }
+ },
+ "third_party_examples": [
+  {
+   "market": "au",
+   "issuer": "ASX/1AE",
+   "company": "aurora energy metals limited",
+   "date": "2026-11-20",
+   "source": "GlobeNewswire",
+   "title": "AUR Investors: BFA Law Notifies Aurora Investors with Losses of its Ongoing Securities Fraud Investigation - GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/11/20/3407320/0/en/aur-investors-bfa-law-notifies-aurora-investors-with-losses-of-its-ongoing-securities-fraud-investigation.html",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "ca",
+   "issuer": "TSX/TPZ",
+   "company": "topaz energy corp",
+   "date": "2026-01-17",
+   "source": "PR Newswire",
+   "title": "Class Action Announcement CRWV: A Securities Fraud Class Action Lawsuit Was Filed Against CoreWeave, Inc. (CRWV)",
+   "url": "https://www.prnewswire.com/news-releases/class-action-announcement-crwv-a-securities-fraud-class-action-lawsuit-was-filed-against-coreweave-inc-crwv-302662930.html",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "ch",
+   "issuer": "BX/49G",
+   "company": "on holding ag",
+   "date": "2026-11-27",
+   "source": "Business Wire",
+   "title": "Rosen Law Firm Urges Alphabet Inc. (NASDAQ: GOOGL, GOOG, GOOGM, GOOGN) Investors to Contact the Firm for Information About Their Rights - Business Wire",
+   "url": "https://www.businesswire.com/news/home/20261127054003/en/Rosen-Law-Firm-Urges-Alphabet-Inc.-NASDAQ-GOOGL-GOOG-GOOGM-GOOGN-Investors-to-Contact-the-Firm-for-Information-About-Their-Rights",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "de",
+   "issuer": "XETRA/1U1",
+   "company": "1 1 ag inh o n",
+   "date": "2026-11-07",
+   "source": "Business Wire",
+   "title": "DOCS Deadline: Rosen Law Firm Urges Doximity, Inc. (NYSE: DOCS) Stockholders with Losses in Excess of $100K to Contact the Firm for Information About Their Rights - Business Wire",
+   "url": "https://www.businesswire.com/news/home/20261107231690/en/DOCS-Deadline-Rosen-Law-Firm-Urges-Doximity-Inc.-NYSE-DOCS-Stockholders-with-Losses-in-Excess-of-%24100K-to-Contact-the-Firm-for-Information-About-Their-Rights",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "fr",
+   "issuer": "ALXP/FR0000038531",
+   "company": "hf company",
+   "date": "2026-11-16",
+   "source": "GlobeNewswire",
+   "title": "Investor Notice: Chemours (NYSE:CC) Sued for Securities - GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/11/16/3403269/0/en/investor-notice-chemours-nyse-cc-sued-for-securities-fraud-after-opteon-demand-issues-cause-18-stock-drop-contact-bfa-law-before-class-action-deadline.html",
+   "why": "tagged with another company's ticker"
+  },
+  {
+   "market": "sg",
+   "issuer": "SGX-CATALIST/5RC",
+   "company": "es group holdings limited",
+   "date": "2026-11-05",
+   "source": "GlobeNewswire",
+   "title": "Primech Holdings (Nasdaq: PMEC) Secures Approximately",
+   "url": "https://www.globenewswire.com/news-release/2026/11/05/3396479/0/en/primech-holdings-nasdaq-pmec-secures-approximately-us-1-67-million-in-cleaning-services-contracts-running-to-2029-across-singapore-s-industrial-and-residential-sectors.html",
+   "why": "tagged with another company's ticker"
+  },
+  {
+   "market": "kr",
+   "issuer": "KOSDAQ/008290",
+   "company": "wonpungmulsan",
+   "date": "2026-09-08",
+   "source": "Naver News",
+   "title": "코스닥 상장폐지 1호는 '원풍물산'…시총 미달 종목 공포, 현실로",
+   "url": "https://n.news.naver.com/article/421/0009158770?iid=1411",
+   "why": "news or aggregator site"
+  },
+  {
+   "market": "au",
+   "issuer": "ASX/ABX",
+   "company": "abx group limited",
+   "date": "2026-11-24",
+   "source": "PR Newswire",
+   "title": "Abacus Global Management, Inc. (ABX) Securities Investigation Notice - Levi & Korsinsky",
+   "url": "https://www.prnewswire.com/news-releases/abacus-global-management-inc-abx-securities-investigation-notice---levi--korsinsky-302948419.html",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "au",
+   "issuer": "ASX/AEL",
+   "company": "amplitude energy limited",
+   "date": "2026-05-27",
+   "source": "Business Wire",
+   "title": "AMPL Investors Have Opportunity to Join Amplitude, Inc. Fraud Investigation with the Schall Law Firm - Business Wire",
+   "url": "https://www.businesswire.com/news/home/20260526242801/en/AMPL-Investors-Have-Opportunity-to-Join-Amplitude-Inc.-Fraud-Investigation-with-the-Schall-Law-Firm",
+   "why": "law firm / investor-alert notice"
+  },
+  {
+   "market": "au",
+   "issuer": "ASX/AGL",
+   "company": "agl energy limited",
+   "date": "2026-02-03",
+   "source": "PR Newswire",
+   "title": "AGL Investors Have Opportunity to Lead agilon health, inc. Securities Fraud Lawsuit First Filed by the Rosen Law Firm - PR Newswire",
+   "url": "https://www.prnewswire.com/news-releases/agl-investors-have-opportunity-to-lead-agilon-health-inc-securities-fraud-lawsuit-first-filed-by-the-rosen-law-firm-302676994.html",
+   "why": "law firm / investor-alert notice"
+  }
+ ],
+ "totals": {
+  "disclosures": 10081070,
+  "markets": 34
+ }
+}

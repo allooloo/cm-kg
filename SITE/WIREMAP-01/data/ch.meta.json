@@ -1,0 +1,9 @@
+{
+ "market": "ch",
+ "node": "ch-cm-kg",
+ "backfill_years": {},
+ "live_files": 829,
+ "live": 3519,
+ "live_also_backfill": 30,
+ "seconds": 11
+}

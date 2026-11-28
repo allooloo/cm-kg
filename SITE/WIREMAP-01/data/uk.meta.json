@@ -1,0 +1,41 @@
+{
+ "market": "uk",
+ "node": "uk-cm-kg",
+ "backfill_years": {
+  "2021": {
+   "file": "backfill/2021/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 59349,
+   "rows_of_record": 59349
+  },
+  "2022": {
+   "file": "backfill/2022/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 68861,
+   "rows_of_record": 68861
+  },
+  "2023": {
+   "file": "backfill/2023/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 68479,
+   "rows_of_record": 68479
+  },
+  "2024": {
+   "file": "backfill/2024/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 85282,
+   "rows_of_record": 85282
+  },
+  "2025": {
+   "file": "backfill/2025/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 96707,
+   "rows_of_record": 96707
+  },
+  "2026": {
+   "file": "backfill/2026/rows-cmkg-uk-backfill-29886630.jsonl",
+   "rows": 84112,
+   "rows_of_record": 84112
+  }
+ },
+ "live_files": 1570,
+ "bf": 462790,
+ "live": 62817,
+ "live_also_backfill": 115408,
+ "seconds": 191
+}

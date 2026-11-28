@@ -1,0 +1,41 @@
+{
+ "market": "ca",
+ "node": "ca-cm-kg",
+ "backfill_years": {
+  "2021": {
+   "file": "backfill/2021/rows-bf-20261027T075047Z.jsonl",
+   "rows": 19554,
+   "rows_of_record": 19554
+  },
+  "2022": {
+   "file": "backfill/2022/rows-bf-20261027T075047Z.jsonl",
+   "rows": 20074,
+   "rows_of_record": 20074
+  },
+  "2023": {
+   "file": "backfill/2023/rows-bf-20261027T075047Z.jsonl",
+   "rows": 23228,
+   "rows_of_record": 23228
+  },
+  "2024": {
+   "file": "backfill/2024/rows-bf-20261027T075047Z.jsonl",
+   "rows": 25270,
+   "rows_of_record": 25270
+  },
+  "2025": {
+   "file": "backfill/2025/rows-bf-20261027T075047Z.jsonl",
+   "rows": 28260,
+   "rows_of_record": 28260
+  },
+  "2026": {
+   "file": "backfill/2026/rows-bf-20261027T075047Z.jsonl",
+   "rows": 21816,
+   "rows_of_record": 21816
+  }
+ },
+ "live_files": 4820,
+ "bf": 138202,
+ "live": 30990,
+ "live_also_backfill": 9322,
+ "seconds": 49
+}
