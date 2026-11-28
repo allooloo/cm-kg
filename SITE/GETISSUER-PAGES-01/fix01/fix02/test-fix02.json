@@ -1,0 +1,39 @@
+{
+ "ch": {
+  "loaded_rows": 829,
+  "records": 626,
+  "index_keys": 626,
+  "folded_listing_lines": 203,
+  "keyed_folded": 203,
+  "duplicate_rows": null,
+  "hand_rows": 73,
+  "line_rows": 203,
+  "fold_hand": [],
+  "CA06849F1080 on the ch index": null,
+  "SIX/B parent": "ca-cm-kg/TSX/ABX",
+  "SIX/B listings": [
+   "ch-cm-kg/SIX/B",
+   "ch-cm-kg/SIX/B.USD"
+  ],
+  "SIX/B.USD serves": "ch-cm-kg/SIX/B",
+  "dotted ISINs answering": 0,
+  "ISIN answers on ch": 277
+ },
+ "kr": {
+  "loaded_rows": 2759,
+  "records": 2759,
+  "index_keys": 2759,
+  "folded_listing_lines": null,
+  "keyed_folded": 0,
+  "duplicate_rows": 43,
+  "hand_rows": 0,
+  "line_rows": 0,
+  "fold_hand": [],
+  "KOSPI/439260 region": "전남광주통합특별시",
+  "prior_values": [
+   "전라남도"
+  ],
+  "merged region records": 43,
+  "dotted keys": 0
+ }
+}

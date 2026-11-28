@@ -67,7 +67,7 @@ SG = {'tabs': {'SGX Mainboard': 'SGX', 'SGX Catalist': 'SGX-CATALIST'}, 'ticker'
                  'registrar': ('Share registrar', 'Share registrar source', 'Share registrar read by', 'Share registrar State', 'Share registrar'), 'newswire': ('Newswire of habit', 'Newswire releases seen', 'Newswire read by', 'Newswire State', 'Newswire of habit'),
                  'sgxnet_link': ('SGXNet announcements link', 'SGXNet announcements link', 'Newswire read by', None, None), 'hq_city': ('HQ city', 'HQ source', 'HQ read by', 'HQ State', 'HQ city'), 'listing_date': ('Listing date', 'Listing date source', 'Roster read by', None, 'Listing date'), 'trading_currency': ('Trading currency', 'Roster source', 'Roster read by', None, None)},
       'second': {'isin': 'ISIN', 'lei': 'LEI', 'uen': 'UEN', 'registrar': 'Share registrar', 'auditor': 'Auditor', 'newswire': 'Newswire of habit'}, 'prefixes': ['SGX', 'SGX-CATALIST']}
-CH = {'tabs': {'SIX': 'SIX', 'BX Swiss': 'BX'}, 'ticker': 'Symbol', 'name': 'Legal name', 'default_as_of': '2026-09-11',
+CH = {'tabs': {'SIX': 'SIX', 'BX Swiss': 'BX'}, 'ticker': 'Symbol', 'line_column': 'Trading currency', 'name': 'Legal name', 'default_as_of': '2026-09-11',
       'fields': {'name': ('Legal name', 'Roster source', 'Roster read by', None, None), 'ticker': ('Symbol', 'Roster source', 'Roster read by', None, None), 'exchange': ('Exchange', 'Roster source', 'Roster read by', None, None), 'valor': ('Valor', 'Roster source', 'Roster read by', None, None),
                  'security_type': ('Security type', 'Roster source', 'Roster read by', None, None), 'share_type': ('Share type', 'Roster source', 'Roster read by', None, None),
                  'isin': ('ISIN', 'ISIN source', 'ISIN read by', 'ISIN State', 'ISIN'), 'lei': ('LEI', 'LEI source', 'LEI read by', 'LEI State', 'LEI'), 'lei_registration_status': ('LEI registration status', 'LEI source', 'LEI read by', None, 'LEI'),
@@ -118,7 +118,8 @@ JP = {'tabs': {'Prime Market': 'TSE-PRIME', 'Standard Market': 'TSE-STANDARD', '
                  'corporate_number': ('Corporate number (法人番号)', 'Register source', 'Register read by', 'Register State', 'Corporate number (法人番号)'), 'edinet_code': ('EDINET code', 'Register source', 'Register read by', None, 'EDINET code'), 'filer_type': ('Filer type (EDINET)', 'Register source', 'Register read by', None, None), 'capital_jpy_m': ('Capital (JPY million, EDINET)', 'Register source', 'Register read by', None, None), 'fiscal_year_end': ('Fiscal year end (EDINET)', 'Register source', 'Register read by', None, None),
                  'registered_office': ('Registered office (EDINET address, Japanese)', 'Registered office source', 'Registered office read by', 'Registered office State', 'Registered office'), 'sector_17': ('Sector (17)', 'Sector source', 'Sector read by', None, None), 'industry_native': ('Industry (EDINET, Japanese)', 'Register source', 'Register read by', None, None)},
       'second': {'isin': 'ISIN', 'lei': 'LEI', 'corporate_number': 'Corporate number (法人番号)', 'registrar': 'Share registrar', 'auditor': 'Auditor', 'newswire': 'Newswire of habit'}, 'prefixes': ['TSE-PRIME', 'TSE-STANDARD', 'TSE-GROWTH', 'TSE-PRO', 'TSE-REIT'], 'alias_from_lei_record': True}
-KR = {'tabs': {'KOSPI': 'KOSPI', 'KOSDAQ': 'KOSDAQ', 'KONEX': 'KONEX'}, 'ticker': 'Symbol', 'name': 'Legal name (English, DART)', 'default_as_of': '2026-09-12',
+KR = {'tabs': {'KOSPI': 'KOSPI', 'KOSDAQ': 'KOSDAQ', 'KONEX': 'KONEX'}, 'ticker': 'Symbol',
+      'repeat_column': {'column': 'Region (KIND)', 'stands': ['전남광주통합특별시'], 'note': 'ALLOOLOO-FIX-02 (CEO ruling 2026-11-28): KIND lists this company twice, differing only in region; the merged 전남광주통합특별시 that KIND shows stands, this is the other value KIND shows'}, 'name': 'Legal name (English, DART)', 'default_as_of': '2026-09-12',
       'fields': {'name': ('Legal name (English, DART)', 'Register source', 'Register read by', None, None), 'name_native': ('Legal name (Korean)', 'Roster source', 'Roster read by', None, None), 'stock_name': ('Stock name (DART)', 'Register source', 'Register read by', None, None), 'ticker': ('Symbol', 'Roster source', 'Roster read by', None, None), 'exchange': ('Exchange', 'Roster source', 'Roster read by', None, None),
                  'security_type': ('Security type', 'Roster source', 'Roster read by', None, None), 'isin': ('ISIN', 'ISIN source', 'ISIN read by', 'ISIN State', 'ISIN'), 'lei': ('LEI', 'LEI source', 'LEI read by', 'LEI State', 'LEI'), 'lei_registration_status': ('LEI registration status', 'LEI source', 'LEI read by', None, 'LEI'),
                  'jurisdiction': ('Incorporation jurisdiction', 'Jurisdiction source', 'Jurisdiction read by', 'Jurisdiction State', 'Incorporation jurisdiction'), 'sector': ('Sector', 'Sector source', 'Sector read by', 'Sector State', 'Sector'),
@@ -188,15 +189,42 @@ def load_node(cc, index, facts_nodes):
             lid = lr.get('lei') or lr.get('key')
             if lid and lr.get('name'): lei_legal_names[lid] = (lr['name'], lr.get('src') or f'https://api.gleif.org/api/v1/lei-records/{lid}')
     wb = openpyxl.load_workbook(xlsx, read_only=True); n = 0; counts = {}
+    seen = {}; dup_rows = []; line_rows = []; hand_rows = []; fold_rows = []   # FIX-02: fold_rows = the listing lines the fold takes by key
+    # ALLOOLOO-FIX-01: a second row with the same exchange + symbol is never written over the first
     for tab, exs in M['tabs'].items():
         _alt = (M.get('alt_tabs') or {}).get(tab, tab)   # a drop assembled before the tab rule carries the official name (cut at 31)
         ws = next(wb[x] for x in (tab, tab[:31], _alt, _alt[:31]) if x in wb.sheetnames); it = ws.iter_rows(values_only=True); hdr = next(it)   # NODE-ROW (DAY ORDER 5): Excel caps a sheet name at 31 characters (The International Stock Exchange, National Stock Exchange of India)
         os.makedirs(os.path.join(OUT, 'records', node, exs), exist_ok=True); os.makedirs(os.path.join(OUT, 'events', node, exs), exist_ok=True)
-        for row in it:
-            d = dict(zip(hdr, row))
+        _rows = [dict(zip(hdr, row)) for row in it]; _drop = set(); _prior = {}; RC = M.get('repeat_column')
+        if RC:   # ALLOOLOO-FIX-02 (CEO ruling 2026-11-28): two rows of one company that differ only in this column are one record; the value the latest read shows stands, the other rides as prior_values
+            _g = {}
+            for _i, _d in enumerate(_rows):
+                if _d.get(M['ticker']): _g.setdefault(str(_d[M['ticker']]).strip(), []).append(_i)
+            for _ix in _g.values():
+                if len(_ix) < 2 or not all(str(_rows[_ix[0]].get(h)) == str(_rows[i].get(h)) for i in _ix[1:] for h in hdr if h != RC['column']): continue
+                _w = next((i for i in _ix if str(_rows[i].get(RC['column']) or '').strip() in RC['stands']), None)
+                if _w is None: continue   # neither row carries the standing value: left to the FIX-01 rule (a hand item), named
+                for i in _ix:
+                    if i != _w: _drop.add(i); _prior.setdefault(_w, []).append(_rows[i].get(RC['column']))
+        for _i, d in enumerate(_rows):
             if not d.get(M['ticker']): continue
-            t = str(d[M['ticker']]).strip(); key = f'{node}/{exs}/{t}'; gaps = gaps_of(d.get('Gaps'))
+            t = str(d[M['ticker']]).strip(); key = f'{node}/{exs}/{t}'
+            if _i in _drop: dup_rows.append(key); continue   # FIX-02: the same company's other row (counted in duplicate_rows)
+            if key in seen:   # ALLOOLOO-FIX-01
+                first = seen[key]; lc = M.get('line_column'); _diff = [h for h in hdr if str(first.get(h)) != str(d.get(h))]
+                if all(str(first.get(h)) == str(d.get(h)) for h in hdr): dup_rows.append(key); continue
+                if lc and d.get(lc) and str(d.get(lc)) != str(first.get(lc)) and all(str(first.get(h)) == str(d.get(h)) for h in hdr if h not in (lc, 'Gaps') and not str(h).startswith(lc)):
+                    t = f"{t}.{str(d[lc]).strip()}"; key = f'{node}/{exs}/{t}'; line_rows.append(key)
+                else:
+                    j = 2
+                    while f'{node}/{exs}/{t}.{j}' in seen: j += 1
+                    t = f'{t}.{j}'; key = f'{node}/{exs}/{t}'; hand_rows.append(key)
+                if lc and _diff and all(h in (lc, 'Listing date', 'Gaps') or str(h).startswith(lc) for h in _diff): fold_rows.append(key)   # FIX-02: a listing line of the record at this venue and symbol
+            seen[key] = d; gaps = gaps_of(d.get('Gaps'))
             identity = {f: field(d, spec, gaps) for f, spec in M['fields'].items() if spec[0] in d}
+            if _i in _prior:   # FIX-02: the value that did not stand, kept on the field with the same source
+                _f = next((f for f, spec in M['fields'].items() if spec[0] == RC['column']), None)
+                if _f and _f in identity: identity[_f]['prior_values'] = [{'value': x, 'source_url': identity[_f].get('source_url'), 'read_by': identity[_f].get('read_by'), 'note': RC['note']} for x in _prior[_i] if x not in (None, '') and str(x) != str(identity[_f].get('value'))]
             for f, col in M['second'].items():
                 if f in identity and identity[f]['value'] is not None:
                     s2 = d.get(f'{col} second source'); r2 = d.get(f'{col} second read by')
@@ -211,7 +239,7 @@ def load_node(cc, index, facts_nodes):
             lei_v = (identity.get('lei') or {}).get('value')
             if M.get('alias_from_lei_record') and lei_v and lei_v in lei_legal_names and nkey(lei_legal_names[lei_v][0]) != nkey(d[M['name']]) and not any(nkey(a['value']) == nkey(lei_legal_names[lei_v][0]) for a in aliases):
                 aliases.append({'value': lei_legal_names[lei_v][0], 'source_url': lei_legal_names[lei_v][1], 'read_by': 'GLEIF LEI record (legal name)'})
-            evs = sorted(ev_by.get((tab, t), []), key=lambda e: e['date'], reverse=True)
+            evs = sorted(ev_by.get((tab, t)) or ev_by.get((_alt, t), []), key=lambda e: e['date'], reverse=True)   # AZURE-01 (2026-11-19): events carry the official exchange name; a market with a tab name (tabs.json) is joined on it too
             rec = {'cmr': key, 'node': node, 'as_of': as_of, 'version': version, 'identity': identity, 'aliases': aliases, 'events_url': f'{host}/events/{exs}/{t}', 'event_count': len(evs), 'gaps': [{'field': f, 'reason': w} for f, w in gaps.items()]}
             json.dump(rec, open(os.path.join(OUT, 'records', node, exs, slug_ticker(t) + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             json.dump([{k2: e.get(k2) for k2 in ('date', 'event_type', 'title', 'rns_category', 'ch_filing_type', 'asx_category', 'price_sensitive', 'sgx_category', 'reference', 'category', 'language', 'wire', 'source', 'url', 'read_by', 'state', 'detail', 'second_source', 'second_read_by', 'period_end', 'statement_date', 'auditor_named', 'going_concern', 'extract_read_by', 'hkex_category', 'time_hkt', 'file_type') if e.get(k2) not in (None, '')} for e in evs],
@@ -260,7 +288,8 @@ def load_node(cc, index, facts_nodes):
             irec['identity']['eurex_products'] = {'value': ', '.join(p['product'] for p in prods), 'records': [p['cmr'] for p in prods], 'source_url': prods[0]['source_url'], 'read_by': prods[0]['read_by'], 'state': 'sourced', 'note': 'Eurex products whose underlying ISIN is this issuer (reference-data door)'}
             json.dump(irec, open(fp, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
         print(node, 'reference records', sum(counts.get(x, 0) for x in extra_ex), extra_ex, '| issuer records linked', len(by_under))
-    facts_nodes[node] = {'as_of': as_of, 'version': version, 'records': n, 'records_by_exchange': counts, 'events': sum(len(v) for v in ev_by.values()), 'issuers_with_events': len(ev_by), 'exchanges': list(M['tabs'].values()) + extra_ex}
+    if dup_rows or line_rows or hand_rows: print(node, 'FIX-01 rows sharing an exchange + symbol: identical (not loaded twice)', len(dup_rows), '| trading lines loaded apart', len(line_rows), '| other, loaded under .<n> (hand item)', len(hand_rows))
+    facts_nodes[node] = {'as_of': as_of, 'version': version, 'records': n, 'records_by_exchange': counts, **({'duplicate_rows': len(dup_rows), 'duplicate_row_keys': sorted(set(dup_rows))} if dup_rows else {}), **({'hand_rows': hand_rows} if hand_rows else {}), **({'line_rows': fold_rows} if fold_rows else {}), 'events': sum(len(v) for v in ev_by.values()), 'issuers_with_events': len(ev_by), 'exchanges': list(M['tabs'].values()) + extra_ex}
     print(node, 'records', n, counts, '| events', facts_nodes[node]['events'], 'issuers with events', len(ev_by))
 def main():
     want = [a for a in sys.argv[1:] if a in MAPS] or [cc for cc in MAPS if os.path.exists(os.path.join(ROOT, rf'CM-KG\ISSUERS\{cc}-issuers.xlsx'))]

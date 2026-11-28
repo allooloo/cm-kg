@@ -1,0 +1,14 @@
+{
+ "ch": {
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:bdd9a71e933b07ccddf5d64e15dbc620ba0f69c96a1c88ee72a982af1283c78f",
+  "load_nodes": "f3b73b54c6baf1cd30103bccbd56d2d4",
+  "fold_listings": "b8476c3b379dd4d18780fc657fbf97d7",
+  "door_gate": "a1ecd6162f31d3b56b6543296b41f4ad"
+ },
+ "kr": {
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:eedd368fb1103328be97df0f7d3c7b20170139430457e1511ea97c2d18348b95",
+  "load_nodes": "f3b73b54c6baf1cd30103bccbd56d2d4",
+  "fold_listings": "b8476c3b379dd4d18780fc657fbf97d7",
+  "door_gate": "a1ecd6162f31d3b56b6543296b41f4ad"
+ }
+}

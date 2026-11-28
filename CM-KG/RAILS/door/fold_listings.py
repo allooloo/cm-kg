@@ -148,12 +148,50 @@ def own_isins(node, index, get, put, plan):
         if changed:
             put(p, pr)
             for k in {x.get('cmr') for x in pr.get('listings') or []} - {p, None}: put(k, pr)   # every line's address serves the one record
-def fold(cc, index, get, put, stamp):
+def keyed_fold(node, index, get, put, plan, facts):
+    """ALLOOLOO-FIX-02 (CEO order 2026-11-28): a second workbook row at the same venue and symbol that differs only in trading currency or listing date (the
+    loader's line_rows, keyed <sym>.<CUR> or <sym>.<n>) is a listing line of the record at that venue and symbol: folded into it BY KEY, not by ISIN. The line
+    answers no ISIN or LEI lookup of its own (only the primary listing answers one: the 2026-10-27 parent rule), its other index keys resolve to the record,
+    and its file serves the record."""
+    lr = (((facts or {}).get('nodes') or {}).get(node) or {}).get('line_rows') or []; live = set(index.get('keys') or []); by = {}
+    for k in lr:
+        b = k.rsplit('.', 1)[0]
+        if k in live and b in live and b != k: by.setdefault(b, []).append(k)
+    gone = set()
+    for p, ks in sorted(by.items()):
+        recs = {k: get(k) for k in [p] + ks}
+        if any(r is None for r in recs.values()): plan['hand'].append({'keys': [p] + ks, 'why': 'a record file was not readable (keyed fold)'}); continue
+        pr = dict(recs[p]); have = {x['cmr'] for x in pr.get('listings') or []}
+        L = list(pr.get('listings') or []) or [line_of(p, recs[p], 'primary', p)]
+        for k in ks:
+            if k not in have: L.append(line_of(k, recs[k], 'line', p))
+            plan['by_exchange'][exch(k)] = plan['by_exchange'].get(exch(k), 0) + 1
+        pr['listings'] = L; pr['listing_rule'] = 'one record per listed company; one listing line per exchange and segment (DOORS-03, 2026-10-26); a second line at the same venue and symbol (trading currency, listing date) folds by key (ALLOOLOO-FIX-02, 2026-11-28); every line keeps its fields with source and read date'
+        put(p, pr)
+        for k in ks: put(k, pr)
+        plan['folded'].append({'key': p, 'class': 'same venue and symbol', 'primary': p, 'lines': {k: 'line' for k in ks}}); plan['lines_folded'] += len(ks); gone.update(ks)
+        for k in ks: plan.setdefault('keyed', {})[k] = p
+    if not gone: return
+    for kind, m in index.items():
+        if kind == 'keys' or not isinstance(m, dict): continue
+        for ident, kk in list(m.items()):
+            if isinstance(kk, list) and any(k in gone for k in kk):
+                nk = []
+                for x in kk:
+                    if x in gone:
+                        if kind in ('isin', 'lei'): continue   # the parent rule: a line answers no ISIN or LEI lookup of its own
+                        x = plan['keyed'][x]
+                    if x not in nk: nk.append(x)
+                if nk: m[ident] = nk
+                else: m.pop(ident)
+    index['keys'] = [k for k in index['keys'] if k not in gone]
+def fold(cc, index, get, put, stamp, facts=None):
     node = f'{cc}-cm-kg'; plan = {'node': node, 'at': stamp, 'folded': [], 'hand': [], 'lines_folded': 0, 'by_exchange': {}, 'corrected': []}
     correct(node, index, get, put, plan)   # DOORS-04: ISINs re-read at the register of record go in first, so the fold sees the corrected index
     reparent(node, index, get, put, plan)  # ISIN disambiguation (2026-10-27): secondary-venue / derivative records leave the ISIN index before the fold looks
     if LEI_KEYS is not False:   # DOORS-05: the LEI by ISIN lookup first (lei_rule.py), on the corrected ISINs, before the fold copies identities into listing lines
         import lei_rule; lei_rule.apply(node, index, LEI_KEYS or [k for k in index.get('keys', []) if k.startswith(node + '/')], get, put, plan, workers=WORKERS)
+    keyed_fold(node, index, get, put, plan, facts)   # ALLOOLOO-FIX-02: same venue and symbol, by key, before the ISIN fold
     dups = {i: [k for k in ks if k.startswith(node + '/')] for i, ks in (index.get('isin') or {}).items()}
     dups = {i: ks for i, ks in dups.items() if len(ks) > 1}
     remap = {}
@@ -215,7 +253,7 @@ def main():
             try: return bj(f'door/records/{exch(k)}/{slug(code(k))}.json')
             except Exception: return None
         def put(k, rec): writes[k] = rec
-        plan = fold(cc, index, get, put, stamp); fix_facts(facts, node, plan)
+        plan = fold(cc, index, get, put, stamp, facts); fix_facts(facts, node, plan)
         if not dry:
             for k in writes:   # the prior file first, dated, in the pond (nothing deleted)
                 n = f'door/records/{exch(k)}/{slug(code(k))}.json'; c.upload_blob(f'door-folded/{day}/{exch(k)}/{slug(code(k))}.pre.json', c.download_blob(n).readall(), overwrite=True)
@@ -233,7 +271,7 @@ def main():
             except Exception: return None
         def put(k, rec):
             if not dry: json.dump(rec, open(path(k), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-        plan = fold(cc, index, get, put, stamp); fix_facts(facts, node, plan)
+        plan = fold(cc, index, get, put, stamp, facts); fix_facts(facts, node, plan)
         if not dry: json.dump(index, open(ip, 'w', encoding='utf-8'), separators=(',', ':')); json.dump(facts, open(fp, 'w', encoding='utf-8'), indent=1)
     out = os.path.join(HERE, f'fold-{cc}-{stamp}.json'); json.dump(plan, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(f"{node} fold{' (dry)' if dry else ''}: {len(plan['corrected'])} ISIN corrections applied, {len(plan.get('reparented') or [])} records re-parented,LEI rule {(plan.get('lei') or {}).get('counts')} changed {(plan.get('lei') or {}).get('changed')}, {len(plan['folded'])} ISINs folded, {plan['lines_folded']} listing lines, {len(plan.get('own_isins') or [])} own-ISIN changes, {len(plan['hand'])} hand items -> {out}")
