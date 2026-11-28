@@ -1,0 +1,11 @@
+User-agent: * 
+Allow: /assets/branding/logo-mfn-twitter.png 
+Disallow: /assets 
+Disallow: /manage-subscription 
+Disallow: /subscription-verified 
+Disallow: /health 
+Disallow: /authr 
+Disallow: *.xml$ 
+Disallow: *.json$ 
+Disallow: *.rss$ 
+Disallow: *.atom$ 

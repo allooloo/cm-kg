@@ -1,0 +1,15 @@
+User-agent: *
+
+Disallow: /admin
+Disallow: //free-trial
+Disallow: //creditcard
+Disallow: //clientsetup
+Disallow: //supplemental-media-coverage
+Disallow: //formsubmission
+Disallow: //cross-check-2024
+Disallow: //creditcardsubmitted
+Disallow: //thetrading-crosswire
+Disallow: //crypto-supplemental
+Disallow: //analytics
+
+Sitemap: https://www.thenewswire.com/sitemap.xml

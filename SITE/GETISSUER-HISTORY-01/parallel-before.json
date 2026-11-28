@@ -1,0 +1,158 @@
+{
+ "in": {
+  "job": "cmkg-in-backfill",
+  "rg": "allooloo-cmkg-centralindia",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "jp": {
+  "job": "cmkg-jp-backfill",
+  "rg": "allooloo-cmkg-japaneast",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "de": {
+  "job": "cmkg-de-backfill",
+  "rg": "allooloo-cmkg-germanywestcentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "au": {
+  "job": "cmkg-au-backfill",
+  "rg": "allooloo-cmkg-australiaeast",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "ch": {
+  "job": "cmkg-ch-backfill",
+  "rg": "allooloo-cmkg-switzerlandnorth",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "pl": {
+  "job": "cmkg-pl-backfill",
+  "rg": "allooloo-cmkg-polandcentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "se": {
+  "job": "cmkg-se-backfill",
+  "rg": "allooloo-cmkg-swedencentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "fr": {
+  "job": "cmkg-fr-backfill",
+  "rg": "allooloo-cmkg-francecentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "br": {
+  "job": "cmkg-br-backfill",
+  "rg": "allooloo-cmkg-brazilsouth",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "it": {
+  "job": "cmkg-it-backfill",
+  "rg": "allooloo-cmkg-italynorth",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "no": {
+  "job": "cmkg-no-backfill",
+  "rg": "allooloo-cmkg-norwayeast",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "es": {
+  "job": "cmkg-es-backfill",
+  "rg": "allooloo-cmkg-spaincentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "fi": {
+  "job": "cmkg-fi-backfill",
+  "rg": "allooloo-cmkg-swedencentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "mx": {
+  "job": "cmkg-mx-backfill",
+  "rg": "allooloo-cmkg-mexicocentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "gr": {
+  "job": "cmkg-gr-backfill",
+  "rg": "allooloo-cmkg-italynorth",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "dk": {
+  "job": "cmkg-dk-backfill",
+  "rg": "allooloo-cmkg-swedencentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "nl": {
+  "job": "cmkg-nl-backfill",
+  "rg": "allooloo-cmkg-westeurope",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "be": {
+  "job": "cmkg-be-backfill",
+  "rg": "allooloo-cmkg-belgiumcentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "ae": {
+  "job": "cmkg-ae-backfill",
+  "rg": "allooloo-cmkg-uaenorth",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "at": {
+  "job": "cmkg-at-backfill",
+  "rg": "allooloo-cmkg-austriaeast",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "pt": {
+  "job": "cmkg-pt-backfill",
+  "rg": "allooloo-cmkg-spaincentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "cz": {
+  "job": "cmkg-cz-backfill",
+  "rg": "allooloo-cmkg-austriaeast",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "ie": {
+  "job": "cmkg-ie-backfill",
+  "rg": "allooloo-cmkg-northeurope",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "lu": {
+  "job": "cmkg-lu-backfill",
+  "rg": "allooloo-cmkg-belgiumcentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "us": {
+  "job": "cmkg-us-backfill",
+  "rg": "allooloo-cmkg-eastus",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ },
+ "ca": {
+  "job": "cmkg-ca-backfill",
+  "rg": "allooloo-cmkg-canadacentral",
+  "timeout": 21600,
+  "BACKFILL_ORDER_FORCE": null
+ }
+}

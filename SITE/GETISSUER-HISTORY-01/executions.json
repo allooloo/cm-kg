@@ -1,0 +1,58 @@
+[
+ {
+  "cc": "us",
+  "mode": "ex99",
+  "execution": "cmkg-us-backfill-2slm0s5",
+  "job": "cmkg-us-backfill",
+  "rg": "allooloo-cmkg-eastus",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:cb4c94270037f110fab0cddb93881f11c4487aee7d9fe2613706b826169ab059"
+ },
+ {
+  "cc": "ca",
+  "mode": "ex99",
+  "execution": "cmkg-ca-backfill-d5gy87i",
+  "job": "cmkg-ca-backfill",
+  "rg": "allooloo-cmkg-canadacentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:cb4c94270037f110fab0cddb93881f11c4487aee7d9fe2613706b826169ab059"
+ },
+ {
+  "cc": "uk",
+  "mode": "history",
+  "execution": "cmkg-uk-backfill-qbic4do",
+  "job": "cmkg-uk-backfill",
+  "rg": "allooloo-cmkg-uksouth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:cb4c94270037f110fab0cddb93881f11c4487aee7d9fe2613706b826169ab059"
+ },
+ {
+  "cc": "sg",
+  "mode": "history",
+  "execution": "cmkg-sg-backfill-zn1fvyi",
+  "job": "cmkg-sg-backfill",
+  "rg": "allooloo-cmkg-southeastasia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:cb4c94270037f110fab0cddb93881f11c4487aee7d9fe2613706b826169ab059"
+ },
+ {
+  "cc": "hk",
+  "mode": "history",
+  "execution": "cmkg-hk-backfill-172fh5i",
+  "job": "cmkg-hk-backfill",
+  "rg": "allooloo-cmkg-eastasia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:cb4c94270037f110fab0cddb93881f11c4487aee7d9fe2613706b826169ab059"
+ },
+ {
+  "cc": "ca",
+  "mode": "wirepages",
+  "execution": "cmkg-ca-backfill-kmj4b97",
+  "job": "cmkg-ca-backfill",
+  "rg": "allooloo-cmkg-canadacentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2a0d4c3257e8727ea92fc7ad23d4746fa19366093a6441977ede49e36219a87f"
+ },
+ {
+  "cc": "us",
+  "mode": "wirepages",
+  "execution": "cmkg-us-backfill-f2dzxxz",
+  "job": "cmkg-us-backfill",
+  "rg": "allooloo-cmkg-eastus",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2a0d4c3257e8727ea92fc7ad23d4746fa19366093a6441977ede49e36219a87f"
+ }
+]

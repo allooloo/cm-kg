@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /wp-content/uploads/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-content/plugins/
+Disallow: /wp-admin/
+Disallow: /readme.html
+Disallow: /refer/
+Sitemap: https://www.media-outreach.com/wp-sitemap.xml
+
+
+User-agent: SemrushBot
+Crawl-delay: 20 
+
+User-agent: SiteAuditBot
+Crawl-delay: 20

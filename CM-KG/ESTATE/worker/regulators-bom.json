@@ -1,0 +1,172 @@
+{
+ "ca": {
+  "name": "Canadian Securities Administrators (CSA)",
+  "source": "https://www.osc.ca/en/securities-law/instruments-rules-policies/3/31-103/unofficial-consolidation-companion-policy-31-103cp-registration-requirements-exemptions-and-1",
+  "chapter": "ca.eco.v12"
+ },
+ "uk": {
+  "name": "Financial Conduct Authority (FCA)",
+  "source": "https://www.fca.org.uk/",
+  "chapter": "uk.eco.v5"
+ },
+ "au": {
+  "name": "Australian Securities and Investments Commission (ASIC)",
+  "source": "https://asic.gov.au/about-asic/what-we-do/",
+  "chapter": "au.eco.v10"
+ },
+ "sg": {
+  "name": "Monetary Authority of Singapore (MAS)",
+  "source": "https://www.mas.gov.sg/who-we-are",
+  "chapter": "sg.eco.v6"
+ },
+ "ch": {
+  "name": "Swiss Financial Market Supervisory Authority (FINMA)",
+  "source": "https://www.loyensloeff.com/legal-500---capma-comparative-guide---swiss-chapter-2025.pdf",
+  "chapter": "ch.eco.v8"
+ },
+ "de": {
+  "name": "Bundesanstalt fuer Finanzdienstleistungsaufsicht (BaFin)",
+  "source": "https://www.bafin.de/EN/Homepage/homepage_node.html",
+  "chapter": "de.eco.v7"
+ },
+ "fr": {
+  "name": "Autorite des marches financiers (AMF)",
+  "source": "https://www.amf-france.org/en",
+  "chapter": "fr.eco.v7"
+ },
+ "nl": {
+  "name": "Autoriteit Financiele Markten (AFM)",
+  "source": "https://www.afm.nl/en",
+  "chapter": "nl.eco.v5"
+ },
+ "hk": {
+  "name": "Securities and Futures Commission (SFC)",
+  "source": "https://www.sfc.hk/en/About-the-SFC/Our-role",
+  "chapter": "hk.eco.v4"
+ },
+ "jp": {
+  "name": "Financial Services Agency (FSA), Government of Japan",
+  "source": "https://disclosure2.edinet-fsa.go.jp/weee0010.aspx",
+  "chapter": "BOOK\\jp\\sections\\jp.eco.v1.json"
+ },
+ "kr": {
+  "name": "Financial Services Commission (FSC)",
+  "source": "https://www.fsc.go.kr/eng/",
+  "chapter": "kr.eco.v5"
+ },
+ "us": {
+  "name": "Securities and Exchange Commission (SEC)",
+  "source": "https://www.finra.org/rules-guidance/notices/20-18",
+  "chapter": "us.eco.v5"
+ },
+ "it": {
+  "name": "Commissione Nazionale per le Società e la Borsa (Consob)",
+  "source": "https://www.consob.it/web/area-pubblica/meccanismi-di-stoccaggio-delle-informazioni-regolamentate",
+  "chapter": "it.eco.v7"
+ },
+ "es": {
+  "name": "Comisión Nacional del Mercado de Valores (CNMV)",
+  "source": "https://www.cnmv.es/portal/home",
+  "chapter": "es.eco.v9"
+ },
+ "se": {
+  "name": "Finansinspektionen (FI)",
+  "source": "https://www.fi.se/en/",
+  "chapter": "se.eco.v6"
+ },
+ "dk": {
+  "name": "Finanstilsynet (Danish Financial Supervisory Authority)",
+  "source": "https://www.finanstilsynet.dk/",
+  "chapter": "dk.eco.v7"
+ },
+ "no": {
+  "name": "Finanstilsynet (Financial Supervisory Authority of Norway)",
+  "source": "https://www.finanstilsynet.no/en/",
+  "chapter": "no.eco.v5"
+ },
+ "fi": {
+  "name": "Financial Supervisory Authority (FIN-FSA / Finanssivalvonta)",
+  "source": "https://www.finanssivalvonta.fi/en/",
+  "chapter": "fi.eco.v6"
+ },
+ "be": {
+  "name": "Financial Services and Markets Authority (FSMA)",
+  "source": "https://www.fsma.be/en",
+  "chapter": "be.eco.v9"
+ },
+ "ie": {
+  "name": "Central Bank of Ireland",
+  "source": "https://www.centralbank.ie/regulation/industry-market-sectors/securities-markets/transparency-regulation",
+  "chapter": "ie.eco.v5"
+ },
+ "at": {
+  "name": "Finanzmarktaufsicht (FMA)",
+  "source": "https://www.fma.gv.at/en/",
+  "chapter": "at.eco.v9"
+ },
+ "pl": {
+  "name": "Komisja Nadzoru Finansowego (KNF)",
+  "source": "https://www.knf.gov.pl/en/MARKET/OAM",
+  "chapter": "pl.eco.v5"
+ },
+ "pt": {
+  "name": "Comissão do Mercado de Valores Mobiliários (CMVM)",
+  "source": "https://www.cmvm.pt/",
+  "chapter": "pt.eco.v5"
+ },
+ "lu": {
+  "name": "Commission de Surveillance du Secteur Financier (CSSF)",
+  "source": "https://www.cssf.lu/en/",
+  "chapter": "lu.eco.v6"
+ },
+ "gr": {
+  "name": "Hellenic Capital Market Commission (HCMC / Επιτροπή Κεφαλαιαγοράς)",
+  "source": "http://www.hcmc.gr/en_US/web/portal/transparency1",
+  "chapter": "gr.eco.v5"
+ },
+ "cz": {
+  "name": "Česká národní banka (ČNB)",
+  "source": "https://www.cnb.cz/en/supervision-financial-market/information-published-issuers/",
+  "chapter": "cz.eco.v7"
+ },
+ "ky": {
+  "name": "Cayman Islands Monetary Authority (CIMA)",
+  "source": "https://www.cima.ky/",
+  "chapter": "ky.eco.v5"
+ },
+ "bm": {
+  "name": "Bermuda Monetary Authority (BMA)",
+  "source": "https://www.bma.bm/",
+  "chapter": "bm.eco.v8"
+ },
+ "je": {
+  "name": "Jersey Financial Services Commission",
+  "source": "https://www.gov.je/Industry/Finance/pages/policyframeworkforjerseyfinancialservicesindustry.aspx",
+  "chapter": "je.eco.v5"
+ },
+ "tw": {
+  "name": "Financial Supervisory Commission (FSC), with its Securities and Futures Bureau",
+  "source": "https://www.fsc.gov.tw/en/",
+  "chapter": "tw.eco.v6"
+ },
+ "ae": {
+  "name": "Dubai Financial Services Authority",
+  "source": "https://www.dfsa.ae/application/files/2915/8554/6898/MASClearsightLimited_4.pdf",
+  "chapter": "ae.eco.v12"
+ },
+ "br": {
+  "name": "Comissao de Valores Mobiliarios (CVM)",
+  "source": "https://www.gov.br/cvm/pt-br/acesso-a-informacao-cvm/institucional/sobre-a-cvm",
+  "chapter": "br.eco.v10"
+ },
+ "mx": {
+  "name": "Comision Nacional Bancaria y de Valores (CNBV)",
+  "source": "https://www.cnbv.gob.mx/Normatividad/Disposiciones%20de%20car%C3%A1cter%20general%20aplicables%20a%20las%20emisoras%20de%20valores%20y%20a%20otros%20participantes%20del%20mercado%20de%20valores.pdf",
+  "chapter": "mx.eco.v6"
+ },
+ "in": {
+  "name": "Securities and Exchange Board of India (SEBI)",
+  "source": "https://www.sebi.gov.in/",
+  "chapter": "in.eco.v6"
+ }
+}

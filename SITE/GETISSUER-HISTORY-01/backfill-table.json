@@ -1,0 +1,2101 @@
+{
+ "ca": {
+  "country": "Canada",
+  "archive": "SEDAR+",
+  "adapter": "width1-window",
+  "wave": 1,
+  "order_position": 1,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "ca",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-10",
+   "run": "cmkg-ca-backfill-4wxnr77",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:30:13.064454+00:00"
+  },
+  "facts": {
+   "history_from": "2021-01-04",
+   "live_record_began": "2026-09-10",
+   "rows": 138202,
+   "year_in_progress": null,
+   "years": {
+    "2026": 21816,
+    "2025": 28260,
+    "2024": 25270,
+    "2023": 23228,
+    "2022": 20074,
+    "2021": 19554
+   }
+  },
+  "job": {
+   "name": "cmkg-ca-backfill",
+   "rg": "allooloo-cmkg-canadacentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-ca-backfill-4wxnr77",
+     "start": "2026-11-28T14:29:20+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ca-backfill-rccn1i7",
+     "start": "2026-11-21T15:04:34+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ca-backfill-k77or2r",
+     "start": "2026-11-14T15:01:16+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2021": 19554,
+   "2022": 20074,
+   "2023": 23228,
+   "2024": 25270,
+   "2025": 32214,
+   "2026": 48852
+  },
+  "state": "complete"
+ },
+ "uk": {
+  "country": "United Kingdom",
+  "archive": "NSM",
+  "adapter": "width1-window",
+  "wave": 2,
+  "order_position": 3,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "uk",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-11",
+   "run": "cmkg-uk-backfill-bavde3o",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:30:13.872865+00:00"
+  },
+  "facts": {
+   "history_from": "2021-01-01",
+   "live_record_began": "2026-09-11",
+   "rows": 462790,
+   "year_in_progress": null,
+   "years": {
+    "2026": 84112,
+    "2025": 96707,
+    "2024": 85282,
+    "2023": 68479,
+    "2022": 68861,
+    "2021": 59349
+   }
+  },
+  "job": {
+   "name": "cmkg-uk-backfill",
+   "rg": "allooloo-cmkg-uksouth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-uk-backfill-bavde3o",
+     "start": "2026-11-28T14:29:30+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-uk-backfill-mxftnss",
+     "start": "2026-11-21T15:04:43+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-uk-backfill-duzj9mo",
+     "start": "2026-11-14T15:01:28+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2021": 59349,
+   "2022": 68861,
+   "2023": 68479,
+   "2024": 85282,
+   "2025": 98176,
+   "2026": 145460
+  },
+  "state": "complete"
+ },
+ "au": {
+  "country": "Australia",
+  "archive": "ASX",
+  "adapter": "width1-window",
+  "wave": 4,
+  "order_position": 21,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "au",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-11",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:31.563890+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-au-backfill",
+   "rg": "allooloo-cmkg-australiaeast",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-au-backfill-l81epqw",
+     "start": "2026-11-28T14:29:28+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-au-backfill-sp9jdo2",
+     "start": "2026-11-21T15:04:42+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-au-backfill-78jfevm",
+     "start": "2026-11-14T15:01:26+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 44222,
+   "2026": 105919
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "sg": {
+  "country": "Singapore",
+  "archive": "SGXNet",
+  "adapter": "width1-window",
+  "wave": 2,
+  "order_position": 6,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "sg",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-11",
+   "run": "cmkg-sg-backfill-amu97k7",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:43:39.681467+00:00"
+  },
+  "facts": {
+   "history_from": "2021-01-03",
+   "live_record_began": "2026-09-11",
+   "rows": 5865,
+   "year_in_progress": null,
+   "years": {
+    "2026": 2735,
+    "2025": 1348,
+    "2024": 602,
+    "2023": 415,
+    "2022": 412,
+    "2021": 353
+   }
+  },
+  "job": {
+   "name": "cmkg-sg-backfill",
+   "rg": "allooloo-cmkg-southeastasia",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-sg-backfill-amu97k7",
+     "start": "2026-11-28T14:29:40+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-sg-backfill-x2zxem4",
+     "start": "2026-11-21T15:04:54+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-sg-backfill-ocs1gxt",
+     "start": "2026-11-14T15:01:41+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2021": 353,
+   "2022": 412,
+   "2023": 415,
+   "2024": 602,
+   "2025": 1749,
+   "2026": 6216
+  },
+  "state": "complete"
+ },
+ "ch": {
+  "country": "Switzerland",
+  "archive": "SIX",
+  "adapter": "width1-window",
+  "wave": 5,
+  "order_position": 30,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "ch",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-11",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:14:02.573611+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-ch-backfill",
+   "rg": "allooloo-cmkg-switzerlandnorth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-ch-backfill-r193ql8",
+     "start": "2026-11-28T14:29:39+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ch-backfill-h83yckc",
+     "start": "2026-11-21T15:04:53+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ch-backfill-bzkftez",
+     "start": "2026-11-14T15:01:40+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 357,
+   "2026": 3162
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "de": {
+  "country": "Germany",
+  "archive": "Unternehmensregister",
+  "adapter": "width1-window",
+  "wave": 3,
+  "order_position": 17,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "de",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-11",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:16.137979+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-de-backfill",
+   "rg": "allooloo-cmkg-germanywestcentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-de-backfill-eb1lm19",
+     "start": "2026-11-28T14:29:27+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-de-backfill-fkvtmsc",
+     "start": "2026-11-21T15:04:41+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-de-backfill-830rt0b",
+     "start": "2026-11-14T15:01:25+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 297,
+   "2026": 4492
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "fr": {
+  "country": "France",
+  "archive": "AMF/BALO",
+  "adapter": "width1-window",
+  "wave": 3,
+  "order_position": 12,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "fr",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-11",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:01.450639+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-fr-backfill",
+   "rg": "allooloo-cmkg-francecentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-fr-backfill-innl5i9",
+     "start": "2026-11-28T14:29:37+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-fr-backfill-padkirk",
+     "start": "2026-11-21T15:04:51+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-fr-backfill-8qfob8w",
+     "start": "2026-11-14T15:01:38+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 2487,
+   "2026": 14094
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "nl": {
+  "country": "Netherlands",
+  "archive": "AFM",
+  "adapter": "width1-window",
+  "wave": 4,
+  "order_position": 23,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "nl",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-11",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:38.512904+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-nl-backfill",
+   "rg": "allooloo-cmkg-westeurope",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-nl-backfill-5cm2vxx",
+     "start": "2026-11-28T14:29:53+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-nl-backfill-3lsquj5",
+     "start": "2026-11-21T15:05:05+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-nl-backfill-71s35sa",
+     "start": "2026-11-14T15:01:53+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 577,
+   "2026": 2987
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "hk": {
+  "country": "Hong Kong",
+  "archive": "HKEXnews",
+  "adapter": "width1-window",
+  "wave": 2,
+  "order_position": 4,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "hk",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-12",
+   "run": "cmkg-hk-backfill-l17ieio",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:30:53.090421+00:00"
+  },
+  "facts": {
+   "history_from": null,
+   "live_record_began": "2026-09-12",
+   "rows": 0,
+   "year_in_progress": null,
+   "years": {
+    "2026": 0,
+    "2025": 0,
+    "2024": 0,
+    "2023": 0,
+    "2022": 0,
+    "2021": 0
+   }
+  },
+  "job": {
+   "name": "cmkg-hk-backfill",
+   "rg": "allooloo-cmkg-eastasia",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-hk-backfill-l17ieio",
+     "start": "2026-11-28T14:29:22+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-hk-backfill-wv2kvcg",
+     "start": "2026-11-21T15:04:36+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-hk-backfill-3y2slpk",
+     "start": "2026-11-14T15:01:18+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 15298,
+   "2026": 150355
+  },
+  "state": "complete"
+ },
+ "jp": {
+  "country": "Japan",
+  "archive": "EDINET",
+  "adapter": "width1-window",
+  "wave": 5,
+  "order_position": 31,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "jp",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-09-12",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:14:05.052984+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-jp-backfill",
+   "rg": "allooloo-cmkg-japaneast",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-jp-backfill-fv8jo30",
+     "start": "2026-11-28T14:29:24+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-jp-backfill-6p8hepz",
+     "start": "2026-11-21T15:04:38+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-jp-backfill-tz142cq",
+     "start": "2026-11-14T15:01:20+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 11302,
+   "2026": 35649
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "kr": {
+  "country": "South Korea",
+  "archive": "DART",
+  "adapter": "width1-window",
+  "wave": 2,
+  "order_position": 5,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "kr",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-12",
+   "run": "cmkg-kr-backfill-vruwwww",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:30:21.089011+00:00"
+  },
+  "facts": {
+   "history_from": "2021-01-04",
+   "live_record_began": "2026-09-12",
+   "rows": 628302,
+   "year_in_progress": null,
+   "years": {
+    "2026": 110092,
+    "2025": 121224,
+    "2024": 111570,
+    "2023": 99909,
+    "2022": 92779,
+    "2021": 92728
+   }
+  },
+  "job": {
+   "name": "cmkg-kr-backfill",
+   "rg": "allooloo-cmkg-koreacentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-kr-backfill-vruwwww",
+     "start": "2026-11-28T14:29:25+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-kr-backfill-jzntylt",
+     "start": "2026-11-21T15:04:39+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-kr-backfill-2ol7ncy",
+     "start": "2026-11-14T15:01:22+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2021": 92728,
+   "2022": 92779,
+   "2023": 99909,
+   "2024": 111570,
+   "2025": 121226,
+   "2026": 128084
+  },
+  "state": "complete"
+ },
+ "us": {
+  "country": "United States",
+  "archive": "EDGAR",
+  "adapter": "edgar",
+  "wave": 2,
+  "order_position": 2,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "us",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "left": [],
+   "complete": true,
+   "live_record_began": "2026-09-12",
+   "run": "cmkg-us-backfill-uwsyzmi",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-11-28T14:31:22.933378+00:00"
+  },
+  "facts": {
+   "history_from": "2021-01-04",
+   "live_record_began": "2026-09-12",
+   "rows": 7518165,
+   "year_in_progress": null,
+   "years": {
+    "2026": 1352328,
+    "2025": 1653287,
+    "2024": 1457565,
+    "2023": 1104541,
+    "2022": 966058,
+    "2021": 984386
+   }
+  },
+  "job": {
+   "name": "cmkg-us-backfill",
+   "rg": "allooloo-cmkg-eastus",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-us-backfill-uwsyzmi",
+     "start": "2026-11-28T14:29:16+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-us-backfill-dr5yi7m",
+     "start": "2026-11-21T15:04:31+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-us-backfill-dfs98n3",
+     "start": "2026-11-14T15:01:13+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2021": 984386,
+   "2022": 966058,
+   "2023": 1104541,
+   "2024": 1457565,
+   "2025": 1656626,
+   "2026": 1754480
+  },
+  "state": "complete"
+ },
+ "it": {
+  "country": "Italy",
+  "archive": "eMarket Storage",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 13,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "it",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-23",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:04.426958+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-it-backfill",
+   "rg": "allooloo-cmkg-italynorth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-it-backfill-nlta92p",
+     "start": "2026-11-28T14:29:42+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-it-backfill-11fue66",
+     "start": "2026-11-21T15:04:56+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-it-backfill-s0qdmh3",
+     "start": "2026-11-14T15:01:42+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 2563,
+   "2026": 13750
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "es": {
+  "country": "Spain",
+  "archive": "CNMV",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 11,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "es",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:12:58.534992+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-es-backfill",
+   "rg": "allooloo-cmkg-spaincentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-es-backfill-vxs7pxp",
+     "start": "2026-11-28T14:29:48+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-es-backfill-gjpgsb9",
+     "start": "2026-11-21T15:05:01+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-es-backfill-ssa52mq",
+     "start": "2026-11-14T15:01:49+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 732,
+   "2026": 4185
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "se": {
+  "country": "Sweden",
+  "archive": "FI",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 26,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "se",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:48.541247+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-se-backfill",
+   "rg": "allooloo-cmkg-swedencentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-se-backfill-lngsvz5",
+     "start": "2026-11-28T14:29:34+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-se-backfill-55qudx5",
+     "start": "2026-11-21T15:04:48+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-se-backfill-2wymutr",
+     "start": "2026-11-14T15:01:35+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 4165,
+   "2026": 22539
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "dk": {
+  "country": "Denmark",
+  "archive": "the Nordic registers",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 27,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "dk",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:53.196669+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-dk-backfill",
+   "rg": "allooloo-cmkg-swedencentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-dk-backfill-refxmo5",
+     "start": "2026-11-28T14:29:51+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-dk-backfill-uhltyjq",
+     "start": "2026-11-21T15:05:04+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-dk-backfill-oz29iey",
+     "start": "2026-11-14T15:01:51+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 1199,
+   "2026": 4958
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "no": {
+  "country": "Norway",
+  "archive": "Newsweb",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 18,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "no",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:19.351548+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-no-backfill",
+   "rg": "allooloo-cmkg-norwayeast",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-no-backfill-hibq634",
+     "start": "2026-11-28T14:29:44+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-no-backfill-qo4okh4",
+     "start": "2026-11-21T15:04:57+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-no-backfill-6tpjbm3",
+     "start": "2026-11-14T15:01:45+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 3124,
+   "2026": 15193
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "fi": {
+  "country": "Finland",
+  "archive": "the Nordic registers",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 28,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "fi",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:56.932491+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-fi-backfill",
+   "rg": "allooloo-cmkg-swedencentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-fi-backfill-vaz2hom",
+     "start": "2026-11-28T14:29:46+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-fi-backfill-3buhwbv",
+     "start": "2026-11-21T15:04:59+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-fi-backfill-o2xgnbu",
+     "start": "2026-11-14T15:01:47+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 2471,
+   "2026": 11869
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "be": {
+  "country": "Belgium",
+  "archive": "FSMA",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 24,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "be",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:40.925474+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-be-backfill",
+   "rg": "allooloo-cmkg-belgiumcentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-be-backfill-gg8qzxb",
+     "start": "2026-11-28T14:29:55+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-be-backfill-280sa28",
+     "start": "2026-11-21T15:05:07+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-be-backfill-y5lqaq8",
+     "start": "2026-11-14T15:01:55+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 395,
+   "2026": 2238
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "ie": {
+  "country": "Ireland",
+  "archive": "Euronext Dublin",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 19,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "ie",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:22.072214+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-ie-backfill",
+   "rg": "allooloo-cmkg-northeurope",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-ie-backfill-2onqytc",
+     "start": "2026-11-28T14:29:59+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ie-backfill-6isuv6m",
+     "start": "2026-11-21T15:05:12+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ie-backfill-laploks",
+     "start": "2026-11-14T15:01:59+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 448,
+   "2026": 2872
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "at": {
+  "country": "Austria",
+  "archive": "OeKB",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 25,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "at",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:43.413400+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-at-backfill",
+   "rg": "allooloo-cmkg-austriaeast",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-at-backfill-q0iidc0",
+     "start": "2026-11-28T14:29:57+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-at-backfill-rcp7q08",
+     "start": "2026-11-21T15:05:10+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-at-backfill-ilowbpz",
+     "start": "2026-11-14T15:01:57+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 254,
+   "2026": 1808
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "pl": {
+  "country": "Poland",
+  "archive": "ESPI",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 14,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "pl",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:07.691105+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-pl-backfill",
+   "rg": "allooloo-cmkg-polandcentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-pl-backfill-c8cpiuw",
+     "start": "2026-11-28T14:29:35+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-pl-backfill-sqwprla",
+     "start": "2026-11-21T15:04:50+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-pl-backfill-6nmp3oe",
+     "start": "2026-11-14T15:01:36+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 2767,
+   "2026": 14110
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "pt": {
+  "country": "Portugal",
+  "archive": "CMVM",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 15,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "pt",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:10.380667+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-pt-backfill",
+   "rg": "allooloo-cmkg-spaincentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-pt-backfill-rz8nhy0",
+     "start": "2026-11-28T14:29:58+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-pt-backfill-yjwr82c",
+     "start": "2026-11-21T15:05:11+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-pt-backfill-q65xqok",
+     "start": "2026-11-14T15:01:58+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 361,
+   "2026": 2103
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "lu": {
+  "country": "Luxembourg",
+  "archive": "LuxSE OAM",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 16,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "lu",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:12.936467+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-lu-backfill",
+   "rg": "allooloo-cmkg-belgiumcentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-lu-backfill-coqx3bk",
+     "start": "2026-11-28T14:30:02+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-lu-backfill-xsyqo53",
+     "start": "2026-11-21T15:05:14+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-lu-backfill-j2tc871",
+     "start": "2026-11-14T15:02:02+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 60,
+   "2026": 262
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "gr": {
+  "country": "Greece",
+  "archive": "Athens Exchange (HCMC OAM)",
+  "adapter": "eu-node-events",
+  "wave": 3,
+  "order_position": 20,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "gr",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:25.336366+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-gr-backfill",
+   "rg": "allooloo-cmkg-italynorth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-gr-backfill-nfgv7v1",
+     "start": "2026-11-28T14:29:50+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-gr-backfill-sk845hl",
+     "start": "2026-11-21T15:05:02+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-gr-backfill-yuk8i9w",
+     "start": "2026-11-14T15:01:50+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 994,
+   "2026": 5263
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "cz": {
+  "country": "Czech Republic",
+  "archive": "Czech National Bank",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 29,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "cz",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:59.505392+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-cz-backfill",
+   "rg": "allooloo-cmkg-austriaeast",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-cz-backfill-jd975jo",
+     "start": "2026-11-28T14:30:01+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-cz-backfill-eyf84m0",
+     "start": "2026-11-21T15:05:13+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-cz-backfill-qr0eyg8",
+     "start": "2026-11-14T15:02:01+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 127,
+   "2026": 118
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "ky": {
+  "country": "Cayman Islands",
+  "archive": "none",
+  "adapter": "none",
+  "wave": 0,
+  "order_position": null,
+  "why_no_adapter": "no pull of its own — its issuers' rows live in the listing market, as today (B-3)",
+  "ledger": null,
+  "facts": null,
+  "job": null,
+  "record_by_year": {
+   "2025": 47,
+   "2026": 230
+  },
+  "state": "no archive reader (policy: no pull of its own — its issuers' rows live in the listing market, as today (B-3))"
+ },
+ "bm": {
+  "country": "Bermuda",
+  "archive": "none",
+  "adapter": "none",
+  "wave": 0,
+  "order_position": null,
+  "why_no_adapter": "no pull of its own — its issuers' rows live in the listing market, as today (B-3)",
+  "ledger": null,
+  "facts": null,
+  "job": null,
+  "record_by_year": {
+   "2025": 148,
+   "2026": 840
+  },
+  "state": "no archive reader (policy: no pull of its own — its issuers' rows live in the listing market, as today (B-3))"
+ },
+ "je": {
+  "country": "Jersey",
+  "archive": "none",
+  "adapter": "none",
+  "wave": 0,
+  "order_position": null,
+  "why_no_adapter": "no pull of its own — its issuers' rows live in the listing market, as today (B-3)",
+  "ledger": null,
+  "facts": null,
+  "job": null,
+  "record_by_year": {
+   "2025": 23,
+   "2026": 184
+  },
+  "state": "no archive reader (policy: no pull of its own — its issuers' rows live in the listing market, as today (B-3))"
+ },
+ "tw": {
+  "country": "Taiwan",
+  "archive": "MOPS",
+  "adapter": "eu-node-events",
+  "wave": 2,
+  "order_position": 7,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "tw",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:12:45.527941+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-tw-backfill",
+   "rg": "allooloo-cmkg-eastasia",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 17,
+   "last": [
+    {
+     "name": "cmkg-tw-backfill-snh51wp",
+     "start": "2026-11-28T14:29:31+00:00",
+     "status": "Running"
+    },
+    {
+     "name": "cmkg-tw-backfill-ycensuy",
+     "start": "2026-11-21T15:04:45+00:00",
+     "status": "Failed"
+    },
+    {
+     "name": "cmkg-tw-backfill-xw64yt6",
+     "start": "2026-11-14T15:01:30+00:00",
+     "status": "Failed"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 14169,
+   "2026": 71671
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "ae": {
+  "country": "United Arab Emirates",
+  "archive": "ADX/DFM",
+  "adapter": "eu-node-events",
+  "wave": 4,
+  "order_position": 22,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "ae",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:13:35.648545+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-ae-backfill",
+   "rg": "allooloo-cmkg-uaenorth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-ae-backfill-c4v4jlm",
+     "start": "2026-11-28T14:29:56+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ae-backfill-kc3jhbi",
+     "start": "2026-11-21T15:05:09+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-ae-backfill-o4kiqma",
+     "start": "2026-11-14T15:01:56+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 548,
+   "2026": 2344
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "br": {
+  "country": "Brazil",
+  "archive": "CVM",
+  "adapter": "eu-node-events",
+  "wave": 2,
+  "order_position": 9,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "br",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:12:52.775703+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-br-backfill",
+   "rg": "allooloo-cmkg-brazilsouth",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-br-backfill-g2jmeoj",
+     "start": "2026-11-28T14:29:33+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-br-backfill-izx04d2",
+     "start": "2026-11-21T15:04:46+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-br-backfill-0jakmxr",
+     "start": "2026-11-14T15:01:32+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 9582,
+   "2026": 45214
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "mx": {
+  "country": "Mexico",
+  "archive": "BMV/Emisnet",
+  "adapter": "eu-node-events",
+  "wave": 2,
+  "order_position": 10,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "mx",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:12:55.315574+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-mx-backfill",
+   "rg": "allooloo-cmkg-mexicocentral",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-mx-backfill-jvbkaxb",
+     "start": "2026-11-28T14:29:47+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-mx-backfill-kidr44z",
+     "start": "2026-11-21T15:05:00+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-mx-backfill-rtyxupc",
+     "start": "2026-11-14T15:01:48+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 2300,
+   "2026": 11781
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ },
+ "in": {
+  "country": "India",
+  "archive": "BSE/NSE",
+  "adapter": "eu-node-events",
+  "wave": 2,
+  "order_position": 8,
+  "why_no_adapter": null,
+  "ledger": {
+   "market": "in",
+   "need": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "done": [],
+   "left": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "complete": false,
+   "live_record_began": "2026-10-24",
+   "run": "bf-20261026T211223Z",
+   "parser_version": "backfill.py 1.0.0 (BACKFILL-01, 2026-10-25)",
+   "updated_utc": "2026-10-26T21:12:49.495604+00:00"
+  },
+  "facts": null,
+  "job": {
+   "name": "cmkg-in-backfill",
+   "rg": "allooloo-cmkg-centralindia",
+   "cron": "0 0 31 2 *",
+   "image": "cmkg-sweep@sha256:6b62e285791e8fd17db58c632139f82883f8bc88fc62cf7f2e0d288d32d28893",
+   "executions": 16,
+   "last": [
+    {
+     "name": "cmkg-in-backfill-52kovkv",
+     "start": "2026-11-28T14:29:19+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-in-backfill-g28b7tn",
+     "start": "2026-11-21T15:04:33+00:00",
+     "status": "Succeeded"
+    },
+    {
+     "name": "cmkg-in-backfill-zaugytj",
+     "start": "2026-11-14T15:01:15+00:00",
+     "status": "Succeeded"
+    }
+   ]
+  },
+  "record_by_year": {
+   "2025": 19062,
+   "2026": 116303
+  },
+  "state": "partial: done [], left [2026, 2025, 2024, 2023, 2022, 2021]"
+ }
+}

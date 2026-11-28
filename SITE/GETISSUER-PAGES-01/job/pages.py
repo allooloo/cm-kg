@@ -24,7 +24,7 @@ from azure.storage.blob import ContainerClient, ContentSettings
 T0 = time.time(); TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 S = json.loads(os.environ['IP_STORES']); NIGHT_ENV = os.environ.get('NIGHT') or ''; FORCE = os.environ.get('FORCE') == '1'; FORCE_READ = os.environ.get('FORCE_READ') == '1'; DRY = os.environ.get('DRY') == '1'
 THREADS = int(os.environ.get('THREADS') or '24'); ONLY = [x for x in (os.environ.get('MARKETS') or '').split(',') if x]
-PAGE = 200; SM_MAX = 50000; LATEST = 5
+PAGE = 200; SM_MAX = 50000; LATEST = 5; YEAR_PAGE = 500; LATEST_H = 10   # GETISSUER-HISTORY-01: ten latest company releases and statutory filings; year pages split at 500
 OWN = ContainerClient.from_container_url(S['own']['base'] + '?' + S['own']['sas'])
 def log(*a): print(f"{datetime.datetime.now(datetime.timezone.utc).strftime('%H:%M:%S')} " + ' '.join(str(x) for x in a), flush=True)
 def pond(cc): p = S['ponds'][cc]; return ContainerClient.from_container_url(p['base'] + '?' + p['sas'])
@@ -70,33 +70,43 @@ V = lambda r, f: (r.get('identity', {}).get(f) or {}).get('value') if isinstance
 LEI_RE = re.compile(r'^[A-Z0-9]{18}[0-9]{2}$'); ISIN_RE = re.compile(r'^[A-Z]{2}[A-Z0-9]{9}[0-9]$')
 def norm_ident(x, rx):
     x = str(x or '').strip().upper(); return x if rx.match(x) else None
-def summarise(cmr, rec, events):
+def hist_compact(h):
+    """GETISSUER-HISTORY-01: what a company page needs from its history file (the year pages read the file itself)"""
+    if not h: return None
+    main = [x for x in h.get('items') or [] if x.get('class') in ('release', 'statutory')]
+    first = lambda x: (x.get('links') or [{}])[0]
+    return {'years': h.get('years') or {}, 'sources': [[s.get('class'), s.get('source'), s.get('first'), s.get('last')] for s in h.get('sources') or []],
+            'latest': [{'date': x['date'], 'title': x.get('title'), 'type': x.get('type'), 'url': first(x).get('u'), 'source': first(x).get('f')} for x in main[:LATEST_H]],
+            'listed': h.get('listed'), 'run': h.get('run'), 'items': len(h.get('items') or [])}
+def summarise(cmr, rec, events, hist=None):
     idn = rec.get('identity') or {}
     data = {f: (v.get('value') if isinstance(v, dict) else v) for f, v in sorted(idn.items())}
     data['_aliases'] = [a.get('value') for a in (rec.get('aliases') or []) if isinstance(a, dict)]; data['_halt'] = (rec.get('halt') or {}).get('value')
     ev = [{'date': e.get('date'), 'title': e.get('title'), 'url': e.get('url'), 'source': e.get('source')} for e in (events or [])[:LATEST]]
     derivative = bool(V(rec, 'product_line') or V(rec, 'underlying') or V(rec, 'contract_size'))
-    h = hashlib.sha256(json.dumps([data, ev], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:20]
+    hc = hist_compact(hist)
+    h = hashlib.sha256(json.dumps([data, ev, hc], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:20]
     _, ex, code = cmr.split('/', 2)
-    return {'cmr': cmr, 'ex': ex, 'code': code, 'exname': V(rec, 'exchange'), 'ticker': V(rec, 'ticker') or code, 'name': V(rec, 'name'), 'native': V(rec, 'name_native') or V(rec, 'stock_name'),
+    return {'cmr': cmr, 'ex': ex, 'code': code, 'exname': V(rec, 'exchange'), 'ticker': (V(rec, 'trading_symbol') if ISIN_RE.match(str(V(rec, 'ticker') or '').upper()) and V(rec, 'trading_symbol') else V(rec, 'ticker')) or code,   # §6.6: the exchange's ticker, never an ISIN where the record holds the symbol 'name': V(rec, 'name'), 'native': V(rec, 'name_native') or V(rec, 'stock_name'),
             'lei': norm_ident(V(rec, 'lei'), LEI_RE), 'isin': norm_ident(V(rec, 'isin'), ISIN_RE), 'as_of': rec.get('as_of'), 'country': ' | '.join(str(V(rec, f) or '') for f in ('hq_country', 'jurisdiction', 'state_of_incorporation', 'register_authority')),
-            'derivative': derivative, 'hash': h, 'events': ev, 'event_count': rec.get('event_count'), 'kid': (rec.get('signature') or {}).get('kid')}
+            'derivative': derivative, 'hash': h, 'events': ev, 'hist': hc, 'event_count': rec.get('event_count'), 'kid': (rec.get('signature') or {}).get('kid')}
 def market_summary(cc):
     c = pond(cc); ix = gj(c, 'door/index.json')
     if not ix: raise RuntimeError(f'{cc}: door/index.json not in the store')
     keys = [k for k in ix.get('keys') or [] if k.startswith(f'{cc}-cm-kg/')]
     tags = {}
-    for pre in ('door/records/', 'door/events/'):
+    for pre in ('door/records/', 'door/events/', 'history/'):
         for b in c.list_blobs(name_starts_with=pre): tags[b.name] = b.etag
     cache = gj(OWN, f'{cc}/cache.json.gz') or {}; out = {}; read = [0]
     def one(k):
-        _, ex, code = k.split('/', 2); rn = f'door/records/{ex}/{slug(code)}.json'; en = f'door/events/{ex}/{slug(code)}.json'; et = (tags.get(rn), tags.get(en))
+        _, ex, code = k.split('/', 2); rn = f'door/records/{ex}/{slug(code)}.json'; en = f'door/events/{ex}/{slug(code)}.json'; hn = f'history/{ex}/{slug(code)}.json'; et = (tags.get(rn), tags.get(en), tags.get(hn))
         old = cache.get(k)
         if old and old.get('et') == list(et) and not FORCE_READ: return k, old
         rec = gj(c, rn)
         if not rec: return k, None
         evs = gj(c, en) if tags.get(en) else []
-        read[0] += 1; s = summarise(k, rec, evs); s['et'] = list(et); return k, s
+        hist = gj(c, hn) if tags.get(hn) else None
+        read[0] += 1; s = summarise(k, rec, evs, hist); s['et'] = list(et); return k, s
     with cf.ThreadPoolExecutor(THREADS) as pool:
         for k, s in pool.map(one, keys):
             if s: out[k] = s
@@ -223,7 +233,39 @@ def main():
                    'listings': [{'cmr': r['cmr'], 'ex': r['ex'], 'exname': r['exname'], 'ticker': r['ticker'], 'code': r['code'], 'isin': r['isin'], 'lei': r['lei'], 'as_of': r['as_of'], 'research': r['cmr'] in research} for r in rs],
                    'lei': next((r['lei'] for r in rs if r['lei']), None), 'isins': sorted({r['isin'] for r in rs if r['isin']}), 'latest': latest, 'read': max((r['as_of'] or '' for r in rs), default=''),
                    'lastmod': e['lastmod'], 'first': e['first'], 'status': 'listed', 'kid': next((r['kid'] for r in rs if r['kid']), None), 'mcp': mcp[cc]}
+            H = [r.get('hist') for r in rs if r.get('hist')]
+            if H:   # GETISSUER-HISTORY-01 §6.2: one history line for the company (its listings together), the sources with their years, the ten latest
+                yrs = {}
+                for x in H:
+                    for y, v in x['years'].items():
+                        t_ = yrs.setdefault(y, {'company_releases': 0, 'statutory_filings': 0, 'insider_and_holder_filings': 0})
+                        for kk in t_: t_[kk] += int(v.get(kk) or 0)
+                src = {}
+                for x in H:
+                    for cl, so, f0, l0 in x['sources']:
+                        z = src.setdefault((cl, so), [cl, so, f0, l0]); z[2] = min(z[2], f0); z[3] = max(z[3], l0)
+                doc['history'] = {'years': dict(sorted(yrs.items(), reverse=True)), 'sources': sorted(src.values(), key=lambda z: ({'exchange': 0, 'regulator': 0, 'wire': 1}.get(z[0], 2), z[2])),
+                                  'latest': sorted([l for x in H for l in x['latest']], key=lambda l: l['date'] or '', reverse=True)[:LATEST_H], 'listed': min((x.get('listed') for x in H if x.get('listed')), default=None)}
             if changed or e.get('written') != h: put(f'{cc}/i/{bkey(key)}.json', doc); e['written'] = h
+            if H and (changed or e.get('years_written') != h):   # §6.3 year pages: read the history files themselves (only when the company's data changed)
+                items = []
+                for r in rs:
+                    if r.get('hist'):
+                        _, ex_, code_ = r['cmr'].split('/', 2); hf = gj(pond(cc), f'history/{ex_}/{slug(code_)}.json') or {}
+                        items += [dict(x, cmr=r['cmr']) for x in hf.get('items') or []]
+                yd = e.setdefault('years', {})
+                for y in doc['history']['years']:
+                    yi = sorted([x for x in items if x['date'][:4] == y and x['class'] in ('release', 'statutory')], key=lambda x: x['date'], reverse=True) + \
+                         sorted([x for x in items if x['date'][:4] == y and x['class'] == 'insider'], key=lambda x: x['date'], reverse=True)
+                    yh = hashlib.sha256(json.dumps(yi, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:20]
+                    if (yd.get(y) or [None])[0] == yh: continue
+                    n_ = max(1, -(-len(yi) // YEAR_PAGE))
+                    for p_ in range(n_):
+                        put(f'{cc}/y/{bkey(key)}/{y}/{p_ + 1}.json', {'key': key, 'market': cc, 'name': name, 'year': y, 'page': p_ + 1, 'pages': n_, 'total': len(yi),
+                            'counts': doc['history']['years'][y], 'items': [{'date': x['date'], 'title': x.get('title'), 'titles': x.get('titles'), 'type': x.get('type'), 'class': x['class'],
+                            'links': [{'u': l.get('u'), 'f': l.get('f')} for l in (x.get('links') or [])][:4]} for x in yi[p_ * YEAR_PAGE:(p_ + 1) * YEAR_PAGE]]})
+                    yd[y] = [yh, TODAY]
+                e['years_written'] = h
             issuers.append(doc)
             for r in rs: exch.setdefault(r['ex'], {'code': r['ex'], 'names': {}, 'keys': set()}); exch[r['ex']]['names'][r['exname']] = exch[r['ex']]['names'].get(r['exname'], 0) + 1; exch[r['ex']]['keys'].add(key)
         live = {d['key'] for d in issuers}
@@ -254,7 +296,8 @@ def main():
         # sitemaps: file 0 = the market page and its exchange pages; then the issuer pages (and the addresses of issuers no longer listed), 50,000 a file
         latest_mod = max([d['lastmod'] for d in issuers] + [x['lastmod'] for x in exs] + [TODAY if gone else ''])
         sm0 = [['/', latest_mod]] + [['/' + x['code'], x['lastmod']] for x in exs]
-        allp = sorted([['/' + bkey(k), e['lastmod']] for k, e in K.items() if e.get('status') in ('listed', 'left', 'moved')])
+        allp = sorted([['/' + bkey(k), e['lastmod']] for k, e in K.items() if e.get('status') in ('listed', 'left', 'moved')] +
+                      [['/' + bkey(k) + '/' + y, v[1]] for k, e in K.items() if e.get('status') == 'listed' for y, v in (e.get('years') or {}).items()])   # GETISSUER-HISTORY-01 §8
         files = [allp[i:i + SM_MAX] for i in range(0, len(allp), SM_MAX)]
         put(f'{cc}/sitemap/0.json', sm0)
         for i, f in enumerate(files): put(f'{cc}/sitemap/{i + 1}.json', f)
@@ -262,7 +305,8 @@ def main():
                  'exchanges': exs, 'latest_read': max((d['read'] for d in issuers), default=''), 'lastmod': latest_mod, 'sitemaps': len(files), 'sitemap_lastmods': [max(x[1] for x in f) for f in files],
                  'left_listed_before': sum(1 for e in K.values() if e.get('status') == 'left'), 'left_tonight': gone, 'rules': rules, 'collisions': collide,
                  'left_out': {**left_out, **{f'held on another market (home: {country[h]})': n for h, n in held_elsewhere.items()}}, 'records': len(s),
-                 'example': (issuers[0]['listings'][0]['cmr'] if issuers else None)}
+                 'example': (issuers[0]['listings'][0]['cmr'] if issuers else None),
+                 'history_depth': ((gj(pond(cc), 'history/facts.json') or {}).get('depth') or {}), 'history_pages': sum(1 for d in issuers if d.get('history')), 'year_pages': sum(len((K.get(d['key']) or {}).get('years') or {}) for d in issuers)}
         put(f'{cc}/facts.json', facts); put(f'{cc}/research.json', sorted(research))
         if S.get('pub') and not DRY and isinstance(research, dict):   # getresearch.ai's market sitemap reads each page's own date from here (public: the dates of public pages)
             pubc = ContainerClient.from_container_url(S['pub']['base'] + '?' + S['pub']['sas'])
