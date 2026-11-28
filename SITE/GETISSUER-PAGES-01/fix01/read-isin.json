@@ -1,0 +1,44 @@
+{
+ "tally": {
+  "USD|same ISIN": 122,
+  "n|same ISIN": 70
+ },
+ "examples": [
+  [
+   "ch-cm-kg/SIX/B.USD",
+   "CA06849F1080",
+   "CA06849F1080",
+   "sourced"
+  ],
+  [
+   "ch-cm-kg/SIX/HAL.2",
+   "US4062161017",
+   "US4062161017",
+   "sourced"
+  ],
+  [
+   "ch-cm-kg/SIX/IONQ.USD",
+   "US46222L1089",
+   "US46222L1089",
+   "sourced"
+  ],
+  [
+   "ch-cm-kg/SIX/MA.2",
+   "US57636Q1040",
+   "US57636Q1040",
+   "sourced"
+  ],
+  [
+   "ch-cm-kg/SIX/UAA.USD",
+   "US9043111072",
+   "US9043111072",
+   "sourced"
+  ],
+  [
+   "ch-cm-kg/SIX/QCOM.2",
+   "US7475251036",
+   "US7475251036",
+   "sourced"
+  ]
+ ]
+}

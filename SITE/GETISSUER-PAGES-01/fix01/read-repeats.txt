@@ -1,0 +1,34 @@
+ca {'country': 'Canada', 'counted': 4818, 'served': 4818, 'folded_listing_lines': 2, 'duplicate_rows_in_facts': None, 'workbook': 'none in the store (the market loads from its own pipeline)'}
+uk  counted   1560 served   1560 gap     0 | rows   1570 distinct   1570 | verbatim    0 currency    0 other    0
+au  counted   1873 served   1873 gap     0 | rows   1874 distinct   1874 | verbatim    0 currency    0 other    0
+sg  counted    624 served    624 gap     0 | rows    639 distinct    639 | verbatim    0 currency    0 other    0
+ch  counted    818 served    818 gap     0 | rows    829 distinct    626 | verbatim    0 currency  130 other   73
+de  counted   3435 served   3435 gap     0 | rows    420 distinct    420 | verbatim    0 currency    0 other    0
+fr  counted    711 served    711 gap     0 | rows    712 distinct    712 | verbatim    0 currency    0 other    0
+nl  counted    123 served    123 gap     0 | rows    123 distinct    123 | verbatim    0 currency    0 other    0
+hk  counted   2790 served   2790 gap     0 | rows   2820 distinct   2820 | verbatim    0 currency    0 other    0
+jp  counted   3964 served   3964 gap     0 | rows   3964 distinct   3964 | verbatim    0 currency    0 other    0
+kr  counted   2802 served   2802 gap     0 | rows   2802 distinct   2759 | verbatim    0 currency    0 other   43
+us {'country': 'United States', 'counted': 7658, 'served': 7658, 'folded_listing_lines': 11, 'duplicate_rows_in_facts': None, 'workbook': 'none in the store (the market loads from its own pipeline)'}
+it  counted    397 served    397 gap     0 | rows    398 distinct    398 | verbatim    0 currency    0 other    0
+es  counted    226 served    226 gap     0 | rows    228 distinct    228 | verbatim    0 currency    0 other    0
+se  counted    725 served    725 gap     0 | rows    725 distinct    725 | verbatim    0 currency    0 other    0
+dk  counted    146 served    146 gap     0 | rows    146 distinct    146 | verbatim    0 currency    0 other    0
+no  counted    289 served    289 gap     0 | rows    291 distinct    291 | verbatim    0 currency    0 other    0
+fi  counted    200 served    200 gap     0 | rows    200 distinct    200 | verbatim    0 currency    0 other    0
+be  counted    122 served    122 gap     0 | rows    122 distinct    122 | verbatim    0 currency    0 other    0
+ie  counted     25 served     25 gap     0 | rows     25 distinct     25 | verbatim    0 currency    0 other    0
+at  counted     64 served     64 gap     0 | rows     65 distinct     65 | verbatim    0 currency    0 other    0
+pl  counted    777 served    777 gap     0 | rows    778 distinct    778 | verbatim    0 currency    0 other    0
+pt  counted     48 served     48 gap     0 | rows     48 distinct     48 | verbatim    0 currency    0 other    0
+lu  counted     22 served     22 gap     0 | rows     22 distinct     22 | verbatim    0 currency    0 other    0
+gr  counted    148 served    148 gap     0 | rows    148 distinct    148 | verbatim    0 currency    0 other    0
+cz  counted     29 served     29 gap     0 | rows     31 distinct     31 | verbatim    0 currency    0 other    0
+ky  counted    155 served    155 gap     0 | rows    155 distinct    155 | verbatim    0 currency    0 other    0
+bm  counted     27 served     27 gap     0 | rows     27 distinct     27 | verbatim    0 currency    0 other    0
+je  counted     19 served     19 gap     0 | rows     19 distinct     19 | verbatim    0 currency    0 other    0
+tw  counted   1987 served   1987 gap     0 | rows   1987 distinct   1987 | verbatim    0 currency    0 other    0
+ae  counted     70 served     70 gap     0 | rows     70 distinct     70 | verbatim    0 currency    0 other    0
+br  counted    656 served    656 gap     0 | rows    656 distinct    656 | verbatim    0 currency    0 other    0
+mx  counted    156 served    156 gap     0 | rows    156 distinct    156 | verbatim    0 currency    0 other    0
+in  counted   4406 served   4406 gap     0 | rows   4406 distinct   4406 | verbatim    0 currency    0 other    0

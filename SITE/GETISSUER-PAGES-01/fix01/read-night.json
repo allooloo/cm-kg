@@ -1,0 +1,63 @@
+{
+ "ch": {
+  "done": {
+   "market_date": "2026-11-27",
+   "records": 818,
+   "events": 3549,
+   "held": false,
+   "numbers_line": "ch-cm-kg \u00b7 2026-11-27 \u00b7 818 \u00b7 3549 \u00b7 records -11 \u00b7 events +22 (sweep 2026-11-27, Azure job switzerlandnorth)"
+  },
+  "facts_node": {
+   "as_of": "2026-11-27",
+   "version": 1,
+   "records": 818,
+   "events": 3549,
+   "issuers_with_events": 204,
+   "folded_listing_lines": 11
+  },
+  "index_keys": 818,
+  "record_files": 829,
+  "release": {
+   "node": "ch-cm-kg",
+   "market_date": "2026-11-27",
+   "reason": "listing lines folded",
+   "records_min": 626,
+   "events_min": 3527,
+   "explained_by": "ALLOOLOO-FIX-01 (CEO order and ruling 2026-11-28: the true count stands)",
+   "why": "SIX lists foreign shares in two trading currencies (CHF and USD) under one symbol, one workbook row each; the second row overwrote the first record file, so 829 rows were counted and 626 records served. FIX-01: each currency line is loaded as its own listing line and folds into its issuer's one record (DOORS-03), served at its own address; the record count is the 626 records, the 203 lines are folded_listing_lines.",
+   "records_before": 829,
+   "written": "2026-11-28T05:07:58.399951+00:00"
+  },
+  "facts_date": "2026-11-27"
+ },
+ "kr": {
+  "done": {
+   "market_date": "2026-11-27",
+   "records": 2802,
+   "events": 161259,
+   "held": false,
+   "numbers_line": "kr-cm-kg \u00b7 2026-11-27 \u00b7 2802 \u00b7 161259 \u00b7 records +0 \u00b7 events +397 (sweep 2026-11-27, Azure job koreacentral)"
+  },
+  "facts_node": {
+   "as_of": "2026-11-27",
+   "version": 1,
+   "records": 2802,
+   "events": 161259,
+   "issuers_with_events": 2700
+  },
+  "index_keys": 2802,
+  "record_files": 2802,
+  "release": {
+   "node": "kr-cm-kg",
+   "market_date": "2026-11-27",
+   "reason": "duplicate rows",
+   "records_min": 2759,
+   "events_min": 160862,
+   "explained_by": "ALLOOLOO-FIX-01 (CEO order and ruling 2026-11-28: the true count stands)",
+   "why": "43 companies appear twice, row for row, in the KOSPI/KOSDAQ tabs of the issuer workbook; both rows were counted (2,802) and one served (2,759). FIX-01: a row identical to one already loaded is loaded once; duplicate_rows names the 43 keys.",
+   "records_before": 2802,
+   "written": "2026-11-28T05:08:01.065154+00:00"
+  },
+  "facts_date": "2026-11-27"
+ }
+}

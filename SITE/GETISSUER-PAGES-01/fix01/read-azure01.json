@@ -1,0 +1,274 @@
+{
+ "ca": {
+  "job": "cmkg-ca-rail",
+  "rg": "allooloo-cmkg-canadacentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:5f7d62f71f4893a387d427919e11cf65821f71dcad0c8a02f3b4892b033d2a94",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "uk": {
+  "job": "cmkg-uk-rail",
+  "rg": "allooloo-cmkg-uksouth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2cca59ed102e2ff0f43d244629899856013e60f317944a22806b7e6c5707c037",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "au": {
+  "job": "cmkg-au-rail",
+  "rg": "allooloo-cmkg-australiaeast",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:17d12d0d00d48330246f9e6a8a1a4af8fb8941ac419571e41e79c127dd6aafff",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "sg": {
+  "job": "cmkg-sg-rail",
+  "rg": "allooloo-cmkg-southeastasia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:f4c71fabc1124ff4193649503e842134de7c0c930dadc05206e49bcca0c8a93f",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "ch": {
+  "job": "cmkg-ch-rail",
+  "rg": "allooloo-cmkg-switzerlandnorth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:bdd9a71e933b07ccddf5d64e15dbc620ba0f69c96a1c88ee72a982af1283c78f",
+  "md5": "f3b73b54c6baf1cd30103bccbd56d2d4",
+  "state": "lacks AZURE-01",
+  "fix01": true
+ },
+ "de": {
+  "job": "cmkg-de-rail",
+  "rg": "allooloo-cmkg-germanywestcentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:a1a0f6277fb66722a17706b871792f3c87beca9679f51dc0c3378dc2c0f52df4",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "fr": {
+  "job": "cmkg-fr-rail",
+  "rg": "allooloo-cmkg-francecentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:3df4a24a58c4613fc7957bd30c92671d2619737eaff0cf1cf636483c9cb59270",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "nl": {
+  "job": "cmkg-nl-rail",
+  "rg": "allooloo-cmkg-westeurope",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:27e202f240d8a6e6d9376aa896b58a48cc120774a7df5e512061f0193ca720fd",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "hk": {
+  "job": "cmkg-hk-rail",
+  "rg": "allooloo-cmkg-eastasia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "jp": {
+  "job": "cmkg-jp-rail",
+  "rg": "allooloo-cmkg-japaneast",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "kr": {
+  "job": "cmkg-kr-rail",
+  "rg": "allooloo-cmkg-koreacentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:eedd368fb1103328be97df0f7d3c7b20170139430457e1511ea97c2d18348b95",
+  "md5": "f3b73b54c6baf1cd30103bccbd56d2d4",
+  "state": "lacks AZURE-01",
+  "fix01": true
+ },
+ "us": {
+  "job": "cmkg-us-rail",
+  "rg": "allooloo-cmkg-eastus",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:60d205c29ba87e59eb9ab2dc973aa4c14395a3ecce47a6ed9a9596b56faed0d6",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "it": {
+  "job": "cmkg-it-rail",
+  "rg": "allooloo-cmkg-italynorth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "es": {
+  "job": "cmkg-es-rail",
+  "rg": "allooloo-cmkg-spaincentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "se": {
+  "job": "cmkg-se-rail",
+  "rg": "allooloo-cmkg-swedencentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "dk": {
+  "job": "cmkg-dk-rail",
+  "rg": "allooloo-cmkg-swedencentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "no": {
+  "job": "cmkg-no-rail",
+  "rg": "allooloo-cmkg-norwayeast",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "fi": {
+  "job": "cmkg-fi-rail",
+  "rg": "allooloo-cmkg-swedencentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "be": {
+  "job": "cmkg-be-rail",
+  "rg": "allooloo-cmkg-belgiumcentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "ie": {
+  "job": "cmkg-ie-rail",
+  "rg": "allooloo-cmkg-northeurope",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "at": {
+  "job": "cmkg-at-rail",
+  "rg": "allooloo-cmkg-austriaeast",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "pl": {
+  "job": "cmkg-pl-rail",
+  "rg": "allooloo-cmkg-polandcentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "pt": {
+  "job": "cmkg-pt-rail",
+  "rg": "allooloo-cmkg-spaincentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "lu": {
+  "job": "cmkg-lu-rail",
+  "rg": "allooloo-cmkg-belgiumcentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "gr": {
+  "job": "cmkg-gr-rail",
+  "rg": "allooloo-cmkg-italynorth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "cz": {
+  "job": "cmkg-cz-rail",
+  "rg": "allooloo-cmkg-austriaeast",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:c7f0424d4e8ccfd634d92c7fb0abf45ed8940dd8ddc94de7907d61fc7a54ec22",
+  "md5": "1af214354d005b34d5cc5222c2bcd63e",
+  "state": "lacks AZURE-01",
+  "fix01": false
+ },
+ "ky": {
+  "job": "cmkg-ky-rail",
+  "rg": "allooloo-cmkg-eastus",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "bm": {
+  "job": "cmkg-bm-rail",
+  "rg": "allooloo-cmkg-eastus",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "je": {
+  "job": "cmkg-je-rail",
+  "rg": "allooloo-cmkg-uksouth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "tw": {
+  "job": "cmkg-tw-rail",
+  "rg": "allooloo-cmkg-eastasia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "ae": {
+  "job": "cmkg-ae-rail",
+  "rg": "allooloo-cmkg-uaenorth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "br": {
+  "job": "cmkg-br-rail",
+  "rg": "allooloo-cmkg-brazilsouth",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:ea57059df7a607613228aa606715174c5075681dd64b8199e2aec873bebf1184",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "mx": {
+  "job": "cmkg-mx-rail",
+  "rg": "allooloo-cmkg-mexicocentral",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ },
+ "in": {
+  "job": "cmkg-in-rail",
+  "rg": "allooloo-cmkg-centralindia",
+  "image": "allooloocmkg.azurecr.io/cmkg-sweep@sha256:2e030f8ec6f320de43043124b5af6a3dca0cbe73714d37235c5aba3b5ee6b236",
+  "md5": "3595fb0aac0641efdb980be29e2dccf3",
+  "state": "has AZURE-01",
+  "fix01": false
+ }
+}

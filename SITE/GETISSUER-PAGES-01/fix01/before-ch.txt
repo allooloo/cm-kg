@@ -1,0 +1,1 @@
+allooloocmkg.azurecr.io/cmkg-sweep@sha256:c35ed0c47429aea6f94b8424ccaacae750ef1959db36caeb051b95a2ed0fe97a

@@ -1,0 +1,695 @@
+{
+ "ca": {
+  "country": "Canada",
+  "counted": 4818,
+  "served": 4818,
+  "folded_listing_lines": 2,
+  "duplicate_rows_in_facts": null,
+  "workbook": "none in the store (the market loads from its own pipeline)"
+ },
+ "uk": {
+  "country": "United Kingdom",
+  "counted": 1560,
+  "served": 1560,
+  "folded_listing_lines": 10,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-2/uk-issuers.xlsx",
+  "rows_with_symbol": 1570,
+  "distinct_exchange_symbol": 1570,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "au": {
+  "country": "Australia",
+  "counted": 1873,
+  "served": 1873,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-4/au-issuers.xlsx",
+  "rows_with_symbol": 1874,
+  "distinct_exchange_symbol": 1874,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "sg": {
+  "country": "Singapore",
+  "counted": 624,
+  "served": 624,
+  "folded_listing_lines": 15,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-9/sg-issuers.xlsx",
+  "rows_with_symbol": 639,
+  "distinct_exchange_symbol": 639,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "ch": {
+  "country": "Switzerland",
+  "counted": 818,
+  "served": 818,
+  "folded_listing_lines": 11,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-6/ch-issuers.xlsx",
+  "rows_with_symbol": 829,
+  "distinct_exchange_symbol": 626,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 130,
+  "repeats_other": 73,
+  "samples": {
+   "verbatim": [],
+   "currency": [
+    {
+     "exchange": "SIX",
+     "symbol": "ABBV",
+     "differs_in": [
+      "Trading currency"
+     ]
+    },
+    {
+     "exchange": "SIX",
+     "symbol": "AVAV",
+     "differs_in": [
+      "Trading currency"
+     ]
+    },
+    {
+     "exchange": "SIX",
+     "symbol": "AEM",
+     "differs_in": [
+      "Trading currency"
+     ]
+    }
+   ],
+   "other": [
+    {
+     "exchange": "SIX",
+     "symbol": "DDD",
+     "differs_in": [
+      "Listing date",
+      "Trading currency"
+     ]
+    },
+    {
+     "exchange": "SIX",
+     "symbol": "ADBE",
+     "differs_in": [
+      "Listing date",
+      "Trading currency"
+     ]
+    },
+    {
+     "exchange": "SIX",
+     "symbol": "AMD",
+     "differs_in": [
+      "Listing date",
+      "Trading currency"
+     ]
+    }
+   ]
+  },
+  "gap_counted_minus_served": 0
+ },
+ "de": {
+  "country": "Germany",
+  "counted": 3435,
+  "served": 3435,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-11/de-issuers.xlsx",
+  "rows_with_symbol": 420,
+  "distinct_exchange_symbol": 420,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "fr": {
+  "country": "France",
+  "counted": 711,
+  "served": 711,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-12/fr-issuers.xlsx",
+  "rows_with_symbol": 712,
+  "distinct_exchange_symbol": 712,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "nl": {
+  "country": "Netherlands",
+  "counted": 123,
+  "served": 123,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-11-4/nl-issuers.xlsx",
+  "rows_with_symbol": 123,
+  "distinct_exchange_symbol": 123,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "hk": {
+  "country": "Hong Kong",
+  "counted": 2790,
+  "served": 2790,
+  "folded_listing_lines": 30,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-10-22-3/hk-issuers.xlsx",
+  "rows_with_symbol": 2820,
+  "distinct_exchange_symbol": 2820,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "jp": {
+  "country": "Japan",
+  "counted": 3964,
+  "served": 3964,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-12-14/jp-issuers.xlsx",
+  "rows_with_symbol": 3964,
+  "distinct_exchange_symbol": 3964,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "kr": {
+  "country": "South Korea",
+  "counted": 2802,
+  "served": 2802,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-09-12-14/kr-issuers.xlsx",
+  "rows_with_symbol": 2802,
+  "distinct_exchange_symbol": 2759,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 43,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": [
+    {
+     "exchange": "KOSPI",
+     "symbol": "000480",
+     "differs_in": [
+      "Region (KIND)"
+     ]
+    },
+    {
+     "exchange": "KOSPI",
+     "symbol": "000850",
+     "differs_in": [
+      "Region (KIND)"
+     ]
+    },
+    {
+     "exchange": "KOSPI",
+     "symbol": "000890",
+     "differs_in": [
+      "Region (KIND)"
+     ]
+    }
+   ]
+  },
+  "gap_counted_minus_served": 0
+ },
+ "us": {
+  "country": "United States",
+  "counted": 7658,
+  "served": 7658,
+  "folded_listing_lines": 11,
+  "duplicate_rows_in_facts": null,
+  "workbook": "none in the store (the market loads from its own pipeline)"
+ },
+ "it": {
+  "country": "Italy",
+  "counted": 397,
+  "served": 397,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/it-issuers.xlsx",
+  "rows_with_symbol": 398,
+  "distinct_exchange_symbol": 398,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "es": {
+  "country": "Spain",
+  "counted": 226,
+  "served": 226,
+  "folded_listing_lines": 2,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/es-issuers.xlsx",
+  "rows_with_symbol": 228,
+  "distinct_exchange_symbol": 228,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "se": {
+  "country": "Sweden",
+  "counted": 725,
+  "served": 725,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/se-issuers.xlsx",
+  "rows_with_symbol": 725,
+  "distinct_exchange_symbol": 725,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "dk": {
+  "country": "Denmark",
+  "counted": 146,
+  "served": 146,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/dk-issuers.xlsx",
+  "rows_with_symbol": 146,
+  "distinct_exchange_symbol": 146,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "no": {
+  "country": "Norway",
+  "counted": 289,
+  "served": 289,
+  "folded_listing_lines": 2,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/no-issuers.xlsx",
+  "rows_with_symbol": 291,
+  "distinct_exchange_symbol": 291,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "fi": {
+  "country": "Finland",
+  "counted": 200,
+  "served": 200,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/fi-issuers.xlsx",
+  "rows_with_symbol": 200,
+  "distinct_exchange_symbol": 200,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "be": {
+  "country": "Belgium",
+  "counted": 122,
+  "served": 122,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/be-issuers.xlsx",
+  "rows_with_symbol": 122,
+  "distinct_exchange_symbol": 122,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "ie": {
+  "country": "Ireland",
+  "counted": 25,
+  "served": 25,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/ie-issuers.xlsx",
+  "rows_with_symbol": 25,
+  "distinct_exchange_symbol": 25,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "at": {
+  "country": "Austria",
+  "counted": 64,
+  "served": 64,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/at-issuers.xlsx",
+  "rows_with_symbol": 65,
+  "distinct_exchange_symbol": 65,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "pl": {
+  "country": "Poland",
+  "counted": 777,
+  "served": 777,
+  "folded_listing_lines": 1,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/pl-issuers.xlsx",
+  "rows_with_symbol": 778,
+  "distinct_exchange_symbol": 778,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "pt": {
+  "country": "Portugal",
+  "counted": 48,
+  "served": 48,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/pt-issuers.xlsx",
+  "rows_with_symbol": 48,
+  "distinct_exchange_symbol": 48,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "lu": {
+  "country": "Luxembourg",
+  "counted": 22,
+  "served": 22,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/lu-issuers.xlsx",
+  "rows_with_symbol": 22,
+  "distinct_exchange_symbol": 22,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "gr": {
+  "country": "Greece",
+  "counted": 148,
+  "served": 148,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/gr-issuers.xlsx",
+  "rows_with_symbol": 148,
+  "distinct_exchange_symbol": 148,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "cz": {
+  "country": "Czech Republic",
+  "counted": 29,
+  "served": 29,
+  "folded_listing_lines": 2,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/cz-issuers.xlsx",
+  "rows_with_symbol": 31,
+  "distinct_exchange_symbol": 31,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "ky": {
+  "country": "Cayman Islands",
+  "counted": 155,
+  "served": 155,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/ky-issuers.xlsx",
+  "rows_with_symbol": 155,
+  "distinct_exchange_symbol": 155,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "bm": {
+  "country": "Bermuda",
+  "counted": 27,
+  "served": 27,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/bm-issuers.xlsx",
+  "rows_with_symbol": 27,
+  "distinct_exchange_symbol": 27,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "je": {
+  "country": "Jersey",
+  "counted": 19,
+  "served": 19,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/je-issuers.xlsx",
+  "rows_with_symbol": 19,
+  "distinct_exchange_symbol": 19,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "tw": {
+  "country": "Taiwan",
+  "counted": 1987,
+  "served": 1987,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/tw-issuers.xlsx",
+  "rows_with_symbol": 1987,
+  "distinct_exchange_symbol": 1987,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "ae": {
+  "country": "United Arab Emirates",
+  "counted": 70,
+  "served": 70,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/ae-issuers.xlsx",
+  "rows_with_symbol": 70,
+  "distinct_exchange_symbol": 70,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "br": {
+  "country": "Brazil",
+  "counted": 656,
+  "served": 656,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/br-issuers.xlsx",
+  "rows_with_symbol": 656,
+  "distinct_exchange_symbol": 656,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "mx": {
+  "country": "Mexico",
+  "counted": 156,
+  "served": 156,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/mx-issuers.xlsx",
+  "rows_with_symbol": 156,
+  "distinct_exchange_symbol": 156,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ },
+ "in": {
+  "country": "India",
+  "counted": 4406,
+  "served": 4406,
+  "folded_listing_lines": null,
+  "duplicate_rows_in_facts": null,
+  "workbook": "pond/assembled/2026-11-28/in-issuers.xlsx",
+  "rows_with_symbol": 4406,
+  "distinct_exchange_symbol": 4406,
+  "repeats_verbatim": 0,
+  "repeats_currency_lines": 0,
+  "repeats_other": 0,
+  "samples": {
+   "verbatim": [],
+   "currency": [],
+   "other": []
+  },
+  "gap_counted_minus_served": 0
+ }
+}

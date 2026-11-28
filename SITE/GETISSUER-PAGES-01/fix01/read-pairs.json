@@ -1,0 +1,157 @@
+{
+ "ch": {
+  "columns_differing": [
+   [
+    "Trading currency",
+    203
+   ],
+   [
+    "Listing date",
+    73
+   ]
+  ],
+  "patterns": [
+   [
+    [
+     "Trading currency"
+    ],
+    130
+   ],
+   [
+    [
+     "Listing date",
+     "Trading currency"
+    ],
+    73
+   ]
+  ],
+  "examples": [
+   {
+    "key": [
+     "SIX",
+     "DDD"
+    ],
+    "differs": {
+     "Listing date": [
+      "2014-10-27",
+      "2025-12-01"
+     ],
+     "Trading currency": [
+      "CHF",
+      "USD"
+     ]
+    }
+   },
+   {
+    "key": [
+     "SIX",
+     "ABBV"
+    ],
+    "differs": {
+     "Trading currency": [
+      "CHF",
+      "USD"
+     ]
+    }
+   },
+   {
+    "key": [
+     "SIX",
+     "ADBE"
+    ],
+    "differs": {
+     "Listing date": [
+      "2014-10-27",
+      "2025-12-01"
+     ],
+     "Trading currency": [
+      "CHF",
+      "USD"
+     ]
+    }
+   },
+   {
+    "key": [
+     "SIX",
+     "AMD"
+    ],
+    "differs": {
+     "Listing date": [
+      "2014-10-27",
+      "2016-08-02"
+     ],
+     "Trading currency": [
+      "CHF",
+      "USD"
+     ]
+    }
+   }
+  ]
+ },
+ "kr": {
+  "columns_differing": [
+   [
+    "Region (KIND)",
+    43
+   ]
+  ],
+  "patterns": [
+   [
+    [
+     "Region (KIND)"
+    ],
+    43
+   ]
+  ],
+  "examples": [
+   {
+    "key": [
+     "KOSPI",
+     "000480"
+    ],
+    "differs": {
+     "Region (KIND)": [
+      "전남광주통합특별시",
+      "전라남도"
+     ]
+    }
+   },
+   {
+    "key": [
+     "KOSPI",
+     "000850"
+    ],
+    "differs": {
+     "Region (KIND)": [
+      "광주광역시",
+      "전남광주통합특별시"
+     ]
+    }
+   },
+   {
+    "key": [
+     "KOSPI",
+     "000890"
+    ],
+    "differs": {
+     "Region (KIND)": [
+      "전라남도",
+      "전남광주통합특별시"
+     ]
+    }
+   },
+   {
+    "key": [
+     "KOSPI",
+     "002880"
+    ],
+    "differs": {
+     "Region (KIND)": [
+      "광주광역시",
+      "전남광주통합특별시"
+     ]
+    }
+   }
+  ]
+ }
+}
