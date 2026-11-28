@@ -34,6 +34,8 @@ for cc in ('ch', 'kr'):
         r['KOSPI/439260 region'] = f.get('value'); r['prior_values'] = [x['value'] for x in f.get('prior_values') or []]
         r['merged region records'] = sum(1 for k in keys if ((get(k) or {}).get('identity', {}).get('region_native') or {}).get('value') == '전남광주통합특별시')
         r['dotted keys'] = sum(1 for k in keys if '.' in k.split('/')[-1])
+        r['KOSPI/439260.2 file serves'] = (get('kr-cm-kg/KOSPI/439260.2') or {}).get('cmr'); r['.2 files'] = sum(1 for k in keys if os.path.exists(path(k + '.2')))
+        r['.2 file region'] = (((get('kr-cm-kg/KOSPI/439260.2') or {}).get('identity') or {}).get('region_native') or {}).get('value')
     out[cc] = r; print(cc, json.dumps(r, ensure_ascii=False, indent=1))
     sys.path[:2] = []
 json.dump(out, open(os.path.join(H, 'test-fix02.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

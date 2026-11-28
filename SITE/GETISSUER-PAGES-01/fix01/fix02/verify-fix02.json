@@ -1,0 +1,253 @@
+{
+ "ch": {
+  "marker": null,
+  "as_of": "2026-11-27",
+  "records": 818,
+  "index_keys": 818,
+  "folded_listing_lines": 11,
+  "duplicate_rows": null,
+  "line_rows": 0,
+  "hand_rows": 73,
+  "dotted_keys_served": 192,
+  "held_dir": [],
+  "CA06849F1080 on the ch index": [
+   "ch-cm-kg/SIX/B.USD"
+  ],
+  "dotted ISINs answering": 192,
+  "/record/SIX/B": {
+   "status": 200,
+   "cmr": "ch-cm-kg/SIX/B",
+   "parent": "ca-cm-kg/TSX/ABX",
+   "lines": []
+  },
+  "/record/SIX/B.USD": {
+   "status": 200,
+   "cmr": "ch-cm-kg/SIX/B.USD",
+   "parent": null,
+   "lines": []
+  }
+ },
+ "kr": {
+  "marker": null,
+  "as_of": "2026-11-27",
+  "records": 2802,
+  "index_keys": 2802,
+  "folded_listing_lines": null,
+  "duplicate_rows": null,
+  "line_rows": 0,
+  "hand_rows": 43,
+  "dotted_keys_served": 43,
+  "held_dir": [],
+  "/record/KOSPI/439260": {
+   "status": 200,
+   "cmr": "kr-cm-kg/KOSPI/439260",
+   "region": "전남광주통합특별시",
+   "prior": []
+  },
+  "/record/KOSPI/439260.2": {
+   "status": 200,
+   "cmr": "kr-cm-kg/KOSPI/439260.2",
+   "region": "전라남도",
+   "prior": []
+  }
+ },
+ "pages": {
+  "kr_39": {
+   "KOSPI-439260": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-000890": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-069730": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-462520": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-000850": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-002880": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-058730": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-037710": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-145210": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-026940": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSPI-002990": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-114450": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-062970": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-079000": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-323990": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-100660": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-111710": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-079650": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-020180": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-377460": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-208140": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-037370": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-060900": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-196300": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-0001A0": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-091590": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-046970": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-198440": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-067900": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-464080": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-025440": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-073560": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KOSDAQ-138080": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-189350": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-103660": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-180060": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-244880": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-260870": {
+    "status": "listed",
+    "alias_of": null
+   },
+   "KONEX-217320": {
+    "status": "listed",
+    "alias_of": null
+   }
+  },
+  "kr_39_merged": 0,
+  "markets": {
+   "ch": {
+    "issuers": 252,
+    "night": "2026-11-28",
+    "lastmod": "2026-11-28",
+    "sitemaps": null
+   },
+   "kr": {
+    "issuers": 2795,
+    "night": "2026-11-28",
+    "lastmod": "2026-11-28",
+    "sitemaps": null
+   }
+  },
+  "kr_sitemap": {
+   "entries": 2799,
+   "of_the_39_in_it": 39,
+   "merged_targets_in_it": 39
+  },
+  "redirects_301": 0,
+  "redirect_sample": {
+   "KOSPI-439260": [
+    200,
+    null
+   ],
+   "KOSPI-000890": [
+    200,
+    null
+   ],
+   "KOSPI-069730": [
+    200,
+    null
+   ]
+  },
+  "redirect_status": [
+   200
+  ],
+  "redirect_targets_ok": 0
+ }
+}

@@ -1,0 +1,4 @@
+ch build Succeeded
+ch digest sha256:43f0359857582ffb24b4c44b5a97fdd21beeb3b57cd9d67763519defc97e620b
+kr build Succeeded
+kr digest sha256:f2ef9bcebff2f51c1345ea6211d2df1962798a23c113016306afd214e8c5419e
