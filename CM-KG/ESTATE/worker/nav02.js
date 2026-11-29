@@ -8,7 +8,7 @@
 //   withOrg     the Organization schema on every HTML page: sameAs LinkedIn, X, Crunchbase; the Richmond address
 //   about       about.allooloo.ai and investor.allooloo.ai: one page, the same body on both hosts (served as about.allooloo.ai); investor lands at Investor
 //               Relations (/about.js scrolls there on that host); the eight live tiles read from the record at render; no form (the CEO footer line is the contact)
-import { OPERATOR, CORPORATE, CONTACT, SURFACES_VERSION, ICONS, ROBOTS, SECURITY, esc, int, today, page, scale, text, json, headers, sitemap, setDoors, setDesks } from './chrome.js';
+import { OPERATOR, CORPORATE, CONTACT, SURFACES_VERSION, ICONS, ROBOTS, SECURITY, esc, int, today, page, scale, text, json, headers, sitemap, setDoors, setDesks, contactSection, setRegions } from './chrome.js';   // ABOUT-05: contactSection
 import * as AEO from './aeo.js';
 import { NEWS } from './docs.js';
 import COPY from './about-copy.js';
@@ -22,9 +22,9 @@ const rpc = (url, method, params) => fetch(url, { method: 'POST', headers: { ...
   .then(async r => { const t = await r.text(); return JSON.parse(t.slice(t.indexOf('{'))); });
 // ---------- the door check (the digest's own method, read at render)
 let NODES = null, NODES_AT = 0;
-async function nodes() {
+export async function nodes() {
   if (NODES && Date.now() - NODES_AT < 300000) return NODES;
-  try { const j = await rpc(APEX, 'tools/call', { name: 'list_nodes', arguments: {} }); NODES = j.result.structuredContent.nodes; NODES_AT = Date.now(); } catch (e) { NODES = NODES || []; }
+  try { const j = await rpc(APEX, 'tools/call', { name: 'list_nodes', arguments: {} }); NODES = j.result.structuredContent.nodes; NODES_AT = Date.now(); setRegions(new Set(NODES.filter(x => x.live).map(x => x.region && x.region.azure).filter(Boolean)).size || null); }   /* ABOUT-06: the strip's count, from this same read */ catch (e) { NODES = NODES || []; }
   return NODES;
 }
 let DOORS = null, DOORS_AT = 0, DOORS_RUN = null;
@@ -41,11 +41,17 @@ async function runCheck() {
   return DOORS;
 }
 // DOORS-01 fix: the desk check (FOR DESKS) — its own, fast, independent of the node check
-let DK = null, DK_AT = 0, DK_RUN = null; const GATE_TOOL = { get_issuer: 'resolve_issuer' };
+let DK = null, DK_AT = 0, DK_RUN = null; const DK_MISS = new Set(); setDesks(DESKS.map(([t, u]) => [t, u]));   // GETISSUER-PAGES-01 (CEO, 2026-11-28): a fresh instance shows the full FOR DESKS row; a desk leaves only after its own check fails, never while the first check is pending const GATE_TOOL = { get_issuer: 'resolve_issuer' };
 async function runDesks() {
-  const gate = await Promise.any(['https://mcp.us-cm-kg.ai/mcp', 'https://mcp.ca-cm-kg.ai/mcp', 'https://mcp.uk-cm-kg.ai/mcp'].map(g => rpc(g, 'tools/list').then(j => { const t = (j.result && j.result.tools) || []; if (!t.length) throw new Error('no tools'); return new Set(t.map(x => x.name)); }))).catch(() => new Set());
-  const apexTools = await Promise.any(['https://mcp.getissuer.ai/mcp', 'https://mcp.capitalmarketsknowledgegraph.ai/mcp'].map(g => rpc(g, 'tools/list').then(j => { const t = (j.result && j.result.tools) || []; if (!t.length) throw new Error('no tools'); return new Set(t.map(x => x.name)); }))).catch(() => new Set());   // USR-03: get_research is on the router's own tool list; two hosts of the one router, since a Worker on one of their zones cannot fetch that zone's own route
-  const live = await Promise.all(DESKS.map(async ([t, u, mj]) => { if (!mj) return apexTools.has(t) ? [t, u] : null; let ok = false; try { const r = await fetch(mj, { headers: UA, redirect: 'manual', cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(4000) }); ok = r.status === 200; } catch (e) { ok = false; } return ok || gate.has(GATE_TOOL[t] || t) ? [t, u] : null; }));
+  const gateP = Promise.any(['https://mcp.us-cm-kg.ai/mcp', 'https://mcp.ca-cm-kg.ai/mcp', 'https://mcp.uk-cm-kg.ai/mcp'].map(g => rpc(g, 'tools/list').then(j => { const t = (j.result && j.result.tools) || []; if (!t.length) throw new Error('no tools'); return new Set(t.map(x => x.name)); }))).catch(() => new Set());
+  const apexP = Promise.any(['https://mcp.getissuer.ai/mcp', 'https://mcp.capitalmarketsknowledgegraph.ai/mcp'].map(g => rpc(g, 'tools/list').then(j => { const t = (j.result && j.result.tools) || []; if (!t.length) throw new Error('no tools'); return new Set(t.map(x => x.name)); }))).catch(() => new Set());   // USR-03: get_research is on the router's own tool list; two hosts of the one router, since a Worker on one of their zones cannot fetch that zone's own route
+  const fileOk = Object.fromEntries(await Promise.all(DESKS.filter(d => d[2]).map(async ([t, , mj]) => { try { const r = await fetch(mj, { headers: UA, redirect: 'manual', cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(4000) }); return [t, r.status === 200 ? 'ok' : 'no']; } catch (e) { return [t, 'unsure']; } })));   // GETISSUER-PAGES-01: all at once
+  const [gate, apexTools] = await Promise.all([gateP, apexP]);
+  const was = new Set((DK || []).map(x => x[0]));   // GETISSUER-PAGES-01 (2026-11-28): a desk that answered last time stays through one timeout or network error
+  const live = await Promise.all(DESKS.map(async ([t, u, mj]) => { if (!mj) return apexTools.has(t) ? [t, u] : null; const ok = fileOk[t] === 'ok', unsure = fileOk[t] === 'unsure';
+    if (ok || gate.has(GATE_TOOL[t] || t)) { DK_MISS.delete(t); return [t, u]; }
+    if (unsure && was.has(t) && !DK_MISS.has(t)) { DK_MISS.add(t); return [t, u]; }   // one miss with no answer: kept; a second miss in a row, or a definite non-200, drops it
+    return null; }));
   DK = live.filter(Boolean); DK_AT = Date.now(); setDesks(DK); return DK;
 }
 export async function deskCheck(ctx) {
@@ -101,22 +107,22 @@ const ABOUT = 'about.allooloo.ai';
 async function getJson(u) { try { const r = await fetch(u, { headers: { ...UA, accept: 'application/json' }, cf: { cacheTtl: 300 }, signal: AbortSignal.timeout(9000) }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 const LAST = {}; let LAST_AT = 0;
 const keep = v => { const now = Date.now(); for (const k of Object.keys(v)) { if (k === 'sources') continue; if (v[k] != null) LAST[k] = v[k]; else if (now - LAST_AT < 300000 && LAST[k] != null) v[k] = LAST[k]; } if (Object.entries(v).every(([k, x]) => k === 'sources' || x != null)) LAST_AT = now; return v; };
-async function tileData(env, url) { return keep(await tileRead(env, url)); }
+/* ABOUT-05: exported (allooloo.io/about) */ export async function tileData(env, url) { return keep(await tileRead(env, url)); }
 async function tileRead(env, url) {
-  const [nl, radar, iw, ark, ops] = await Promise.all([nodes(), env.ASSETS.fetch(new Request(new URL('/estate-traffic.json', url))).then(r => r.ok ? r.json().then(et => ({ estate_traffic: et })) : null).catch(() => null), getJson('https://issuerwire.ai/facts.json'),   // radar's own source for the calls (agentic-radar.ai is this Worker: a subrequest cannot reach it)
+  const [nl, radar, iw, ark, ops] = await Promise.all([nodes(), env.ASSETS.fetch(new Request(new URL('/estate-traffic.json', url))).then(r => r.ok ? r.json().then(et => ({ estate_traffic: et })) : null).catch(() => null), getJson('https://getissuernews.ai/facts.json'),   // radar's own source for the calls (agentic-radar.ai is this Worker: a subrequest cannot reach it)
     env.ASSETS.fetch(new Request(new URL('/swap/ark.json', url))).then(r => r.ok ? r.json() : null).catch(() => null),
     env.ASSETS.fetch(new Request(new URL('/ops/agents.json', url))).then(r => r.ok ? r.json() : null).catch(() => null)]);
   const live = nl.filter(n => n.live); const sum = k => live.reduce((a, n) => a + (Number(n[k]) || 0), 0);   // HOME-02: each tile keeps its last good reading (LAST), five minutes
   const regions = new Set(live.map(n => n.region && n.region.azure).filter(Boolean));
   return {
-    countries: live.length ? new Set(live.map(n => n.country)).size : null, issuers: live.length ? sum('records') : null, events: live.length ? sum('events') : null,
+    countries: live.length ? new Set(live.map(n => n.country)).size : null, issuers: live.length ? sum('records') : null, events: live.length ? sum('events') : null, history: live.reduce((a, n) => a + ((n.backfill && Number(n.backfill.rows)) || 0), 0) || null,   // ALLOOLOO-TILE-01: the history rows from 2021, summed (list_nodes, field backfill.rows)
     iw_rows: iw && iw.signed_rows != null ? iw.signed_rows : (radar && radar.issuerwire && radar.issuerwire.signed_rows), calls30: radar && radar.estate_traffic ? radar.estate_traffic.estate_requests_30d : null,
     opsagents: ops && ops.scheduled_jobs != null ? ops.scheduled_jobs : null, regions: regions.size || null, arks: ark && ark.nodes ? Object.keys(ark.nodes).length : null,
-    sources: { countries: 'list_nodes (live nodes, by country)', issuers: 'list_nodes', events: 'list_nodes', iw_rows: 'issuerwire.ai/facts.json', calls30: 'estate-traffic.json (the source agentic-radar.ai/radar.json reads)', opsagents: 'ops/agents.json (the scheduled jobs of the fleet, from the capacity snapshot of the job definitions)', regions: 'list_nodes (region.azure of the live nodes)', arks: 'swap/ark.json (the ark bucket per node)' } };
+    sources: { countries: 'list_nodes (live nodes, by country)', issuers: 'list_nodes', events: 'list_nodes', history: 'list_nodes (backfill.rows of the live nodes, summed)', iw_rows: 'getissuernews.ai/facts.json', calls30: 'estate-traffic.json (the source agentic-radar.ai/radar.json reads)', opsagents: 'ops/agents.json (the scheduled jobs of the fleet, from the capacity snapshot of the job definitions)', regions: 'list_nodes (region.azure of the live nodes)', arks: 'swap/ark.json (the ark bucket per node)' } };
 }
 const n = v => v == null ? '' : int(Number(v));
 function tiles(v) {
-  return scale([[n(v.countries), 'Countries live', '', 'ring'], [n(v.issuers), 'Issuers on the record', '', 'issuer'], [n(v.events), 'Dated disclosures', '', 'record'], [n(v.iw_rows), 'Issuerwire signed rows', '', 'pulse']])
+  return scale([[n(v.countries), 'Countries live', '', 'ring'], [n(v.issuers), 'Issuers on the record', '', 'issuer'], [n(v.history), 'Dated disclosures', '', 'record'], [n(v.iw_rows), 'Issuer News signed rows', '', 'pulse']])
     + scale([[n(v.calls30), 'AI-agent calls, 30 days', '', 'desk'], [n(v.opsagents), 'OpsAgents on the fleet, weekly', '', 'key'], [n(v.regions), 'Azure regions, in-country', '', 'ring'], [n(v.arks), 'AWS arks, 60-minute standby', '', 'receipt']]);
 }
 function blocks(list, v) {
@@ -137,8 +143,58 @@ export async function about(request, env, ctx, inner) {
   if (p === '/') { const v = await tileData(env, url); return new Response(page({ host, title: TITLE, desc, h1: COPY.about.head, state: 'record', eyebrow: COPY.about.label, asOf: today(), body: aboutBody(v), head: '<script src="/about.js" defer></script>', nocurrent: true }), { headers: headers(meta, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60, must-revalidate', 'Vary': 'Accept' }) }); }
   if (p === '/llms.txt') return text([`# ${host} — About Us · Investor Relations`, `1. ${COPY.about.head}`, `2. ${COPY.investor.head}`, `3. One page on two hosts: https://about.allooloo.ai (About Us) and https://investor.allooloo.ai (Investor Relations), the same body. Contact: the CEO footer line. Copy of record v${COPY.version}.`, `4. Operator: ${OPERATOR}. Surface version: ${SURFACES_VERSION}. Full text: /llms-full.txt.`].join('\n') + '\n', meta);
   if (p === '/facts.json') { const v = await tileData(env, url); return json({ domain: host, hosts: ABOUT_HOSTS, kind: 'the About/Investor page', operator: OPERATOR, corporate: CORPORATE, copy_of_record: 'v' + COPY.version, tiles: v, surface_version: SURFACES_VERSION, as_of: today() }, meta); }
-  if (p === '/.well-known/mcp.json' || p === '/mcp.json' || p === '/.well-known/mcp/server-card.json') return json({ name: 'about-allooloo', kind: 'page (no MCP door on this host)', page: 'https://about.allooloo.ai/', doors: ['https://mcp.getissuer.ai/mcp', 'https://mcp.getorderability.ai/mcp', 'https://mcp.gettargetmarket.ai/mcp', 'https://mcp.getasof.ai/mcp', 'https://mcp.getfilings.ai/mcp', 'https://mcp.getticker.ai/mcp', 'https://mcp.getauditor.ai/mcp', 'https://mcp.issuerwire.ai/mcp'], operator: OPERATOR }, meta);   // DOORS-01: the doors order
+  if (p === '/.well-known/mcp.json' || p === '/mcp.json' || p === '/.well-known/mcp/server-card.json') return json({ name: 'about-allooloo', kind: 'page (no MCP door on this host)', page: 'https://about.allooloo.ai/', doors: ['https://mcp.getissuer.ai/mcp', 'https://mcp.getorderability.ai/mcp', 'https://mcp.gettargetmarket.ai/mcp', 'https://mcp.getasof.ai/mcp', 'https://mcp.getfilings.ai/mcp', 'https://mcp.getticker.ai/mcp', 'https://mcp.getauditor.ai/mcp', 'https://mcp.getissuernews.ai/mcp'], operator: OPERATOR }, meta);   // DOORS-01: the doors order
   if (p === '/.well-known/agent-card.json' || p === '/.well-known/agent.json') return json({ name: 'Allooloo — About Us · Investor Relations', description: desc, url: 'https://about.allooloo.ai/', provider: { organization: OPERATOR, url: CORPORATE }, version: SURFACES_VERSION, capabilities: {}, skills: [], defaultInputModes: ['text/plain'], defaultOutputModes: ['text/html'], supportedInterfaces: [] }, meta);
   if (p === '/sitemap.xml') return text(sitemap(host, ['/', '/llms.txt', '/llms-full.txt']), meta, 'application/xml; charset=utf-8', 'public, max-age=3600');
   return json({ error: 'not_found', status: 404, paths: ['/', '/llms.txt', '/llms-full.txt', '/facts.json', '/.well-known/mcp.json', '/.well-known/agent-card.json', '/.well-known/jwks.json', '/.well-known/security.txt'] }, meta, 'no-store', 404);
 }
+
+// ---------- ABOUT-05 (CEO, 2026-11-20): the one About page, https://allooloo.io/about (routed in surfaces.js). The About Us + Investor Relations copy of
+// record (about-copy.js) with the order's items 2-6. Outlet names are text links only; no logo. Spaces in the addresses are encoded (%20).
+export const ABOUT_IO = { title: TITLE, desc: COPY.about.head + ' ' + COPY.investor.head, h1: COPY.about.head, eyebrow: COPY.about.label };
+const FOUNDER = `<p><strong>About Matthew Keddy</strong></p>
+<p><img src="/about/Matthew_Keddy.jpg" width="339" height="226" alt="Matthew Keddy, Founder and Chief Executive Officer of Allooloo" loading="lazy"></p>
+<p>Matthew Keddy is Founder and Chief Executive Officer of Allooloo Technologies Corp., which makes agent-ready data on listed companies for capital markets. He is based in Vancouver.</p>
+<p>He started his career in the 1990s as Founder and Chief Executive Officer of a software company that built a comparison-shopping search engine, licensed to third parties and loaded with merchant inventory, alongside one of the early web customer relationship management (CRM) tools. It was an inflection point, where technology met business, from the mid-1990s to the mid-2000s. In 1999 he bought and installed his first NVIDIA chips himself: the GeForce 256, the first graphics processing unit (GPU), for Quake III Arena sessions. He went on to build e-commerce for 50,000+ merchants, and he started and exited software companies and developed international teams.</p>
+<p>As a thought leader, he is now building at the next inflection point: the agentic era, on the compute those chips became. Programmers live inside the code. He has lived at the joins, where a new capability turns into something people pay for. That vantage point produced Structured Rule Implosion (SRI), which he coined in March 2026, and it is a design principle for the Second Wave of the agentic era: agents consume the result of the rules, not the rules themselves. He also coined the Know Your Product (KYP) model and the Agentic Private Office. As agents write more of the code, the scarce skill moves from writing it to knowing what should be built and why.</p>
+<p>Matthew Keddy is a globally recognized voice on the agentic economy, quoted in more than 30 countries and reaching an audience of over 1 billion. His insights have been featured in the Wall Street Journal, Dow Jones, MarketWatch, AP News, Morningstar, Fidelity and Seeking Alpha, on WGN-TV and KTLA 5, and in Nikkei, the South China Morning Post, The Globe and Mail, Les Échos and Manager Magazin, across several thousand outlets worldwide. He is a sought-after keynote speaker at select global events.</p>
+<p>In the United States his coverage includes the Wall Street Journal, Dow Jones, MarketWatch, AP News, Morningstar, Fidelity, Seeking Alpha, TheStreet, StreetInsider, MSN, AOL, Webull, LatinFinance, Chain Drug Review, Store Brands, Washington City Paper, the Portland Tribune and Chinese Wire, with television on WGN-TV Chicago, KTLA 5 and PIX11. In Canada it includes The Globe and Mail, Yahoo! Finance Canada, The Canadian Business Journal, Canadian Manufacturing and CanTech Letter. In Latin America his coverage includes Revista Fortuna, Revista Cambio, Revista SuperMujer, Energía Hoy and Alcaldes de México in Mexico, Noticias Panamá 24 Horas, and Yahoo! Finanzas.</p>
+<p>In the UK he has appeared in PA Media, AI Magazine, Technology Magazine, Sustainability Magazine, Supply Chain Magazine, Business Chief, The AI Journal, AI Forum, Sharecast, ADVFN, TradingView and Benzinga. In Germany his coverage includes Manager Magazin, Frankfurter Rundschau, Münchner Merkur, tz München, Augsburger Allgemeine, Lübecker Nachrichten, Main-Post, Express, Yahoo! Finanzen, onvista, boerse.de, wallstreet:online, FinanzNachrichten.de and Targobank. Across the rest of Europe it includes Les Échos, The Parisian Times and Central Charts in France; Le Soir in Belgium; Aargauer Zeitung and Bote der Urschweiz in Switzerland; Adnkronos and La Ragione in Italy; Europa Press, MercadoFinanciero and Bolsamanía in Spain; and Placera in Sweden.</p>
+<p>In Asia-Pacific he has been quoted by Nikkei Shimbun, The Tokyo News, AI Watch and Moomoo Japan in Japan; IT Biz News, HAPS Magazine and The K Beauty Science in South Korea; We Do Any in Beijing; the South China Morning Post, Quamnet and Enterprise Asia in Hong Kong; The Malaysian Reserve; Tirto.id in Indonesia; The Saigon Times in Vietnam; Thailand Business News; Cambodia Investment Review; The Manila Times in the Philippines; Fibre2Fashion in India; AAP, Sky Digital, Telegraph Magazine and Startup News Asia in Australia; Macau Business; Taiwan News; and Vulcan Post, DeepTech Times, TNGlobal and New Gravitē in Singapore.</p>
+<p>For keynote and media requests, <a href="https://allooloo.io/about#contact">contact Matthew Keddy</a>.</p>`;   /* BIO-01 (CEO, 2026-11-28): the bio in full, exactly as written; before-copy nav02.pre-bio01-2026-11-28.js */
+const enc = u => u.replace(/ /g, '%20');
+import { RELEASES, ALL_RELEASES, countLine } from './releases.js';   // ALLOOLOO-PRESS-01: the releases in one list
+const link = (t, u, dl) => `<a href="${esc(enc(u))}"${dl ? ' download' : ''}>${esc(t)}</a>`;
+const ul = items => `<ul>\n${items.map(x => `<li>${x}</li>`).join('\n')}\n</ul>`;   // one item a line: the Markdown twin keeps them apart
+// ABOUT-08 (CEO, 2026-11-20): the 20 November 2026 release at the top of In the news; the 22 October release beneath as it was
+// CEO paste, 2026-11-21: the 20 November release's reach line and its 43 outlets, from PR Newswire's pickup report — names and addresses as given
+const LATEST = [RELEASES[0].headline, RELEASES[0].link, RELEASES[0].date];   // the Investor Relations line: the newest release
+const releaseRow = r => `<p>${link(r.headline, r.link)} · ${esc(r.date)}</p>
+<p>${esc(countLine(r))}</p>
+<p>As carried by:</p>
+${ul(r.carried.map(([t, u]) => (u ? link(t, u) : esc(t)))).replace('<ul>', '<ul class="cols">')}`;   // ALLOOLOO-PRESS-02: the outlets in columns (estate.css .cols), down each column then across, in the list's order
+const NEWS_BLOCK = `<p><strong>In the news</strong></p>
+${RELEASES.map(releaseRow).join('\n')}
+<p>${link('All releases', ALL_RELEASES)}</p>`;
+const DOWNLOADS = `<p><strong>Downloads</strong></p>
+${ul([link('CEO photo', '/about/Matthew_Keddy.jpg', true)])}`;   // ALLOOLOO-RADAR-01 (2026-11-21): the data download line is gone
+function tilesIo(v) {   // item 3: the 30-day calls tile becomes typed text
+  return scale([[n(v.countries), 'Countries live', '', 'ring'], [n(v.issuers), 'Issuers on the record', '', 'issuer'], [n(v.history), 'Dated disclosures', '', 'record'], [n(v.iw_rows), 'Issuer News signed rows', '', 'pulse']])
+    + scale([['100M', 'AI agent traffic a month', '', 'desk'], [n(v.opsagents), 'OpsAgents on the fleet', '', 'key'], [n(v.regions), 'Azure regions, in-country', '', 'ring'], [n(v.arks), 'AWS arks, 60-minute standby', '', 'receipt']]);
+}
+function blocksIo(list, v) {
+  return list.map(b => b[0] === 'tiles' ? tilesIo(v) : b[0] === 'news' ? NEWS_BLOCK : (b[0] === 'lead' && b[1] === "Who's behind it.") ? FOUNDER
+    : (b[0] === 'lead' && b[1] === 'For investors.') ? `<p><strong>Latest release.</strong> ${link(LATEST[0], LATEST[1])} · ${esc(LATEST[2])} · ${link('All releases', ALL_RELEASES)}</p>\n<p><strong>${esc(b[1])}</strong> ${esc(b[2])}</p>`   /* ABOUT-08 2 */
+    : b[0] === 'lead' ? `<p><strong>${esc(b[1])}</strong> ${esc(b[2])}</p>` : `<p>${esc(b[1])}</p>`).join('\n');
+}
+export const aboutIoBody = (v, host) => `${blocksIo(COPY.about.blocks, v)}
+<p class="kicker" id="investor-relations">${esc(COPY.investor.label)}</p><h2>${esc(COPY.investor.head)}</h2>
+${blocksIo(COPY.investor.blocks, v)}
+${DOWNLOADS}
+${contactSection(host)}`;
+// item 7: the two hosts forward, every path; investor lands at the Investor Relations section
+export const aboutForward = u => new Response(null, { status: 301, headers: { location: /^(www\.)?investor\./.test(u.hostname) ? 'https://allooloo.io/about#investor-relations' : 'https://allooloo.io/about', 'cache-control': 'public, max-age=3600' } });
+
+// ABOUT-06 (CEO, 2026-11-20): agentic-radar.ai (and its .com/.org/.io twins) forwards 301, every path, to the one About page
+export const isRadar = h => /^agentic-radar\.(ai|com|org|io)$/.test(String(h || '').replace(/^www\./, ''));
+export const radarForward = () => new Response(null, { status: 301, headers: { location: 'https://allooloo.io/about', 'cache-control': 'public, max-age=3600' } });
