@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.allooloo/getticker",
   "description": "The issuer behind a ticker: ISIN, LEI, listing and status, from the record: signed and receipted.",
-  "title": "getticker: the Ticker door",
+  "title": "Allooloo Ticker",
   "repository": {
     "url": "https://github.com/allooloo/cm-kg",
     "source": "github"
   },
-  "version": "0.27.0",
+  "version": "0.27.2",
   "websiteUrl": "https://getticker.ai",
   "remotes": [
     {
@@ -17,7 +17,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "access": "free reads; the x402 offer only when asked (x402-pay: 1); every read receipted at mcp.rco-records.ai",
+      "access": "every read receipted at mcp.rco-records.ai",
       "authentication": "none",
       "category": "issuer record door (from fields already on the record)",
       "errors": [

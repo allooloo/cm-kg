@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.allooloo/cm-kg",
   "description": "KYP Agentic Trading: listed-issuer records served in-country, and AIO-10060 orderability outcomes.",
-  "title": "Capital Markets Agents: MCP+A2A",
+  "title": "Allooloo Issuer",
   "repository": {
     "url": "https://github.com/allooloo/cm-kg",
     "source": "github"
   },
-  "version": "0.27.0",
+  "version": "0.27.2",
   "websiteUrl": "https://getissuer.ai",
   "remotes": [
     {
@@ -156,17 +156,7 @@
           "description": "The record's research page on an issuer; signed, receipted.",
           "name": "get_research"
         }
-      ],
-      "x402": {
-        "endpoint": "https://agentic-x402.ai/api",
-        "jwks": "https://agentic-x402.ai/x402/jwks.json",
-        "network": "eip155:8453",
-        "price_usdc": "0.01",
-        "receipts": "https://agentic-x402.ai/x402/receipt/{nonce}",
-        "scheme": "exact (EIP-3009)",
-        "surface": "https://agentic-x402.ai/",
-        "trades_record_route": "https://agentic-trades.ai/x402/record/{node}/{exchange}/{code}"
-      }
+      ]
     }
   }
 }

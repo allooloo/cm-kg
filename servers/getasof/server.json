@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.allooloo/getasof",
   "description": "The issuer record as of any date, from the sealed vintage: signed and receipted (RCO-10060).",
-  "title": "getasof: the As Of door",
+  "title": "Allooloo As Of",
   "repository": {
     "url": "https://github.com/allooloo/cm-kg",
     "source": "github"
   },
-  "version": "0.27.0",
+  "version": "0.27.2",
   "websiteUrl": "https://getasof.ai",
   "remotes": [
     {
@@ -17,7 +17,7 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "access": "free reads; the x402 offer only when asked (x402-pay: 1); every read receipted at mcp.rco-records.ai",
+      "access": "every read receipted at mcp.rco-records.ai",
       "authentication": "none",
       "category": "point-in-time issuer record (Data Vintage, Replay)",
       "errors": [
